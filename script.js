@@ -4,7 +4,15 @@ const translations = {
         nav_home: "होम",
         nav_services: "सेवाएं",
         nav_pandits: "पंडित",
+        nav_more: "अधिक",
         nav_booking: "बुकिंग",
+        // More Dropdown
+        more_panchang: "पंचांग 2026",
+        more_horoscope: "राशिफल",
+        more_astrology: "ज्योतिष परामर्श",
+        more_books: "धर्म ग्रंथ",
+        more_gallery: "गैलरी",
+        // Hero Section
         hero_h1: "शुद्ध <span>वैदिक</span> पूजा<br>अनुष्ठान सेवा",
         hero_p: "प्रमाणित ब्राह्मणों द्वारा घर पर या लाइव पूजा।<br>25+ वर्ष अनुभव | 1 घंटे में दिल्ली NCR",
         stat_pooja: "सफल पूजा",
@@ -12,10 +20,11 @@ const translations = {
         stat_rating: "⭐ रेटिंग",
         btn_book: "अभी बुक करें",
         btn_call: "कॉल करें",
+        // 16 Sanskaars
         services_title: "षोडश (16) संस्कार",
         services_subtitle: "गर्भाधान से अंत्येष्टि तक, हम आपके हर धार्मिक अनुष्ठान के लिए अनुभवी पंडित उपलब्ध कराते हैं।",
-        // 16 Sanskaars in Hindi
         s: ["गर्भाधान", "पुंसवन", "सीमन्तोन्नयन", "जातकर्म", "नामकरण", "निष्क्रमण", "अन्नप्राशन", "चूड़ाकर्म", "कर्णवेध", "यज्ञोपवीत", "वेदारंभ", "केशान्त", "समावर्तन", "विवाह", "वानप्रस्थ", "अंत्येष्टि"],
+        // Form & Footer
         booking_title: "2 मिनट में बुकिंग",
         form_name: "पूरा नाम",
         form_phone: "मोबाइल नंबर",
@@ -29,7 +38,15 @@ const translations = {
         nav_home: "Home",
         nav_services: "Services",
         nav_pandits: "Pandits",
+        nav_more: "More",
         nav_booking: "Booking",
+        // More Dropdown
+        more_panchang: "Panchang 2026",
+        more_horoscope: "Horoscope",
+        more_astrology: "Astrology",
+        more_books: "Sacred Books",
+        more_gallery: "Gallery",
+        // Hero Section
         hero_h1: "Pure <span>Vedic</span> Pooja<br>Ritual Services",
         hero_p: "Live or at-home Pooja by certified Brahmins.<br>25+ Years Experience | Delhi NCR",
         stat_pooja: "Successful Poojas",
@@ -37,10 +54,11 @@ const translations = {
         stat_rating: "⭐ Rating",
         btn_book: "Book Now",
         btn_call: "Call Now",
+        // 16 Sanskaars
         services_title: "The 16 Vedic Sanskaars",
         services_subtitle: "From birth to the final journey, we provide expert Pandits for all 16 sacred rituals.",
-        // 16 Sanskaars in English
         s: ["Garbhadhan", "Punsavan", "Simantonnayan", "Jatkarma", "Namkaran", "Nishkraman", "Annaprasan", "Chudakarma", "Karnavedh", "Yagyopaveet", "Vedarambh", "Keshant", "Samavartan", "Vivah", "Vanaprastha", "Antyesti"],
+        // Form & Footer
         booking_title: "Book in 2 Minutes",
         form_name: "Full Name",
         form_phone: "Mobile Number",
@@ -63,7 +81,21 @@ function changeLang(lang) {
     navLinks[0].textContent = data.nav_home;
     navLinks[1].textContent = data.nav_services;
     navLinks[2].textContent = data.nav_pandits;
-    navLinks[3].textContent = data.nav_booking;
+    
+    // Dropdown 'More' Button
+    document.querySelector('.dropbtn').innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
+    
+    // Dropdown Content Links
+    const moreLinks = document.querySelectorAll('.dropdown-content a');
+    moreLinks[0].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
+    moreLinks[1].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
+    moreLinks[2].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
+    moreLinks[3].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
+    moreLinks[4].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
+
+    // Booking Nav Link (Since we modified HTML, it's usually the link after dropdown)
+    const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
+    if(bookingLink) bookingLink.textContent = data.nav_booking;
 
     // Hero Section
     document.querySelector('.hero-content h1').innerHTML = data.hero_h1;
@@ -77,7 +109,7 @@ function changeLang(lang) {
     document.querySelector('.cta-primary').innerHTML = `<i class="fab fa-whatsapp"></i> ${data.btn_book}`;
     document.querySelector('.cta-secondary').innerHTML = `<i class="fas fa-phone"></i> ${data.btn_call}`;
 
-    // 16 Sanskaar Section Update
+    // 16 Sanskaar Update
     document.querySelector('#services .section-title').textContent = data.services_title;
     document.querySelector('#services .section-subtitle').textContent = data.services_subtitle;
     
@@ -86,7 +118,7 @@ function changeLang(lang) {
         if(data.s[index]) h3.textContent = data.s[index];
     });
 
-    // Booking Section
+    // Booking Form
     document.querySelector('#booking .section-title').textContent = data.booking_title;
     document.querySelector('input[name="fullName"]').placeholder = data.form_name;
     document.querySelector('input[name="phone"]').placeholder = data.form_phone;
@@ -101,14 +133,14 @@ function changeLang(lang) {
     document.getElementById('langDropdown').classList.remove('active');
 }
 
-// 3. Toggle Language Dropdown
+// 3. UI Helper Functions
 function toggleLang() {
     document.getElementById('langDropdown').classList.toggle('active');
 }
 
-// 4. Particle Canvas Animation
 const initParticles = () => {
     const canvas = document.getElementById('particles');
+    if(!canvas) return;
     const ctx = canvas.getContext('2d');
     let w, h, particles = [];
 
@@ -148,35 +180,35 @@ const initParticles = () => {
     setCanvasSize(); createParticles(); draw();
 };
 
-// 5. Smooth Scroll
 const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if(element) {
         element.scrollIntoView({ behavior: 'smooth' });
         document.getElementById('navMenu').classList.remove('active');
-        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
     }
 };
 
-// 6. Mobile Menu Toggle
 const toggleMenu = () => {
     document.getElementById('navMenu').classList.toggle('active');
 };
 
-// 7. Counter Animation
 const animateCounters = () => {
     document.querySelectorAll('.stat-number').forEach(el => {
         const targetStr = el.dataset.target.replace('K', '');
-        const target = parseFloat(targetStr) * (el.dataset.target.includes('K') ? 1000 : 1);
+        const isK = el.dataset.target.includes('K');
+        const target = parseFloat(targetStr) * (isK ? 1000 : 1);
         let count = 0;
         const increment = target / 50;
 
         const updateCount = () => {
             if (count < target) {
                 count += increment;
-                el.innerText = Math.ceil(count).toLocaleString();
-                if(el.dataset.target === "4.9") el.innerText = "4.9"; 
-                else setTimeout(updateCount, 30);
+                if (el.dataset.target === "4.9") {
+                    el.innerText = "4.9";
+                } else {
+                    el.innerText = Math.ceil(count).toLocaleString();
+                }
+                setTimeout(updateCount, 30);
             } else {
                 el.innerText = el.dataset.target;
             }
@@ -185,7 +217,7 @@ const animateCounters = () => {
     });
 };
 
-// 8. Form Submission
+// 4. Form Logic
 document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const name = this.querySelector('input[name="fullName"]').value;
@@ -197,7 +229,7 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
     window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
 });
 
-// 9. Intersection Observer (Scroll Animation)
+// 5. Scroll Animations
 const observerOptions = { threshold: 0.1 };
 const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -208,7 +240,6 @@ const sectionObserver = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// 10. Global Event Listeners
 window.addEventListener('DOMContentLoaded', () => {
     initParticles();
     document.querySelectorAll('.section').forEach(el => {
@@ -224,7 +255,6 @@ window.addEventListener('click', (e) => {
     }
 });
 
-// Inline Styles for Reveal
 document.head.insertAdjacentHTML('beforeend', `
     <style>
         .reveal-init { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
