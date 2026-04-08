@@ -1,4 +1,81 @@
-/* =========================
+/**
+ * PANDIT SEVA - PROFESSIONAL MARKETPLACE SCRIPT
+ * Features: Ken Burns Slider, Real-time Search, AOS, Navbar FX
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 1. --- PREMIUM HERO SLIDER (Ken Burns Effect) ---
+    const slides = document.querySelectorAll('.slide');
+    let currentSlideIndex = 0;
+    const slideInterval = 6000; // 6 Seconds
+
+    function nextSlide() {
+        if (slides.length === 0) return;
+        
+        // Remove active from current
+        slides[currentSlideIndex].classList.remove('active');
+        
+        // Calculate next index
+        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+        
+        // Add active to next
+        slides[currentSlideIndex].classList.add('active');
+    }
+
+    // Shuru karo slider
+    if (slides.length > 0) {
+        setInterval(nextSlide, slideInterval);
+    }
+
+
+    // 2. --- REAL-TIME MARKETPLACE SEARCH ---
+    const searchInput = document.getElementById('searchInput');
+    
+    // Check agar element exists karta hai
+    if (searchInput) {
+        searchInput.addEventListener('keyup', () => {
+            const filterValue = searchInput.value.toLowerCase();
+            const expertCards = document.querySelectorAll('.pandit-card');
+
+            expertCards.forEach(card => {
+                // Card ka attribute check karein (Marriage, Namkaran etc)
+                const serviceTitle = card.getAttribute('data-title').toLowerCase();
+                const panditName = card.querySelector('h3').innerText.toLowerCase();
+
+                if (serviceTitle.includes(filterValue) || panditName.includes(filterValue)) {
+                    card.style.display = "block";
+                    card.style.animation = "fadeIn 0.5s ease forwards";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    }
+
+
+    // 3. --- NAVBAR SCROLL EFFECT ---
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            navbar.style.background = "rgba(9, 10, 15, 0.98)";
+            navbar.style.padding = "10px 8%";
+        } else {
+            navbar.style.background = "rgba(9, 10, 15, 0.95)";
+            navbar.style.padding = "15px 8%";
+        }
+    });
+
+});
+
+// FadeIn Animation for Search Results
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}`;
+document.head.appendChild(style);/* =========================
    DOM READY
 ========================= */
 document.addEventListener("DOMContentLoaded", () => {
