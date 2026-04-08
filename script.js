@@ -1,4 +1,45 @@
-let currentLang = 'hi';
+// Language State
+let currentLang = 'hi'; 
+
+function toggleLanguage() {
+    // Switch Language State
+    if (currentLang === 'hi') {
+        currentLang = 'en';
+        document.getElementById('langText').innerText = 'हिन्दी';
+    } else {
+        currentLang = 'hi';
+        document.getElementById('langText').innerText = 'EN';
+    }
+
+    // Saare elements dhundo jisme translation hai
+    const translateElements = document.querySelectorAll('[data-hi]');
+
+    translateElements.forEach(el => {
+        // Naya text nikalo attribute se (data-hi ya data-en)
+        const newText = el.getAttribute(`data-${currentLang}`);
+        
+        if (newText) {
+            // Agar dropdown (Select) ka option hai
+            if (el.tagName === 'OPTION') {
+                el.text = newText;
+            } else {
+                // Normal text badlo
+                el.innerText = newText;
+            }
+        }
+    });
+    
+    console.log("Language switched to: " + currentLang);
+}
+
+// Baki functional code
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleMobileMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
+}let currentLang = 'hi';
 
 /**
  * Language Toggle Function
