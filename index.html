@@ -3,55 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <meta name="description" content="Book verified Vedic Pandits online for Puja, Havan, Grah Pravesh, Vivah & more. Trusted & authentic rituals.">
+    <meta name="keywords" content="Pandit booking, Vedic Puja, Grah Pravesh, Vivah, Satyanarayan Katha">
+    <meta name="author" content="Pandit Seva">
+
     <title>Pandit Seva | Book Verified Vedic Pandits Online</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="top-bar">
+<!-- ===== TOP BAR ===== -->
+<header class="top-bar">
+    <div class="container flex-between">
         <p><i class="fas fa-om"></i> Shuddha Vedic Puja Services | Available 24/7</p>
-        <div class="top-links">
+        <nav class="top-links">
             <a href="#">Register as Pandit</a>
             <a href="#">Login</a>
-        </div>
+        </nav>
     </div>
+</header>
 
-    <nav class="navbar">
-        <div class="logo">PANDIT<span>SEVA</span></div>
-        <div class="nav-search">
-            <input type="text" placeholder="Search for Puja (e.g. Satyanarayan, Marriage, Grah Pravesh)...">
-            <button><i class="fas fa-search"></i> Search</button>
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="container nav-wrapper">
+
+        <div class="logo">
+            PANDIT<span>SEVA</span>
         </div>
+
+        <div class="nav-search">
+            <input type="text" placeholder="Search Puja (Satyanarayan, Vivah, Grah Pravesh...)">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
         <ul class="nav-links">
             <li><a href="#">Home</a></li>
             <li><a href="#">Muhurat</a></li>
-            <li><a href="#">16 Sanskaar</a></li>
+            <li><a href="#">Sanskaar</a></li>
             <li><a href="#" class="btn-primary">Book Now</a></li>
         </ul>
-    </nav>
 
-    <header class="hero">
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container hero-grid">
+
         <div class="hero-content">
             <span class="tagline">Divine Blessings at Your Doorstep</span>
-            <h1>Experienced Pandit Ji <br>For Every Ritual.</h1>
-            <p>Trusted by thousands for authentic Vedic rituals. Book certified Pandits for Puja, Havan, and Shodasha Sanskaars with complete Samagri.</p>
+            <h1>Experienced Pandit Ji <br> For Every Ritual</h1>
+
+            <p>
+                Trusted by thousands for authentic Vedic rituals. 
+                Book certified Pandits for Puja, Havan, and Sanskaars 
+                with complete samagri.
+            </p>
+
             <div class="hero-cta">
                 <a href="#services" class="btn-main">Book a Pandit</a>
                 <a href="#" class="btn-outline">View Muhurat</a>
             </div>
         </div>
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?auto=format&fit=crop&w=800&q=80" alt="Vedic Rituals">
-        </div>
-    </header>
 
-    <section class="categories">
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?auto=format&fit=crop&w=800&q=80" alt="Vedic Puja Ritual">
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="categories section-padding">
+    <div class="container">
+
         <div class="section-title">
             <h2>Explore Puja Categories</h2>
-            <div class="line"></div>
+            <span class="line"></span>
         </div>
+
         <div class="cat-grid">
             <div class="cat-card"><i class="fas fa-home"></i><p>Grah Pravesh</p></div>
             <div class="cat-card"><i class="fas fa-heart"></i><p>Vivah Puja</p></div>
@@ -60,61 +101,93 @@
             <div class="cat-card"><i class="fas fa-baby"></i><p>Namkaran</p></div>
             <div class="cat-card"><i class="fas fa-fire"></i><p>Maha Mrityunjaya</p></div>
         </div>
-    </section>
 
-    <section class="services" id="services">
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services section-padding" id="services">
+    <div class="container">
+
         <div class="section-title">
             <h2>Our Specialized Services</h2>
         </div>
+
         <div class="service-grid">
-            <div class="s-card">
-                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80" alt="Satyanarayan">
+
+            <!-- Card 1 -->
+            <article class="s-card">
+                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80" alt="Satyanarayan Puja">
                 <div class="s-info">
                     <h4>Satyanarayan Katha</h4>
-                    <p><i class="fas fa-star gold"></i> 4.9 (1.5k bookings)</p>
-                    <span class="price">Starts at ₹2,100</span>
+                    <p><i class="fas fa-star"></i> 4.9 (1.5k bookings)</p>
+                    <span class="price">₹2,100 onwards</span>
                     <button class="btn-book">Book Slot</button>
                 </div>
-            </div>
-            <div class="s-card">
-                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Marriage">
+            </article>
+
+            <!-- Card 2 -->
+            <article class="s-card">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" alt="Vedic Marriage">
                 <div class="s-info">
                     <h4>Vedic Vivah Sanskaar</h4>
-                    <p><i class="fas fa-star gold"></i> 5.0 (500+ Vivahs)</p>
-                    <span class="price">Starts at ₹11,000</span>
+                    <p><i class="fas fa-star"></i> 5.0 (500+ bookings)</p>
+                    <span class="price">₹11,000 onwards</span>
                     <button class="btn-book">Book Slot</button>
                 </div>
-            </div>
-            <div class="s-card">
+            </article>
+
+            <!-- Card 3 -->
+            <article class="s-card">
                 <img src="https://images.unsplash.com/photo-1614092192294-8448131139d9?auto=format&fit=crop&w=500&q=80" alt="Grah Pravesh">
                 <div class="s-info">
-                    <h4>New Home (Grah Pravesh)</h4>
-                    <p><i class="fas fa-star gold"></i> 4.8 (2k reviews)</p>
-                    <span class="price">Starts at ₹5,100</span>
+                    <h4>Grah Pravesh Puja</h4>
+                    <p><i class="fas fa-star"></i> 4.8 (2k reviews)</p>
+                    <span class="price">₹5,100 onwards</span>
                     <button class="btn-book">Book Slot</button>
                 </div>
-            </div>
-        </div>
-    </section>
+            </article>
 
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <div class="logo" style="color:white">PANDIT<span>SEVA</span></div>
-                <p>Spreading divinity through authentic Vedic rituals and certified Pandits.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Popular Puja</h4>
-                <ul><li>Grah Pravesh</li><li>Satyanarayan Katha</li><li>Rudrabhishek</li></ul>
-            </div>
-            <div class="footer-col">
-                <h4>Support</h4>
-                <ul><li>Contact Us</li><li>Refund Policy</li><li>Pandit Login</li></ul>
-            </div>
         </div>
-        <div class="bottom-text">© 2026 Pandit Seva Marketplace. Built for Spiritual Excellence.</div>
-    </footer>
 
-    <script src="script.js"></script>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div class="footer-col">
+            <div class="logo white">PANDIT<span>SEVA</span></div>
+            <p>Spreading divinity through authentic Vedic rituals and certified Pandits.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Popular Puja</h4>
+            <ul>
+                <li>Grah Pravesh</li>
+                <li>Satyanarayan Katha</li>
+                <li>Rudrabhishek</li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li>Contact Us</li>
+                <li>Refund Policy</li>
+                <li>Pandit Login</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="bottom-text">
+        © 2026 Pandit Seva Marketplace. All rights reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
