@@ -1,4 +1,4 @@
-// 1. Translation Data (सारा टेक्स्ट यहाँ है)
+// 1. Translation Data
 const translations = {
     hi: {
         nav_home: "होम",
@@ -12,14 +12,10 @@ const translations = {
         stat_rating: "⭐ रेटिंग",
         btn_book: "अभी बुक करें",
         btn_call: "कॉल करें",
-        services_title: "हमारी मुख्य सेवाएं",
-        services_subtitle: "हर शुभ कार्य के लिए विशेषज्ञ पंडित उपलब्ध",
-        service1_title: "गृह प्रवेश पूजा",
-        service1_p: "नए घर में सुख-शांति हेतु वास्तु शांति पूजा।<br>सामग्री सहित पूर्ण सेवा।",
-        service2_title: "महामृत्युंजय जाप",
-        service2_p: "108 माला जाप। स्वास्थ्य और दीर्घायु हेतु।<br>वैदिक विधि अनुसार।",
-        service3_title: "नामकरण संस्कार",
-        service3_p: "नवजात शिशु का ज्योतिषीय नामकरण।<br>शुभ नक्षत्र आधारित।",
+        services_title: "षोडश (16) संस्कार",
+        services_subtitle: "गर्भाधान से अंत्येष्टि तक, हम आपके हर धार्मिक अनुष्ठान के लिए अनुभवी पंडित उपलब्ध कराते हैं।",
+        // 16 Sanskaars in Hindi
+        s: ["गर्भाधान", "पुंसवन", "सीमन्तोन्नयन", "जातकर्म", "नामकरण", "निष्क्रमण", "अन्नप्राशन", "चूड़ाकर्म", "कर्णवेध", "यज्ञोपवीत", "वेदारंभ", "केशान्त", "समावर्तन", "विवाह", "वानप्रस्थ", "अंत्येष्टि"],
         booking_title: "2 मिनट में बुकिंग",
         form_name: "पूरा नाम",
         form_phone: "मोबाइल नंबर",
@@ -29,17 +25,6 @@ const translations = {
         footer_links_title: "त्वरित लिंक",
         footer_contact_title: "संपर्क करें"
     },
-    // Translation Update for 16 Sanskaar
-en: {
-    // ... बाकी पहले वाला
-    services_title: "The 16 Vedic Sanskaars",
-    services_subtitle: "From birth to the final journey, we provide expert Pandits for all 16 sacred rituals.",
-    // यहाँ आप 16 नाम इंग्लिश में डाल सकते हैं
-    s1: "Garbhadhan", s2: "Punsavan", s3: "Simantonnayan", s4: "Jatkarma",
-    s5: "Namkaran", s6: "Nishkraman", s7: "Annaprasan", s8: "Chudakarma",
-    s9: "Karnavedh", s10: "Yagyopaveet", s11: "Vedarambh", s12: "Keshant",
-    s13: "Samavartan", s14: "Vivah", s15: "Vanaprastha", s16: "Antyesti"
-}
     en: {
         nav_home: "Home",
         nav_services: "Services",
@@ -52,14 +37,10 @@ en: {
         stat_rating: "⭐ Rating",
         btn_book: "Book Now",
         btn_call: "Call Now",
-        services_title: "Our Main Services",
-        services_subtitle: "Expert Pandits available for every auspicious occasion",
-        service1_title: "Griha Pravesh",
-        service1_p: "Vastu Shanti Pooja for peace in your new home.<br>Full service including materials.",
-        service2_title: "Mahamrityunjay Jap",
-        service2_p: "108 Mala Jap for health and longevity.<br>As per Vedic rituals.",
-        service3_title: "Namkaran Sanskar",
-        service3_p: "Astrological naming of the newborn.<br>Based on auspicious Nakshatra.",
+        services_title: "The 16 Vedic Sanskaars",
+        services_subtitle: "From birth to the final journey, we provide expert Pandits for all 16 sacred rituals.",
+        // 16 Sanskaars in English
+        s: ["Garbhadhan", "Punsavan", "Simantonnayan", "Jatkarma", "Namkaran", "Nishkraman", "Annaprasan", "Chudakarma", "Karnavedh", "Yagyopaveet", "Vedarambh", "Keshant", "Samavartan", "Vivah", "Vanaprastha", "Antyesti"],
         booking_title: "Book in 2 Minutes",
         form_name: "Full Name",
         form_phone: "Mobile Number",
@@ -96,22 +77,19 @@ function changeLang(lang) {
     document.querySelector('.cta-primary').innerHTML = `<i class="fab fa-whatsapp"></i> ${data.btn_book}`;
     document.querySelector('.cta-secondary').innerHTML = `<i class="fas fa-phone"></i> ${data.btn_call}`;
 
-    // Services Section
+    // 16 Sanskaar Section Update
     document.querySelector('#services .section-title').textContent = data.services_title;
     document.querySelector('#services .section-subtitle').textContent = data.services_subtitle;
     
-    const serviceCards = document.querySelectorAll('.service-card');
-    serviceCards[0].querySelector('h3').textContent = data.service1_title;
-    serviceCards[0].querySelector('p').innerHTML = data.service1_p;
-    serviceCards[1].querySelector('h3').textContent = data.service2_title;
-    serviceCards[1].querySelector('p').innerHTML = data.service2_p;
-    serviceCards[2].querySelector('h3').textContent = data.service3_title;
-    serviceCards[2].querySelector('p').innerHTML = data.service3_p;
+    const sanskaarCards = document.querySelectorAll('.sanskaar-card h3');
+    sanskaarCards.forEach((h3, index) => {
+        if(data.s[index]) h3.textContent = data.s[index];
+    });
 
     // Booking Section
     document.querySelector('#booking .section-title').textContent = data.booking_title;
-    document.querySelector('input[placeholder="पूरा नाम"], input[placeholder="Full Name"]').placeholder = data.form_name;
-    document.querySelector('input[placeholder="मोबाइल नंबर"], input[placeholder="Mobile Number"]').placeholder = data.form_phone;
+    document.querySelector('input[name="fullName"]').placeholder = data.form_name;
+    document.querySelector('input[name="phone"]').placeholder = data.form_phone;
     document.querySelector('select[name="poojaType"] option:first-child').textContent = data.form_select;
     document.querySelector('.book-btn').innerHTML = `<i class="fab fa-whatsapp"></i> ${data.form_btn}`;
 
@@ -196,8 +174,8 @@ const animateCounters = () => {
         const updateCount = () => {
             if (count < target) {
                 count += increment;
-                el.innerText = Math.ceil(count).toLocaleString() + (el.dataset.target.includes('.') ? '' : '');
-                if(el.dataset.target === "4.9") el.innerText = "4.9"; // Fixed for rating
+                el.innerText = Math.ceil(count).toLocaleString();
+                if(el.dataset.target === "4.9") el.innerText = "4.9"; 
                 else setTimeout(updateCount, 30);
             } else {
                 el.innerText = el.dataset.target;
@@ -210,8 +188,8 @@ const animateCounters = () => {
 // 8. Form Submission
 document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    const name = this.querySelector('input[type="text"]').value;
-    const phone = this.querySelector('input[type="tel"]').value;
+    const name = this.querySelector('input[name="fullName"]').value;
+    const phone = this.querySelector('input[name="phone"]').value;
     const pooja = this.querySelector('select').value;
     const date = this.querySelector('input[type="date"]').value;
 
@@ -241,7 +219,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
 window.addEventListener('click', (e) => {
     if (!e.target.closest('.lang-selector')) {
-        document.getElementById('langDropdown').classList.remove('active');
+        const dropdown = document.getElementById('langDropdown');
+        if(dropdown) dropdown.classList.remove('active');
     }
 });
 
