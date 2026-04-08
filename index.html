@@ -1,71 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pandit Seva | Verified Vedic Pandits Online</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-    <link rel="stylesheet" href="style.css">
+    <title>AstroTalk Clone - ज्योतिष परामर्श</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; color: #fff; overflow-x: hidden; background: #000; }
+        
+        /* Animated Stars Background */
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+        
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; background: linear-gradient(45deg, #ffd700, #ff69b4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: #fff; text-decoration: none; position: relative; transition: color 0.3s; }
+        .nav-links a:hover { color: #ffd700; }
+        .dropdown { position: relative; }
+        .dropdown-content { display: none; position: absolute; background: rgba(0,0,0,0.9); min-width: 160px; box-shadow: 0 8px 32px rgba(255,215,0,0.2); border-radius: 10px; top: 100%; left: 0; z-index: 1001; padding: 1rem; }
+        .dropdown:hover .dropdown-content { display: block; animation: fadeIn 0.3s; }
+        .dropdown-content a { display: block; padding: 0.5rem 1rem; font-size: 0.9rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 2rem; position: relative; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; animation: glow 2s ease-in-out infinite alternate; }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 600px; }
+        .cta { background: linear-gradient(45deg, #ffd700, #ff69b4); color: #000; padding: 1rem 2rem; border: none; border-radius: 50px; font-size: 1.2rem; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .cta:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(255,215,0,0.5); }
+        @keyframes glow { from { text-shadow: 0 0 20px #ffd700; } to { text-shadow: 0 0 30px #ff69b4, 0 0 40px #ffd700; } }
+        
+        /* About Section */
+        .about { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .about h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+        .about p { font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: 0 auto 2rem; animation: slideIn 1s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Services Section */
+        .services { padding: 5rem 2rem; background: rgba(255,255,255,0.05); }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; backdrop-filter: blur(10px); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(255,215,0,0.3); }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        
+        /* Reviews Section */
+        .reviews { padding: 5rem 2rem; }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .review { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 15px; text-align: center; }
+        
+        /* Contact Section */
+        .contact { padding: 5rem 2rem; background: rgba(255,255,255,0.05); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 3rem auto 0; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        input, select, textarea { padding: 1rem; border: none; border-radius: 10px; background: rgba(255,255,255,0.2); color: #fff; }
+        button { background: linear-gradient(45deg, #ffd700, #ff69b4); color: #000; padding: 1rem; border: none; border-radius: 10px; cursor: pointer; transition: transform 0.3s; }
+        button:hover { transform: scale(1.02); }
+        
+        /* Footer */
+        footer { padding: 2rem; text-align: center; background: rgba(0,0,0,0.8); }
+        .social-icons { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+        .social-icons a { color: #ffd700; font-size: 1.5rem; transition: color 0.3s; }
+        .social-icons a:hover { color: #ff69b4; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Mobile menu can be added later */
+            .hero h1 { font-size: 2.5rem; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
 </head>
 <body>
-
-    <nav class="navbar" id="navbar">
-        <a href="#" class="logo">PANDIT<span>SEVA</span></a>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#sanskaar">16 Sanskaar</a></li>
-            <li><a href="#pujas">Puja Services</a></li>
-            <li><a href="#muhurat">Shubh Muhurat</a></li>
-            <li><a href="#" class="btn-book">Book Now</a></li>
-        </ul>
-    </nav>
-
-    <header class="hero">
-        <div class="slider-container">
-            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1561059488-916d69792237?q=80&w=1920');"></div>
-            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?q=80&w=1920');"></div>
-            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1545208393-596371BA9a3c?q=80&w=1920');"></div>
-        </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content" data-aos="fade-up">
-            <h1>Sanctuary of <br><span>Vedic Wisdom.</span></h1>
-            <p>Connect with India's most authentic Vedic Pandits for Pujas and holistic wellness rituals.</p>
-            <div class="search-container">
-                <input type="text" id="searchInput" placeholder="Search Puja or Havan (Vivah, Satyanarayan, Mundan)...">
-                <button><i class="fas fa-search"></i> Search</button>
-            </div>
-        </div>
-    </header>
-
-    <section class="section grey-bg" id="pujas" style="background:#fdf9f3;">
-        <div class="text-center" style="text-align:center; margin-bottom:60px;">
-            <h2 style="font-size:3rem; color:var(--maroon);">Vedic Puja Services</h2>
-        </div>
-        <div class="grid-cards">
-            <div class="puja-card" data-aos="fade-up">
-                <div class="card-img-container">
-                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600">
-                </div>
-                <div class="card-body">
-                    <h3>Satyanarayan Katha</h3>
-                    <p>Authentic Katha and Puja Vidhi by Vedic masters.</p>
-                    <div class="card-footer">
-                        <span class="price">₹2,100</span>
-                        <button class="btn-outline">Learn More</button>
+    <canvas id="stars"></canvas>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="logo">AstroTalk</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#astrology">Astrology</a>
+                    <div class="dropdown-content">
+                        <a href="#">Kundli</a>
+                        <a href="#">Horoscope</a>
+                        <a href="#">Matchmaking</a>
                     </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#numerology">Numerology</a>
+                    <div class="dropdown-content">
+                        <a href="#">Name Analysis</a>
+                        <a href="#">Number Predictions</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#vastu">Vastu</a>
+                    <div class="dropdown-content">
+                        <a href="#">Home Vastu</a>
+                        <a href="#">Office Vastu</a>
+                    </div>
+                </li>
+                <li><a href="#contact">Book Consultation</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section id="home" class="hero">
+        <h1>अपना भविष्य जानें</h1>
+        <p>भारत के सर्वश्रेष्ठ ज्योतिषियों से चैट, कॉल या वीडियो पर परामर्श लें। आज ही फ्री कुंडली बनवाएं!</p>
+        <button class="cta" onclick="scrollToContact()">अभी बात करें</button>
+    </section>
+    
+    <section class="about">
+        <h2>ज्योतिष के बारे में</h2>
+        <p>ज्योतिष प्राचीन विद्या है जो ग्रहों की स्थिति से जीवन की भविष्यवाणी करती है। हमारी टीम अनुभवी ज्योतिषी आपके कुंडली विश्लेषण, विवाह मिलान और उपाय सुझाती है।</p>
+        <p>ऑनलाइन सुविधा से कहीं भी, कभी भी परामर्श लें। लाखों उपयोगकर्ताओं का विश्वास!</p>
+    </section>
+    
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">हमारी सेवाएं</h2>
+            <div class="grid">
+                <div class="service-card">
+                    <h3>लाइव चैट</h3>
+                    <p>तुरंत टेक्स्ट चैट से सवाल पूछें।</p>
+                </div>
+                <div class="service-card">
+                    <h3>वॉइस कॉल</h3>
+                    <p>फोन पर व्यक्तिगत परामर्श।</p>
+                </div>
+                <div class="service-card">
+                    <h3>कुंडली रिपोर्ट</h3>
+                    <p>विस्तृत जन्म कुंडली विश्लेषण।</p>
+                </div>
+                <div class="service-card">
+                    <h3>राशिफल</h3>
+                    <p>दैनिक, साप्ताहिक भविष्यफल।</p>
                 </div>
             </div>
         </div>
     </section>
-
+    
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">ग्राहक समीक्षाएं</h2>
+            <div class="review-grid">
+                <div class="review">"बहुत सटीक भविष्यवाणी! सिफारिश करता हूं।" - राहुल</div>
+                <div class="review">"मेरी समस्या हल हो गई। धन्यवाद!" - प्रिया</div>
+                <div class="review">"बेस्ट ज्योतिष ऐप। आसान और विश्वसनीय।" - अमित</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">परामर्श बुक करें</h2>
+            <div class="contact-grid">
+                <div>
+                    <h3>तुरंत संपर्क करें</h3>
+                    <p>24/7 उपलब्ध। कॉल या चैट पर बात करें।</p>
+                </div>
+                <form id="contactForm">
+                    <input type="text" placeholder="नाम" required>
+                    <input type="date" id="birthDate" required>
+                    <input type="time" id="birthTime" required>
+                    <input type="text" placeholder="जन्म स्थान" required>
+                    <select required>
+                        <option value="">सेवा चुनें</option>
+                        <option>कुंडली</option>
+                        <option>विवाह मिलान</option>
+                        <option>राशिफल</option>
+                    </select>
+                    <textarea placeholder="संदेश" rows="5" required></textarea>
+                    <button type="submit">संदेश भेजें</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
     <footer>
-        <div class="bottom-text" style="text-align:center;">© 2026 Pandit Seva | Authentic Vedic Traditions</div>
+        <p>&copy; 2026 AstroTalk Clone. सभी अधिकार सुरक्षित।</p>
+        <div class="social-icons">
+            <a href="#">📘</a>
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+        </div>
     </footer>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="script.js"></script>
+    
+    <script>
+        // Stars Animation
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let stars = [];
+        for(let i=0; i<200; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                speed: Math.random() * 0.5 + 0.1
+            });
+        }
+        function animateStars() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = '#fff';
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+                ctx.fill();
+                star.y += star.speed;
+                if(star.y > canvas.height) star.y = 0;
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Smooth Scroll
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Form Submit
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('आपका संदेश सफलतापूर्वक भेजा गया! जल्द ही संपर्क करेंगे।');
+        });
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if(window.scrollY > 50) {
+                nav.style.background = 'rgba(0,0,0,0.95)';
+            } else {
+                nav.style.background = 'rgba(0,0,0,0.8)';
+            }
+        });
+    </script>
 </body>
 </html>
