@@ -3,140 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pandit Seva | Verified Pandit & Yoga Services</title>
+    <title>Pandit Seva | Verified Vedic Pandits Online</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <style>
-        /* 1. SIMPLE PROFESSIONAL CSS */
-        :root {
-            --primary: #FF8C00; /* Saffron */
-            --secondary: #8B0000; /* Deep Red/Maroon */
-            --dark: #1a1a1a;
-            --light-bg: #f9f9f9;
-            --white: #ffffff;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
-        body { background: var(--white); color: var(--dark); line-height: 1.6; }
-        html { scroll-behavior: smooth; }
-
-        /* Navigation */
-        .navbar {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 8%; background: var(--white); position: sticky; top: 0;
-            z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .logo { font-size: 24px; font-weight: 800; color: var(--primary); text-decoration: none; }
-        .logo span { color: var(--secondary); }
-        .nav-links { list-style: none; display: flex; gap: 30px; }
-        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 15px; transition: 0.3s; }
-        .nav-links a:hover { color: var(--primary); }
-
-        /* Simple Hero Slider */
-        .hero { height: 75vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
-        .slide { position: absolute; top:0; left:0; width:100%; height:100%; background-size: cover; background-position: center; opacity: 0; transition: 1.5s ease-in-out; }
-        .slide.active { opacity: 1; }
-        .hero-overlay { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1; }
-        
-        .hero-content { position: relative; z-index: 10; max-width: 800px; padding: 0 20px; }
-        .hero-content h1 { font-family: 'Playfair Display'; font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 20px; }
-        .btn-main { background: var(--primary); color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
-        .btn-main:hover { background: var(--secondary); transform: translateY(-3px); }
-
-        /* Section Styling */
-        .section { padding: 80px 8%; }
-        .section-title { text-align: center; margin-bottom: 50px; }
-        .section-title h2 { font-family: 'Playfair Display'; font-size: 32px; color: var(--secondary); }
-        
-        /* Service Cards */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee; transition: 0.3s; }
-        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
-        .card img { width: 100%; height: 220px; object-fit: cover; }
-        .card-body { padding: 25px; }
-        .card-body h3 { font-family: 'Playfair Display'; font-size: 22px; margin-bottom: 10px; }
-        .card-body p { color: #666; font-size: 14px; margin-bottom: 20px; }
-        
-        .price-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 15px; }
-        .price { font-weight: 700; color: var(--primary); font-size: 18px; }
-        .btn-sm { padding: 8px 18px; border: 1px solid var(--primary); border-radius: 4px; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: bold; }
-        .btn-sm:hover { background: var(--primary); color: white; }
-
-        /* Footer */
-        footer { background: #1a1a1a; color: white; padding: 50px 8% 20px; text-align: center; }
-        .footer-links { margin-bottom: 20px; }
-        .footer-links a { color: #999; margin: 0 15px; text-decoration: none; font-size: 14px; }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <a href="#" class="logo">PANDIT<span>SEVA</span></a>
         <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#puja">Pujas</a></li>
-            <li><a href="#yoga">Yoga</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#">Home</a></li>
+            <li><a href="#sanskaar">16 Sanskaar</a></li>
+            <li><a href="#pujas">Puja Services</a></li>
+            <li><a href="#muhurat">Shubh Muhurat</a></li>
+            <li><a href="#" class="btn-book">Book Now</a></li>
         </ul>
     </nav>
 
-    <header class="hero" id="home">
-        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1920');"></div>
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?q=80&w=1920');"></div>
-        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1561059488-916d69792237?q=80&w=1920');"></div>
-        
+    <header class="hero">
+        <div class="slider-container">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1561059488-916d69792237?q=80&w=1920');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?q=80&w=1920');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1545208393-596371BA9a3c?q=80&w=1920');"></div>
+        </div>
         <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1>Traditional Vedic Puja & <br>Holistic Yoga Services</h1>
-            <a href="#puja" class="btn-main">Book Pandit Ji</a>
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Sanctuary of <br><span>Vedic Wisdom.</span></h1>
+            <p>Connect with India's most authentic Vedic Pandits for Pujas and holistic wellness rituals.</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search Puja or Havan (Vivah, Satyanarayan, Mundan)...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
         </div>
     </header>
 
-    <section class="section" id="puja">
-        <div class="section-title">
-            <h2>Our Puja Services</h2>
+    <section class="section grey-bg" id="pujas" style="background:#fdf9f3;">
+        <div class="text-center" style="text-align:center; margin-bottom:60px;">
+            <h2 style="font-size:3rem; color:var(--maroon);">Vedic Puja Services</h2>
         </div>
-        <div class="grid">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600" alt="Marriage">
-                <div class="card-body">
-                    <h3>Vivah Sanskaar</h3>
-                    <p>Authentic wedding rituals and chants by certified Vedic Pandits.</p>
-                    <div class="price-row">
-                        <span class="price">₹11,000/-</span>
-                        <a href="#" class="btn-sm">Book Now</a>
-                    </div>
+        <div class="grid-cards">
+            <div class="puja-card" data-aos="fade-up">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600">
                 </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=600" alt="Namkaran">
                 <div class="card-body">
-                    <h3>Namkaran Sanskaar</h3>
-                    <p>Naming ceremony based on Shubh Muhurat and Nakshatra.</p>
-                    <div class="price-row">
-                        <span class="price">₹2,100/-</span>
-                        <a href="#" class="btn-sm">Book Now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="yoga" style="background: var(--light-bg);">
-        <div class="section-title">
-            <h2>Yoga & Meditation</h2>
-        </div>
-        <div class="grid">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600" alt="Yoga">
-                <div class="card-body">
-                    <h3>Hatha Yoga Class</h3>
-                    <p>Improve flexibility and inner peace with our expert Yoga masters.</p>
-                    <div class="price-row">
-                        <span class="price">₹499 /Session</span>
-                        <a href="#" class="btn-sm">Join Now</a>
+                    <h3>Satyanarayan Katha</h3>
+                    <p>Authentic Katha and Puja Vidhi by Vedic masters.</p>
+                    <div class="card-footer">
+                        <span class="price">₹2,100</span>
+                        <button class="btn-outline">Learn More</button>
                     </div>
                 </div>
             </div>
@@ -144,244 +62,10 @@
     </section>
 
     <footer>
-        <div class="footer-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Contact Us</a>
-        </div>
-        <p>© 2026 Pandit Seva | Authentic Traditions for a Modern World</p>
+        <div class="bottom-text" style="text-align:center;">© 2026 Pandit Seva | Authentic Vedic Traditions</div>
     </footer>
 
-    <script>
-        // SIMPLE SLIDER LOGIC
-        const slides = document.querySelectorAll('.slide');
-        let current = 0;
-        setInterval(() => {
-            slides[current].classList.remove('active');
-            current = (current + 1) % slides.length;
-            slides[current].classList.add('active');
-        }, 5000);
-    </script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Pandit Seva | Verified Vedic Pandits & Yoga Masters</title>
-
-<meta name="description" content="Book verified Pandits & Yoga Masters online for puja, rituals and wellness.">
-
-<!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-
-<!-- Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-<!-- AOS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-
-<!-- CSS -->
-<link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<!-- ================= NAVBAR ================= -->
-<nav class="navbar" id="navbar">
-    <div class="container nav-wrapper">
-
-        <a href="#" class="logo">PANDIT<span>SEVA</span></a>
-
-        <!-- MOBILE MENU BTN -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="fas fa-bars"></i>
-        </div>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#">Home</a></li>
-            <li><a href="#sanskaar">Sanskaar</a></li>
-            <li><a href="#pujas">Puja</a></li>
-            <li><a href="#yoga">Yoga</a></li>
-            <li><a href="#" class="btn-book">Book Now</a></li>
-        </ul>
-
-    </div>
-</nav>
-
-<!-- ================= HERO ================= -->
-<header class="hero">
-
-    <!-- SLIDER -->
-    <div class="slider-container">
-        <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?q=80&w=1920')"></div>
-        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1920')"></div>
-        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1561059488-916d69792237?q=80&w=1920')"></div>
-    </div>
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content container" data-aos="fade-up">
-        <h1>Sanctuary of <br><span>Vedic Wisdom</span></h1>
-        <p>Book trusted Pandits & Yoga Experts for rituals and wellness.</p>
-
-        <!-- SEARCH -->
-        <div class="search-container">
-            <input type="text" id="searchInput" placeholder="Search Puja or Yoga...">
-            <button id="searchBtn"><i class="fas fa-search"></i></button>
-        </div>
-    </div>
-
-</header>
-
-<!-- ================= SANSKAAR ================= -->
-<section class="section" id="sanskaar">
-    <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
-            <h2>Shodasha Sanskaara</h2>
-            <p>Vedic Life Journey</p>
-        </div>
-
-        <div class="grid-cards">
-
-            <!-- CARD -->
-            <div class="puja-card searchable" data-aos="fade-up">
-                <div class="card-img-container">
-                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600">
-                </div>
-                <div class="card-body">
-                    <h3>Vivah Sanskaar</h3>
-                    <p>Traditional Vedic marriage rituals.</p>
-                    <div class="card-footer">
-                        <span class="price">₹11,000</span>
-                        <button class="btn-outline">Book</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="puja-card searchable" data-aos="fade-up" data-aos-delay="200">
-                <div class="card-img-container">
-                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=600">
-                </div>
-                <div class="card-body">
-                    <h3>Namkaran</h3>
-                    <p>Child naming ceremony.</p>
-                    <div class="card-footer">
-                        <span class="price">₹2,100</span>
-                        <button class="btn-outline">Book</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- ================= PUJA SERVICES ================= -->
-<section class="section grey-bg" id="pujas">
-    <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
-            <h2>Puja Services</h2>
-        </div>
-
-        <div class="grid-cards">
-
-            <div class="puja-card searchable" data-aos="fade-up">
-                <div class="card-img-container">
-                    <img src="https://images.unsplash.com/photo-1614092192294-8448131139d9?q=80&w=600">
-                </div>
-                <div class="card-body">
-                    <h3>Grah Pravesh</h3>
-                    <p>New home blessing rituals.</p>
-                    <div class="card-footer">
-                        <span class="price">₹5100</span>
-                        <button class="btn-outline">Book</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- ================= YOGA ================= -->
-<section class="section" id="yoga">
-    <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
-            <h2>Yoga & Wellness</h2>
-        </div>
-
-        <div class="grid-cards">
-
-            <div class="puja-card searchable" data-aos="fade-up">
-                <div class="card-img-container">
-                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600">
-                </div>
-                <div class="card-body">
-                    <h3>Hatha Yoga</h3>
-                    <p>Mind-body balance session.</p>
-                    <div class="card-footer">
-                        <span class="price">₹499/hr</span>
-                        <button class="btn-outline">Book</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="footer">
-    <div class="container">
-        <p>© 2026 Pandit Seva | All Rights Reserved</p>
-    </div>
-</footer>
-
-<!-- ================= SCRIPTS ================= -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-
-<script>
-/* AOS INIT */
-AOS.init({ duration: 1000, once: true });
-
-/* MOBILE MENU */
-const toggle = document.getElementById("menuToggle");
-const nav = document.getElementById("navLinks");
-
-toggle.addEventListener("click", () => {
-    nav.classList.toggle("active");
-});
-
-/* SLIDER */
-const slides = document.querySelectorAll(".slide");
-let index = 0;
-
-setInterval(() => {
-    slides[index].classList.remove("active");
-    index = (index + 1) % slides.length;
-    slides[index].classList.add("active");
-}, 5000);
-
-/* SEARCH FILTER */
-const searchInput = document.getElementById("searchInput");
-const cards = document.querySelectorAll(".searchable");
-
-searchInput.addEventListener("input", () => {
-    const val = searchInput.value.toLowerCase();
-
-    cards.forEach(card => {
-        card.style.display = card.innerText.toLowerCase().includes(val)
-            ? "block"
-            : "none";
-    });
-});
-</script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
