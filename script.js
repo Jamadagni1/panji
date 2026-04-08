@@ -29,6 +29,17 @@ const translations = {
         footer_links_title: "त्वरित लिंक",
         footer_contact_title: "संपर्क करें"
     },
+    // Translation Update for 16 Sanskaar
+en: {
+    // ... बाकी पहले वाला
+    services_title: "The 16 Vedic Sanskaars",
+    services_subtitle: "From birth to the final journey, we provide expert Pandits for all 16 sacred rituals.",
+    // यहाँ आप 16 नाम इंग्लिश में डाल सकते हैं
+    s1: "Garbhadhan", s2: "Punsavan", s3: "Simantonnayan", s4: "Jatkarma",
+    s5: "Namkaran", s6: "Nishkraman", s7: "Annaprasan", s8: "Chudakarma",
+    s9: "Karnavedh", s10: "Yagyopaveet", s11: "Vedarambh", s12: "Keshant",
+    s13: "Samavartan", s14: "Vivah", s15: "Vanaprastha", s16: "Antyesti"
+}
     en: {
         nav_home: "Home",
         nav_services: "Services",
