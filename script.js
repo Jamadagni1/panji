@@ -1,4 +1,38 @@
-// [पिछली वाली पूरी script.js यहाँ रहेगी, बस ये 2-3 फंक्शन नीचे चेक कर लें]
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialize Scroll Animations
+    AOS.init({ duration: 1000, once: true });
+
+    // 2. Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 80) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    });
+
+    // 3. Ultra-Smooth Ken Burns Slider
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function startSlider() {
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 7000);
+    }
+
+    if (slides.length > 0) startSlider();
+
+    // 4. Smooth Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+});// [पिछली वाली पूरी script.js यहाँ रहेगी, बस ये 2-3 फंक्शन नीचे चेक कर लें]
 
 function toggleAccordion(e, el) { 
     e.stopPropagation(); 
