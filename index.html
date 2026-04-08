@@ -1,200 +1,144 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>पंडितजी सेवा | Divine Rituals | Delhi NCR</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #A4161A;
-            --accent: #F25C27;
-            --gold: #FDCB6E;
-            --dark: #0A0A0F;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पंडितजी सेवा</title>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; background: var(--dark); color: #e2e8f0; overflow-x: hidden; }
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
-        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+<style>
+body { margin:0; font-family: sans-serif; background:#0A0A0F; color:white; }
+section { height:100vh; padding:100px 20px; }
 
-        /* Navbar */
-        .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(10,10,15,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass-border); padding: 1rem 0; }
-        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.8rem; font-weight: 900; color: var(--gold); cursor: pointer; display: flex; align-items: center; gap: 10px; }
-        
-        .nav-menu { display: flex; list-style: none; gap: 1.5rem; }
-        .nav-link { color: #94a3b8; text-decoration: none; font-weight: 500; cursor: pointer; transition: 0.3s; }
-        .nav-link:hover, .nav-link.active { color: white; }
+/* Navbar */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(10,10,15,0.95);
+    padding: 15px;
+    z-index: 1000;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { font-size: 20px; cursor: pointer; }
 
-        .mobile-toggle { display: none; font-size: 1.5rem; color: white; cursor: pointer; }
+.nav-menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+.nav-link {
+    color: #aaa;
+    cursor: pointer;
+}
+.nav-link.active { color: orange; }
 
-        /* Sections */
-        .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 2rem 50px; }
-        .section { padding: 80px 2rem; max-width: 1200px; margin: 0 auto; }
-        
-        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-        .hero-content h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
-        .hero-content span { color: var(--accent); }
-        
-        .stat-card { background: var(--glass); padding: 1.5rem; border-radius: 15px; text-align: center; border: 1px solid var(--glass-border); }
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
-        .stat-number { font-size: 1.8rem; font-weight: 800; color: var(--gold); display: block; }
+.mobile-menu {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
 
-        .service-card { background: var(--glass); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border); text-align: center; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-
-        .booking-card { background: var(--glass); padding: 3rem; border-radius: 30px; border: 1px solid var(--glass-border); max-width: 700px; margin: 0 auto; }
-        input, select { width: 100%; padding: 1rem; margin-bottom: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white; }
-        .btn { width: 100%; padding: 1.2rem; background: var(--accent); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1.1rem; }
-
-        @media (max-width: 768px) {
-            .hero-grid { grid-template-columns: 1fr; text-align: center; }
-            .nav-menu { position: fixed; top: 70px; left: 0; width: 100%; background: #0A0A0F; flex-direction: column; padding: 2rem; display: none; }
-            .nav-menu.active { display: flex; }
-            .mobile-toggle { display: block; }
-            .hero-content h1 { font-size: 2.5rem; }
-        }
-    </style>
+/* Mobile */
+@media(max-width:768px){
+    .nav-menu{
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #111;
+        transform: translateY(-200%);
+        transition: 0.3s;
+    }
+    .nav-menu.active { transform: translateY(0); }
+    .mobile-menu { display:block; }
+}
+</style>
 </head>
+
 <body>
 
-    <canvas id="particles"></canvas>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">पंडितजी</div>
 
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo" onclick="scrollToId('hero')"><i class="fas fa-om"></i> पंडितजी</div>
-            <div class="mobile-toggle" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a class="nav-link active" onclick="scrollToId('hero')">होम</a></li>
-                <li><a class="nav-link" onclick="scrollToId('services')">सेवाएं</a></li>
-                <li><a class="nav-link" onclick="scrollToId('booking')">बुकिंग</a></li>
-                <li><a class="nav-link" href="tel:+919876543210"><i class="fas fa-phone"></i> कॉल</a></li>
-            </ul>
-        </div>
-    </nav>
+        <i class="fas fa-bars mobile-menu" onclick="toggleMenu()"></i>
 
-    <section id="hero" class="hero">
-        <div class="section hero-grid">
-            <div class="hero-content">
-                <h1>शुद्ध <span>वैदिक</span> पूजा सेवा</h1>
-                <p>दिल्ली NCR के अनुभवी विद्वानों द्वारा संपन्न।</p>
-                <div class="stats-grid">
-                    <div class="stat-card"><span class="stat-number">25K+</span>पूजा</div>
-                    <div class="stat-card"><span class="stat-number">750+</span>पंडित</div>
-                    <div class="stat-card"><span class="stat-number">4.9</span>रेटिंग</div>
-                </div>
-                <button class="btn" onclick="scrollToId('booking')">अभी बुक करें</button>
-            </div>
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1561059488-916d69792237?w=600" style="width:100%; border-radius:20px;" alt="Pooja">
-            </div>
-        </div>
-    </section>
+        <ul class="nav-menu" id="navMenu">
+            <li><a class="nav-link active" onclick="scrollToSection(event,'hero')">होम</a></li>
+            <li><a class="nav-link" onclick="scrollToSection(event,'services')">सेवाएं</a></li>
+            <li><a class="nav-link" onclick="scrollToSection(event,'pandits')">पंडित</a></li>
+            <li><a class="nav-link" onclick="scrollToSection(event,'booking')">बुकिंग</a></li>
+        </ul>
+    </div>
+</nav>
 
-    <section id="services" class="section">
-        <h2 style="text-align:center; margin-bottom:3rem;">प्रमुख सेवाएं</h2>
-        <div class="services-grid">
-            <div class="service-card"><h3>गृह प्रवेश</h3><p>सुख-शांति हेतु</p><h4>₹5,100</h4></div>
-            <div class="service-card"><h3>महामृत्युंजय</h3><p>स्वास्थ्य हेतु</p><h4>₹11,000</h4></div>
-            <div class="service-card"><h3>नामकरण</h3><p>संस्कार हेतु</p><h4>₹2,100</h4></div>
-        </div>
-    </section>
+<!-- SECTIONS -->
+<section id="hero">HOME SECTION</section>
+<section id="services">SERVICES</section>
+<section id="pandits">PANDITS</section>
+<section id="booking">BOOKING</section>
 
-    <section id="booking" class="section">
-        <div class="booking-card">
-            <h2 style="text-align:center; margin-bottom:2rem;">पूजा बुक करें</h2>
-            <form id="pujatForm">
-                <input type="text" id="custName" placeholder="आपका नाम" required>
-                <input type="tel" id="custPhone" placeholder="मोबाइल नंबर" required>
-                <select id="poojaType">
-                    <option>गृह प्रवेश पूजा</option>
-                    <option>महामृत्युंजय जाप</option>
-                    <option>नामकरण संस्कार</option>
-                </select>
-                <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> WhatsApp पर भेजें</button>
-            </form>
-        </div>
-    </section>
+<script>
+// Smooth Scroll
+function scrollToSection(e, id){
+    e.preventDefault();
 
-    <script>
-        // --- 1. Particles (No redeclaration error) ---
-        const canvasEl = document.getElementById('particles');
-        const context = canvasEl.getContext('2d');
-        let dots = [];
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
 
-        function resize() {
-            canvasEl.width = window.innerWidth;
-            canvasEl.height = window.innerHeight;
+    document.querySelectorAll('.nav-link').forEach(link=>{
+        link.classList.remove('active');
+    });
+
+    e.target.classList.add('active');
+
+    document.getElementById('navMenu').classList.remove('active');
+}
+
+// Toggle Menu
+function toggleMenu(){
+    document.getElementById('navMenu').classList.toggle('active');
+}
+
+// Auto Active on Scroll
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', ()=>{
+    let current = '';
+
+    sections.forEach(section=>{
+        const top = section.offsetTop - 150;
+        if(window.scrollY >= top){
+            current = section.id;
         }
+    });
 
-        function createDots() {
-            dots = [];
-            for(let i=0; i<60; i++) {
-                dots.push({
-                    x: Math.random()*canvasEl.width,
-                    y: Math.random()*canvasEl.height,
-                    speedX: (Math.random()-0.5)*0.8,
-                    speedY: (Math.random()-0.5)*0.8
-                });
-            }
+    navLinks.forEach(link=>{
+        link.classList.remove('active');
+        if(link.getAttribute('onclick').includes(current)){
+            link.classList.add('active');
         }
+    });
+});
 
-        function draw() {
-            context.clearRect(0,0,canvasEl.width, canvasEl.height);
-            context.fillStyle = "rgba(253, 203, 110, 0.3)";
-            dots.forEach(d => {
-                context.beginPath();
-                context.arc(d.x, d.y, 2, 0, Math.PI*2);
-                context.fill();
-                d.x += d.speedX; d.y += d.speedY;
-                if(d.x<0 || d.x>canvasEl.width) d.speedX *= -1;
-                if(d.y<0 || d.y>canvasEl.height) d.speedY *= -1;
-            });
-            requestAnimationFrame(draw);
-        }
+// Close menu outside click
+document.addEventListener('click', (e)=>{
+    const menu = document.getElementById('navMenu');
+    const btn = document.querySelector('.mobile-menu');
 
-        window.addEventListener('resize', resize);
-        resize();
-        createDots();
-        draw();
+    if(!menu.contains(e.target) && !btn.contains(e.target)){
+        menu.classList.remove('active');
+    }
+});
+</script>
 
-        // --- 2. Navigation ---
-        function toggleMobileMenu() {
-            document.getElementById('navMenu').classList.toggle('active');
-        }
-
-        function scrollToId(id) {
-            const el = document.getElementById(id);
-            if(el) {
-                document.getElementById('navMenu').classList.remove('active');
-                window.scrollTo({
-                    top: el.offsetTop - 70,
-                    behavior: 'smooth'
-                });
-                
-                // Update active class
-                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                event?.target?.classList?.add('active');
-            }
-        }
-
-        // --- 3. Form Logic ---
-        document.getElementById('pujatForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('custName').value;
-            const phone = document.getElementById('custPhone').value;
-            const type = document.getElementById('poojaType').value;
-            
-            const text = `नमस्ते! मैं ${type} के लिए बुकिंग करना चाहता हूँ।\nनाम: ${name}\nफ़ोन: ${phone}`;
-            window.open(`https://wa.me/919876543210?text=${encodeURIComponent(text)}`);
-        });
-    </script>
 </body>
 </html>
