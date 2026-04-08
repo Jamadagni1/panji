@@ -1,50 +1,71 @@
-// Navbar scroll effect
-window.addEventListener('scroll', function() {
-    const nav = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        nav.style.padding = '10px 10%';
-        nav.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
-    } else {
-        nav.style.padding = '15px 10%';
-        nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
-    }
-});
+/* ===== DOM READY ===== */
+document.addEventListener("DOMContentLoaded", () => {
 
-// Search alert (Placeholder for actual search logic)
-const searchBtn = document.querySelector('.nav-search button');
-searchBtn.addEventListener('click', () => {
-    const input = document.querySelector('.nav-search input').value;
-    if(input) {
-        alert("Searching for: " + input);
-    } else {
-        alert("Please enter a service name.");
-    }
-});document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize AOS (Animate on Scroll)
-    if (typeof AOS !== 'undefined') {
-        AOS.init({ duration: 1000, once: true });
-    }
+    /* ===== NAVBAR SCROLL EFFECT ===== */
+    const navbar = document.querySelector(".navbar");
 
-    // 2. Ken Burns Slider Logic
-    const slides = document.querySelectorAll('.slide');
-    let current = 0;
-
-    if (slides.length > 0) {
-        function playSlider() {
-            slides[current].classList.remove('active');
-            current = (current + 1) % slides.length;
-            slides[current].classList.add('active');
-        }
-        setInterval(playSlider, 6000); // 6 Seconds for a premium feel
-    }
-
-    // 3. Navbar Scroll Effect
-    window.addEventListener('scroll', () => {
-        const nav = document.querySelector('.navbar');
-        if (window.scrollY > 100) {
-            nav.style.padding = "10px 0";
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 60) {
+            navbar.classList.add("nav-scrolled");
         } else {
-            nav.style.padding = "20px 0";
+            navbar.classList.remove("nav-scrolled");
         }
     });
+
+
+    /* ===== SEARCH FUNCTION ===== */
+    const searchBtn = document.querySelector(".nav-search button");
+    const searchInput = document.querySelector(".nav-search input");
+
+    searchBtn.addEventListener("click", handleSearch);
+
+    searchInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleSearch();
+    });
+
+    function handleSearch() {
+        const query = searchInput.value.trim();
+
+        if (!query) {
+            showToast("Please enter a puja/service name");
+            return;
+        }
+
+        // Replace this with real API later
+        showToast(`Searching for: ${query}`);
+    }
+
+
+    /* ===== SIMPLE TOAST SYSTEM ===== */
+    function showToast(message) {
+        let toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerText = message;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add("show");
+        }, 100);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+
+    /* ===== OPTIONAL SLIDER (SAFE) ===== */
+    const slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
+
+    if (slides.length > 0) {
+        slides[0].classList.add("active");
+
+        setInterval(() => {
+            slides[currentSlide].classList.remove("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add("active");
+        }, 5000);
+    }
+
 });
