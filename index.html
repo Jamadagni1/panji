@@ -15,28 +15,32 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo" onclick="scrollToSection('hero')">
-                <i class="fas fa-om"></i> पंडितजी सेवा
+                <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
-            <i class="fas fa-bars mobile-menu" onclick="toggleMenu()"></i>
+            
+            <div class="nav-right">
+                <div class="lang-selector">
+                    <div class="lang-current" onclick="toggleLang()">
+                        <i class="fas fa-globe"></i>
+                        <span>हिन्दी</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <ul class="lang-dropdown" id="langDropdown">
+                        <li onclick="changeLang('hi')">🇮🇳 हिन्दी</li>
+                        <li onclick="changeLang('en')">🇺🇸 English</li>
+                    </ul>
+                </div>
+                <i class="fas fa-bars mobile-menu" onclick="toggleMenu()"></i>
+            </div>
+
             <ul class="nav-menu" id="navMenu">
                 <li><a class="nav-link active" onclick="scrollToSection('hero')">होम</a></li>
                 <li><a class="nav-link" onclick="scrollToSection('services')">सेवाएं</a></li>
                 <li><a class="nav-link" onclick="scrollToSection('pandits')">पंडित</a></li>
                 <li><a class="nav-link" onclick="scrollToSection('booking')">बुकिंग</a></li>
-                <li><a class="nav-link" href="tel:+919876543210">
+                <li><a class="nav-link nav-phone" href="tel:+919876543210">
                     <i class="fas fa-phone"></i> +91 98765 43210
                 </a></li>
-                <div class="lang-selector">
-    <div class="lang-current" onclick="toggleLang()">
-        <i class="fas fa-globe"></i>
-        <span>हिन्दी</span>
-        <i class="fas fa-chevron-down"></i>
-    </div>
-    <ul class="lang-dropdown" id="langDropdown">
-        <li onclick="changeLang('hi')">🇮🇳 हिन्दी</li>
-        <li onclick="changeLang('en')">🇺🇸 English</li>
-    </ul>
-</div>
             </ul>
         </div>
     </nav>
@@ -49,15 +53,15 @@
                 
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <span class="stat-number" data-target="25000">0</span>
+                        <span class="stat-number" data-target="25K">25K</span>
                         <span class="stat-label">सफल पूजा</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-number" data-target="750">0</span>
+                        <span class="stat-number" data-target="750">750</span>
                         <span class="stat-label">पंडित जी</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-number" data-target="4.9">0</span>
+                        <span class="stat-number" data-target="4.9">4.9</span>
                         <span class="stat-label">⭐ रेटिंग</span>
                     </div>
                 </div>
@@ -174,11 +178,12 @@
             </div>
         </div>
     </section>
+
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-brand">
                 <div class="logo">
-                    <i class="fas fa-om"></i> पंडितजी सेवा
+                    <i class="fas fa-om"></i> <span>पंडितजी सेवा</span>
                 </div>
                 <p>हमारा उद्देश्य शुद्ध वैदिक रीति-रिवाज और पूर्ण निष्ठा के साथ आपके घर में सकारात्मक ऊर्जा का संचार करना है।</p>
                 <div class="social-links">
