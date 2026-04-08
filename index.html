@@ -1,4 +1,279 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पंडितजी सेवा | Divine Rituals | Delhi NCR 2026</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #A4161A;
+            --accent: #F25C27;
+            --gold: #FDCB6E;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --dark: #0A0A0F;
+            --gradient: linear-gradient(135deg, #1e1e2e 0%, #2a1e3a 100%);
+            --shadow-3d: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --shadow-glow: 0 0 40px rgba(244, 92, 39, 0.3);
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--dark); 
+            color: #e2e8f0; 
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cosmic Particle Background */
+        #particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3), transparent 50%),
+                                      radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3), transparent 50%),
+                                      radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3), transparent 50%);
+        }
+
+        /* Ultra Modern Navbar */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 10000;
+            background: rgba(10,10,15,0.95); backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.2rem 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-container {
+            max-width: 1600px; margin: 0 auto; padding: 0 3rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 2.2rem; font-weight: 900; 
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 1rem;
+            cursor: pointer; position: relative;
+        }
+        .logo i {
+            font-size: 2.8rem; background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: pulse 3s infinite;
+        }
+
+        .nav-right-box { display: flex; align-items: center; gap: 2.5rem; }
+
+        .nav-menu {
+            display: flex; list-style: none; gap: 1.5rem; align-items: center;
+        }
+        .nav-link {
+            color: #94a3b8; font-weight: 500; text-decoration: none;
+            padding: 0.8rem 1.5rem; border-radius: 15px; position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white; background: var(--glass);
+        }
+
+        /* LANGUAGE SWITCHER BUTTON */
+        .lang-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; border: none; padding: 10px 20px; border-radius: 50px;
+            font-weight: 700; cursor: pointer; display: flex; align-items: center;
+            gap: 8px; transition: 0.3s; box-shadow: var(--shadow-glow);
+            font-size: 0.9rem;
+        }
+        .lang-btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        .mobile-menu { display: none; }
+
+        /* Sections & Grid Layouts */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding-top: 120px; }
+        .hero-container { max-width: 1600px; margin: 0 auto; padding: 0 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        .hero-content h1 { font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 900; line-height: 1.1; background: linear-gradient(135deg, white 0%, var(--gold) 50%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem; }
+        .hero-content h1 span { -webkit-text-fill-color: initial; color: inherit; }
+        .hero-content p { font-size: 1.4rem; color: #94a3b8; margin-bottom: 3rem; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.5rem; text-align: center; transition: 0.4s; }
+        .stat-number { font-size: 2.5rem; font-weight: 900; color: var(--gold); display: block; }
+        
+        .cta-buttons { display: flex; gap: 1.5rem; }
+        .hero-cta { padding: 1.3rem 3rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: 0.4s; border: 1px solid var(--glass-border); }
+        .cta-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; }
+        .cta-secondary { background: var(--glass); color: white; }
+
+        .section { padding: 120px 0; }
+        .container { max-width: 1600px; margin: 0 auto; padding: 0 3rem; }
+        .section-title { font-size: 3.5rem; font-weight: 900; text-align: center; margin-bottom: 4rem; background: linear-gradient(white, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2.5rem; }
+        .service-card { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 30px; padding: 3rem; text-align: center; transition: 0.5s; }
+        .service-card:hover { transform: translateY(-20px); box-shadow: var(--shadow-glow); }
+        .service-icon { width: 90px; height: 90px; margin: 0 auto 2rem; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; background: linear-gradient(135deg, var(--accent), var(--gold)); color: white; }
+        .service-price { font-size: 2.5rem; font-weight: 900; color: var(--gold); margin: 1.5rem 0; }
+
+        /* Booking Card */
+        .booking-card { background: var(--glass); backdrop-filter: blur(40px); border: 1px solid var(--glass-border); border-radius: 40px; padding: 4rem; max-width: 900px; margin: 0 auto; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-group input, .form-group select { width: 100%; padding: 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 20px; color: white; font-size: 1.1rem; }
+        .book-btn { width: 100%; padding: 1.8rem; border-radius: 20px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border: none; font-size: 1.3rem; font-weight: 800; cursor: pointer; transition: 0.4s; }
+
+        @media (max-width: 768px) {
+            .nav-menu { position: fixed; top: 100px; left: 0; width: 100%; background: var(--dark); flex-direction: column; padding: 2rem; transform: translateY(-200%); transition: 0.5s; }
+            .nav-menu.active { transform: translateY(0); }
+            .mobile-menu { display: block; font-size: 1.8rem; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .nav-right-box { gap: 1rem; }
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSec('hero')">
+                <i class="fas fa-om"></i> <span data-hi="पंडितजी सेवा" data-en="Panditji Seva">पंडितजी सेवा</span>
+            </div>
+            
+            <div class="nav-right-box">
+                <i class="fas fa-bars mobile-menu" onclick="toggleMenu()"></i>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a class="nav-link active" onclick="scrollToSec('hero')" data-hi="होम" data-en="Home">होम</a></li>
+                    <li><a class="nav-link" onclick="scrollToSec('services')" data-hi="सेवाएं" data-en="Services">सेवाएं</a></li>
+                    <li><a class="nav-link" onclick="scrollToSec('pandits')" data-hi="पंडित" data-en="Pandits">पंडित</a></li>
+                    <li><a class="nav-link" onclick="scrollToSec('booking')" data-hi="बुकिंग" data-en="Booking">बुकिंग</a></li>
+                </ul>
+
+                <button class="lang-btn" onclick="toggleLang()">
+                    <i class="fas fa-globe"></i>
+                    <span id="langText">EN</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1><span data-hi="शुद्ध वैदिक" data-en="Pure Vedic">शुद्ध वैदिक</span> <span data-hi="पूजा सेवा" data-en="Puja Service">पूजा सेवा</span></h1>
+                <p data-hi="प्रमाणित ब्राह्मणों द्वारा घर पर या लाइव पूजा। 25+ वर्ष अनुभव।" data-en="Authentic Puja at home or live by certified Brahmins. 25+ years experience.">प्रमाणित ब्राह्मणों द्वारा घर पर या लाइव पूजा। 25+ वर्ष अनुभव।</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">25K+</span>
+                        <span data-hi="सफल पूजा" data-en="Happy Clients">सफल पूजा</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">750+</span>
+                        <span data-hi="पंडित जी" data-en="Verified Pandits">पंडित जी</span>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#booking" class="hero-cta cta-primary" onclick="scrollToSec('booking')">
+                        <i class="fab fa-whatsapp"></i> <span data-hi="अभी बुक करें" data-en="Book Now">अभी बुक करें</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1561059488-916d69792237?w=1000&fit=crop" alt="Vedic Pooja">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title" data-hi="हमारी मुख्य सेवाएं" data-en="Our Main Services">हमारी मुख्य सेवाएं</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3 data-hi="गृह प्रवेश पूजा" data-en="Griha Pravesh">गृह प्रवेश पूजा</h3>
+                    <p data-hi="नए घर में सुख-शांति हेतु पूर्ण सेवा।" data-en="Complete service for peace in your new home.">नए घर में सुख-शांति हेतु पूर्ण सेवा।</p>
+                    <div class="service-price">₹5,100</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire"></i></div>
+                    <h3 data-hi="महामृत्युंजय जाप" data-en="Maha Mrityunjay">महामृत्युंजय जाप</h3>
+                    <p data-hi="स्वास्थ्य और दीर्घायु हेतु।" data-en="For health and longevity.">स्वास्थ्य और दीर्घायु हेतु।</p>
+                    <div class="service-price">₹11,000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section">
+        <div class="container">
+            <div class="booking-card">
+                <h2 class="section-title" style="font-size: 2.5rem;" data-hi="पूजा बुक करें" data-en="Book Your Puja">पूजा बुक करें</h2>
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group"><input type="text" placeholder="नाम / Name" required></div>
+                        <div class="form-group"><input type="tel" placeholder="फोन / Phone" required></div>
+                    </div>
+                    <button type="submit" class="book-btn"><i class="fab fa-whatsapp"></i> <span data-hi="व्हाट्सएप पर भेजें" data-en="Send via WhatsApp">व्हाट्सएप पर भेजें</span></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // LANGUAGE TOGGLE LOGIC
+        let currentLang = 'hi';
+        function toggleLang() {
+            currentLang = (currentLang === 'hi') ? 'en' : 'hi';
+            document.getElementById('langText').innerText = (currentLang === 'hi') ? 'EN' : 'हिन्दी';
+            
+            document.querySelectorAll('[data-hi]').forEach(el => {
+                el.innerText = el.getAttribute('data-' + currentLang);
+            });
+        }
+
+        // Particle Canvas
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const particles = [];
+        for(let i = 0; i < 80; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 2
+            });
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(253, 203, 110, 0.3)"; ctx.fill();
+                p.x += p.vx; p.y += p.vy;
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Navbar Functions
+        function toggleMenu() { document.getElementById('navMenu').classList.toggle('active'); }
+        function scrollToSec(id) { 
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); 
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').style.background = window.scrollY > 50 ? 'rgba(10,10,15,0.98)' : 'rgba(10,10,15,0.95)';
+        });
+    </script>
+</body>
+</html>
 <!DOCTYPE html>
 <html lang="hi">
 <head>
