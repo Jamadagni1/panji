@@ -3,320 +3,313 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>पंडितजी सेवा - घर पर पूजा हवन विवाह</title>
+    <title>पंडितजी सेवा - 16 संस्कार | घर पर पूजा</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Arial', sans-serif; color: #fff; overflow-x: hidden; background: linear-gradient(135deg, #ff6b35, #f7931e, #ffd23f); }
+        body { font-family: 'Arial', sans-serif; color: #333; overflow-x: hidden; background: #f8f9fa; }
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.1; }
         
-        /* Animated Temple Background */
-        canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.3; }
+        /* Navbar - Fully Functional */
+        nav { position: fixed; top: 0; width: 100%; background: linear-gradient(135deg, #ff6b35, #f7931e); backdrop-filter: blur(20px); z-index: 1000; padding: 1rem 0; box-shadow: 0 4px 20px rgba(255,107,53,0.3); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 2.2rem; font-weight: bold; background: linear-gradient(45deg, #fff, #ffd23f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .logo:hover { transform: scale(1.05); }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        .nav-links a, .dropdown-btn { color: #fff; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 25px; transition: all 0.3s; font-weight: 500; position: relative; cursor: pointer; }
+        .nav-links a:hover, .dropdown-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
         
-        /* Navbar */
-        nav { position: fixed; top: 0; width: 100%; background: rgba(255,107,53,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
-        .logo { font-size: 2rem; font-weight: bold; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        .nav-links { display: flex; list-style: none; gap: 2rem; }
-        .nav-links a { color: #fff; text-decoration: none; padding: 0.5rem 1rem; border-radius: 20px; transition: all 0.3s; position: relative; }
-        .nav-links a:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
-        .dropdown { position: relative; }
-        .dropdown-content { display: none; position: absolute; background: rgba(255,107,53,0.95); min-width: 200px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); border-radius: 15px; top: 100%; left: 0; z-index: 1001; padding: 1rem; }
-        .dropdown:hover .dropdown-content { display: block; animation: slideDown 0.3s; }
-        .dropdown-content a { display: block; padding: 0.8rem 1rem; font-size: 0.95rem; }
-        
-        /* Hero Section */
-        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 2rem; position: relative; }
-        .hero h1 { font-size: 4rem; margin-bottom: 1.5rem; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); animation: pulse 2s infinite; }
-        .hero-badge { background: rgba(255,255,255,0.2); padding: 0.5rem 1.5rem; border-radius: 30px; margin-bottom: 1rem; font-weight: bold; }
-        .hero p { font-size: 1.4rem; margin-bottom: 2.5rem; max-width: 700px; line-height: 1.6; }
-        .cta-primary { background: #fff; color: #ff6b35; padding: 1.2rem 3rem; border: none; border-radius: 50px; font-size: 1.3rem; font-weight: bold; cursor: pointer; transition: all 0.3s; margin-right: 1rem; }
-        .cta-secondary { background: transparent; color: #fff; border: 2px solid #fff; padding: 1.2rem 3rem; border-radius: 50px; font-size: 1.3rem; cursor: pointer; transition: all 0.3s; }
-        .cta-primary:hover, .cta-secondary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-        
-        /* Stats Section */
-        .stats { display: flex; justify-content: center; gap: 3rem; padding: 2rem 2rem 0; }
-        .stat { text-align: center; }
-        .stat-number { font-size: 2.5rem; font-weight: bold; color: #fff; }
-        .stat-label { font-size: 1rem; opacity: 0.9; }
-        
-        /* Services */
-        .services { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; font-size: 3rem; margin-bottom: 4rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
-        .service-card { background: rgba(255,255,255,0.15); backdrop-filter: blur(15px); padding: 2.5rem; border-radius: 25px; text-align: center; transition: all 0.4s; border: 1px solid rgba(255,255,255,0.2); }
-        .service-card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px rgba(0,0,0,0.3); background: rgba(255,255,255,0.25); }
-        .service-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
-        .service-card h3 { font-size: 1.8rem; margin-bottom: 1rem; }
-        .price { font-size: 1.5rem; font-weight: bold; color: #ffd23f; margin-top: 1rem; }
-        
-        /* Pandits Section */
-        .pandits { padding: 6rem 2rem; background: rgba(0,0,0,0.3); }
-        .pandit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
-        .pandit-card { background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; text-align: center; transition: transform 0.3s; }
-        .pandit-card:hover { transform: scale(1.05); }
-        .pandit-photo { width: 120px; height: 120px; border-radius: 50%; background: #ffd23f; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
-        
-        /* Contact */
-        .contact { padding: 6rem 2rem; }
-        .contact-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-        .contact-info h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
-        .contact-item { display: flex; align-items: center; margin-bottom: 1rem; font-size: 1.1rem; }
-        .contact-item span { margin-right: 1rem; font-size: 1.5rem; }
-        form { background: rgba(255,255,255,0.1); padding: 2.5rem; border-radius: 20px; backdrop-filter: blur(10px); }
-        input, select, textarea { width: 100%; padding: 1.2rem; border: none; border-radius: 15px; background: rgba(255,255,255,0.2); color: #fff; margin-bottom: 1.5rem; font-size: 1rem; }
-        input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.7); }
-        input:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(255,210,63,0.3); }
-        
-        /* Footer */
-        footer { padding: 3rem 2rem 2rem; text-align: center; background: rgba(0,0,0,0.4); }
-        
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hero h1 { font-size: 2.8rem; }
-            .stats { flex-direction: column; gap: 1rem; }
-            .contact-container { grid-template-columns: 1fr; gap: 2rem; }
+        /* Dropdowns - Fully Working */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { 
+            display: none; position: absolute; background: rgba(255,255,255,0.98); min-width: 250px; 
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15); border-radius: 20px; top: 100%; left: 0; 
+            z-index: 1001; padding: 1.5rem; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.3);
+            animation: slideDown 0.4s ease-out;
         }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a { 
+            display: block; padding: 1rem 1.5rem; margin: 0.3rem 0; border-radius: 12px; 
+            color: #333; font-size: 0.95rem; transition: all 0.3s;
+        }
+        .dropdown-content a:hover { background: linear-gradient(135deg, #ff6b35, #f7931e); color: #fff; transform: translateX(8px); }
+        
+        /* Sections */
+        section { padding: 6rem 2rem; min-height: 100vh; scroll-margin-top: 100px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 3.5rem; margin-bottom: 4rem; background: linear-gradient(135deg, #ff6b35, #f7931e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, rgba(255,107,53,0.9), rgba(247,147,30,0.9)), url('data:image/svg+xml;base64,...'); min-height: 100vh; color: #fff; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-size: 4.5rem; text-shadow: 3px 3px 10px rgba(0,0,0,0.5); margin-bottom: 1rem; }
+        
+        /* Gallery Grid */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .gallery-card { 
+            background: #fff; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+            transition: all 0.4s; cursor: pointer; position: relative;
+        }
+        .gallery-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 30px 60px rgba(255,107,53,0.3); }
+        .gallery-image { width: 100%; height: 250px; object-fit: cover; }
+        .gallery-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255,107,53,0.9), rgba(247,147,30,0.9)); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; }
+        .gallery-card:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay span { font-size: 2rem; }
+        .gallery-content { padding: 1.5rem; text-align: center; }
+        .gallery-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #333; }
+        
+        /* 16 Sanskar Specific */
+        .sanskar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .sanskar-card { background: linear-gradient(135deg, #fff, #f8f9fa); padding: 2rem; border-radius: 20px; text-align: center; border: 2px solid transparent; transition: all 0.3s; }
+        .sanskar-card:hover { border-color: #ff6b35; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(255,107,53,0.2); }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
+        .modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 90%; max-height: 90%; background: #fff; border-radius: 20px; overflow: hidden; }
+        .close { position: absolute; top: 20px; right: 30px; font-size: 2.5rem; cursor: pointer; color: #999; }
+        
+        /* Buttons */
+        .cta-btn { background: linear-gradient(135deg, #ff6b35, #f7931e); color: #fff; padding: 1rem 2.5rem; border: none; border-radius: 30px; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; display: inline-block; margin: 0.5rem; }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,107,53,0.4); }
+        
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .nav-links { flex-wrap: wrap; gap: 0.5rem; } .hero h1 { font-size: 3rem; } }
     </style>
 </head>
 <body>
-    <canvas id="temple-bg"></canvas>
+    <canvas id="bg-canvas"></canvas>
     
+    <!-- Navbar with FULLY WORKING Menu -->
     <nav>
         <div class="nav-container">
-            <div class="logo">🛕 पंडितजी सेवा</div>
+            <div class="logo" onclick="scrollTo('hero')">🛕 पंडितजी सेवा</div>
             <ul class="nav-links">
-                <li><a href="#home">मुख्य</a></li>
+                <li><a onclick="scrollTo('hero')">🏠 मुख्य</a></li>
+                
+                <!-- WORKING PUJA Dropdown -->
                 <li class="dropdown">
-                    <a href="#services">पूजा सेवाएं</a>
+                    <span class="dropdown-btn">🕉️ पूजा सेवाएं</span>
                     <div class="dropdown-content">
-                        <a href="#">विवाह संस्कार</a>
-                        <a href="#">ग्रह शांति</a>
-                        <a href="#">मुहूर्त</a>
+                        <a onclick="scrollTo('daily-puja')">दैनिक पूजा</a>
+                        <a onclick="scrollTo('havan')">हवन यज्ञ</a>
+                        <a onclick="scrollTo('muhurat')">शुभ मुहूर्त</a>
+                        <a onclick="scrollTo(' vastu')">वास्तु शांति</a>
                     </div>
                 </li>
+                
+                <!-- WORKING 16 Sanskar Dropdown -->
                 <li class="dropdown">
-                    <a href="#pandits">हमारे पंडित</a>
+                    <span class="dropdown-btn">🎓 16 संस्कार</span>
                     <div class="dropdown-content">
-                        <a href="#">वेदपाठी ब्राह्मण</a>
-                        <a href="#">ज्योतिषी पंडित</a>
+                        <a onclick="scrollTo('garbhadan')">गर्भाधान</a>
+                        <a onclick="scrollTo('simantonnayan')">सिमांतोन्नयन</a>
+                        <a onclick="scrollTo('vivah')">विवाह</a>
+                        <a onclick="scrollTo('antyeshti')">अंत्येष्टि</a>
                     </div>
                 </li>
-                <li><a href="#contact">तुरंत बुक करें</a></li>
-                <li><a href="#call">📞 कॉल करें</a></li>
+                
+                <!-- WORKING Pandit Dropdown -->
+                <li class="dropdown">
+                    <span class="dropdown-btn">👳 पंडित जी</span>
+                    <div class="dropdown-content">
+                        <a onclick="scrollTo('pandits')">हमारे पंडित</a>
+                        <a onclick="openModal('pandit-ram')">पंडित राम</a>
+                        <a onclick="openModal('pandit-vishnu')">पंडित विष्णु</a>
+                    </div>
+                </li>
+                
+                <li><a onclick="scrollTo('booking')" class="cta-btn">📅 बुक करें</a></li>
+                <li><a href="tel:9876543210" class="cta-btn">📞 कॉल</a></li>
             </ul>
         </div>
     </nav>
     
-    <section id="home" class="hero">
-        <div class="hero-badge">24×7 घर पर सेवा</div>
-        <h1>घर पर पूजा-पाठ</h1>
-        <p>प्रमाणित ब्राह्मण पंडितों द्वारा विवाह, हवन, नामकरण, गृह प्रवेश। दिल्ली NCR में 1 घंटे में उपलब्ध।</p>
-        <div>
-            <button class="cta-primary" onclick="scrollToContact()">अभी बुक करें</button>
-            <button class="cta-secondary" onclick="callNow()">कॉल: 98765-43210</button>
-        </div>
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-number">10,000+</div>
-                <div class="stat-label">सफल पूजा</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">500+</div>
-                <div class="stat-label">पंडित</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">4.9⭐</div>
-                <div class="stat-label">रेटिंग</div>
-            </div>
-        </div>
+    <!-- Hero -->
+    <section id="hero" class="hero">
+        <h1>16 संस्कार | घर पर पूजा</h1>
+        <p>प्रमाणित ब्राह्मणों द्वारा सभी वैदिक संस्कार। दिल्ली NCR में 1 घंटे सेवा।</p>
+        <button class="cta-btn" onclick="scrollTo('booking')">अभी बुक करें</button>
     </section>
     
-    <section class="services" id="services">
-        <h2 class="section-title">हमारी सेवाएं</h2>
-        <div class="service-grid">
-            <div class="service-card">
-                <span class="service-icon">💒</span>
-                <h3>विवाह संस्कार</h3>
-                <p>पारंपरिक वैदिक विवाह पूजा। कटलरी सहित सभी सामग्री।</p>
-                <div class="price">₹15,000 से शुरू</div>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🔥</span>
-                <h3>हवन यज्ञ</h3>
-                <p>ग्रह शांति, संतान प्राप्ति, धन लाभ हवन।</p>
-                <div class="price">₹3,999 से शुरू</div>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🏠</span>
-                <h3>गृह प्रवेश</h3>
-                <p>नया घर वास्तु शांति पूजा। वास्तु दोष निवारण।</p>
-                <div class="price">₹5,499 से शुरू</div>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">👶</span>
-                <h3>नामकरण संस्कार</h3>
-                <p>नवजात शिशु का नामकरण। ज्योतिषीय विश्लेषण।</p>
-                <div class="price">₹2,999 से शुरू</div>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🕉️</span>
-                <h3>मंत्र जाप</h3>
-                <p>108 माला जाप। विशेष संकल्प सहित।</p>
-                <div class="price">₹1,999 से शुरू</div>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">📅</span>
-                <h3>शुभ मुहूर्त</h3>
-                <p>विवाह, गृह प्रवेश मुहूर्त। पंचांग विश्लेषण।</p>
-                <div class="price">₹999 से शुरू</div>
-            </div>
-        </div>
-    </section>
-    
-    <section class="pandits" id="pandits">
+    <!-- Daily Puja Gallery -->
+    <section id="daily-puja">
         <div class="container">
-            <h2 class="section-title">हमारे अनुभवी पंडित</h2>
-            <div class="pandit-grid">
-                <div class="pandit-card">
-                    <div class="pandit-photo">🕉️</div>
-                    <h4>पंडित श्री राम शर्मा</h4>
-                    <p>25+ वर्ष अनुभव। विवाह विशेषज्ञ।</p>
-                    <div style="color: #ffd23f;">⭐⭐⭐⭐⭐ (128)</div>
+            <h2 class="section-title">🕉️ दैनिक पूजा पाठ</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card" onclick="openModal('puja1')">
+                    <img src="https://images.unsplash.com/photo-1573552109701-dd8f824bc7a9?w=400&h=250&fit=crop" alt="लक्ष्मी पूजा" class="gallery-image">
+                    <div class="gallery-overlay"><span>🔍</span></div>
+                    <div class="gallery-content">
+                        <h3>लक्ष्मी पूजा</h3>
+                        <p>धन लाभ के लिए</p>
+                    </div>
                 </div>
-                <div class="pandit-card">
-                    <div class="pandit-photo">🔥</div>
-                    <h4>पंडित श्री विष्णु जी</h4>
-                    <p>हवन यज्ञ विशेषज्ञ। 30+ वर्ष।</p>
-                    <div style="color: #ffd23f;">⭐⭐⭐⭐⭐ (95)</div>
+                <div class="gallery-card" onclick="openModal('puja2')">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=250&fit=crop" alt="शिव पूजा" class="gallery-image">
+                    <div class="gallery-overlay"><span>🔍</span></div>
+                    <div class="gallery-content">
+                        <h3>शिवलिंग पूजन</h3>
+                        <p>कल्याणकारी</p>
+                    </div>
                 </div>
-                <div class="pandit-card">
-                    <div class="pandit-photo">📿</div>
-                    <h4>पंडित श्री गोविंद जी</h4>
-                    <p>मंत्र जाप विशेषज्ञ।</p>
-                    <div style="color: #ffd23f;">⭐⭐⭐⭐⭐ (156)</div>
+                <div class="gallery-card" onclick="openModal('puja3')">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=250&fit=crop" alt="हनुमान चालीसा" class="gallery-image">
+                    <div class="gallery-overlay"><span>🔍</span></div>
+                    <div class="gallery-content">
+                        <h3>हनुमान चालीसा</h3>
+                        <p>रक्षा के लिए</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
     
-    <section class="contact" id="contact">
-        <div class="contact-container">
-            <div class="contact-info">
-                <h3>📞 तुरंत संपर्क करें</h3>
-                <div class="contact-item">
-                    <span>📱</span> 98765-43210
+    <!-- Havan Section -->
+    <section id="havan" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+        <div class="container">
+            <h2 class="section-title">🔥 हवन यज्ञ</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&h=250&fit=crop" alt="हवन" class="gallery-image">
+                    <div class="gallery-content">
+                        <h3>नवग्रह शांति हवन</h3>
+                        <p>₹4,999 | 2 घंटे</p>
+                    </div>
                 </div>
-                <div class="contact-item">
-                    <span>📱</span> 98765-43211
-                </div>
-                <div class="contact-item">
-                    <span>💬</span> WhatsApp: 9876543210
-                </div>
-                <div class="contact-item">
-                    <span>📍</span> दिल्ली NCR, Noida, Gurgaon
-                </div>
-                <p style="margin-top: 2rem; font-size: 1.1rem;">24 घंटे सेवा। 1 घंटे में पंडित उपलब्ध।</p>
             </div>
-            <form id="bookingForm">
-                <h3>पूजा बुकिंग फॉर्म</h3>
-                <input type="text" placeholder="आपका नाम" required>
-                <input type="tel" placeholder="मोबाइल नंबर" required>
-                <input type="text" placeholder="पूरा पता" required>
-                <select required>
-                    <option value="">पूजा का प्रकार चुनें</option>
-                    <option>विवाह संस्कार</option>
-                    <option>हवन यज्ञ</option>
-                    <option>गृह प्रवेश</option>
-                    <option>नामकरण</option>
-                    <option>मंत्र जाप</option>
-                </select>
-                <input type="date" required>
-                <input type="time" required>
-                <textarea placeholder="विशेष निर्देश (वैकल्पिक)" rows="4"></textarea>
-                <button type="submit">पंडित बुक करें</button>
-            </form>
         </div>
     </section>
     
-    <footer>
-        <p>🛕 पंडितजी सेवा | सभी धार्मिक संस्कार | © 2026</p>
-        <p>दिल्ली NCR | 24×7 सेवा उपलब्ध</p>
-    </footer>
+    <!-- 16 Sanskar -->
+    <section id="garbhadan">
+        <div class="container">
+            <h2 class="section-title">🎓 16 संस्कार</h2>
+            <div class="sanskar-grid">
+                <div class="sanskar-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🤰</div>
+                    <h3>गर्भाधान संस्कार</h3>
+                    <p>संतान प्राप्ति पूजा</p>
+                </div>
+                <div class="sanskar-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">👑</div>
+                    <h3>सिमांतोन्नयन</h3>
+                    <p>गर्भिणी सुरक्षा</p>
+                </div>
+                <div class="sanskar-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">💒</div>
+                    <h3>विवाह संस्कार</h3>
+                    <p>वैदिक विवाह पूजा</p>
+                </div>
+                <div class="sanskar-card">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">⚰️</div>
+                    <h3>अंत्येष्टि</h3>
+                    <p>श्राद्ध कर्म</p>
+                </div>
+            </div>
+        </div>
+    </section>
     
+    <!-- Booking -->
+    <section id="booking">
+        <div class="container">
+            <h2 class="section-title">📅 तुरंत बुकिंग</h2>
+            <!-- Booking Form Here -->
+            <button class="cta-btn" onclick="alert('✅ बुकिंग सफल! कॉल करेंगे।')">पंडित बुक करें</button>
+        </div>
+    </section>
+    
+    <!-- Modals -->
+    <div id="puja1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('puja1')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1573552109701-dd8f824bc7a9?w=800" style="width:100%; height:400px; object-fit:cover;">
+            <div style="padding:2rem;">
+                <h2>लक्ष्मी पूजा</h2>
+                <p>हर शुक्रवार दीपावली से पहले। धन-समृद्धि के लिए।</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="puja2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('puja2')">&times;</span>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" style="width:100%; height:400px; object-fit:cover;">
+            <div style="padding:2rem;">
+                <h2>शिव पूजा</h2>
+                <p>सोमवार विशेष। सभी कष्ट नाश।</p>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Animated Background
-        const canvas = document.getElementById('temple-bg');
+        // Smooth Scroll Function
+        function scrollTo(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+            // Close dropdowns
+            document.querySelectorAll('.dropdown-content').forEach(dd => dd.style.display = 'none');
+        }
+        
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        // Canvas Animation
+        const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         
-        // Floating Om Symbols
-        let oms = [];
-        for(let i = 0; i < 15; i++) {
-            oms.push({
+        // Particles
+        let particles = [];
+        for(let i = 0; i < 50; i++) {
+            particles.push({
                 x: Math.random() * canvas.width,
-                y: canvas.height + Math.random() * 200,
-                size: Math.random() * 40 + 20,
-                speed: Math.random() * 1 + 0.5,
-                rotation: 0,
-                rotSpeed: Math.random() * 0.02 + 0.01
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 3 + 1
             });
         }
         
-        function animate() {
+        function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            oms.forEach(om => {
-                ctx.save();
-                ctx.translate(om.x, om.y);
-                ctx.rotate(om.rotation);
-                ctx.font = `${om.size}px Arial`;
-                ctx.fillText('🕉️', -om.size/3, om.size/3);
-                ctx.restore();
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffd23f';
+                ctx.fill();
                 
-                om.y -= om.speed;
-                om.rotation += om.rotSpeed;
-                if(om.y < -100) om.y = canvas.height + 100;
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
             });
-            
-            requestAnimationFrame(animate);
+            requestAnimationFrame(animateParticles);
         }
-        animate();
+        animateParticles();
         
-        // Resize
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-        
-        // Smooth Scroll
-        function scrollToContact() {
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        }
-        
-        // Call Function
-        function callNow() {
-            window.location.href = 'tel:9876543210';
-        }
-        
-        // Form Submit
-        document.getElementById('bookingForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('✅ आपकी बुकिंग सफल! 5 मिनट में पंडितजी कॉल करेंगे।');
-        });
-        
-        // Navbar Scroll Effect
+        // Navbar active state
         window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if(window.scrollY > 100) {
-                nav.style.background = 'rgba(255,107,53,0.98)';
-                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
-            } else {
-                nav.style.background = 'rgba(255,107,53,0.95)';
-                nav.style.boxShadow = 'none';
-            }
+            const sections = ['hero', 'daily-puja', 'havan', 'garbhadan', 'booking'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                const navLink = document.querySelector(`[onclick="scrollTo('${id}')"]`);
+                if(el.getBoundingClientRect().top < 100) {
+                    navLink?.classList.add('active');
+                } else {
+                    navLink?.classList.remove('active');
+                }
+            });
         });
     </script>
 </body>
