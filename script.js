@@ -132,3 +132,31 @@ document.head.insertAdjacentHTML('beforeend', `
         .revealed { opacity: 1 !important; transform: translateY(0) !important; }
     </style>
 `);
+// Language Toggle
+function toggleLang() {
+    document.getElementById('langDropdown').classList.toggle('active');
+}
+
+// Close dropdown when clicking outside
+window.addEventListener('click', (e) => {
+    if (!e.target.closest('.lang-selector')) {
+        document.getElementById('langDropdown').classList.remove('active');
+    }
+});
+
+// Function to handle language change
+function changeLang(lang) {
+    const currentLangText = document.querySelector('.lang-current span');
+    
+    if(lang === 'hi') {
+        currentLangText.textContent = 'हिन्दी';
+        // यहाँ आप हिंदी कंटेंट लोड करने का लॉजिक डाल सकते हैं
+        console.log("Language switched to Hindi");
+    } else {
+        currentLangText.textContent = 'English';
+        // यहाँ आप इंग्लिश कंटेंट लोड करने का लॉजिक डाल सकते हैं
+        console.log("Language switched to English");
+    }
+    
+    document.getElementById('langDropdown').classList.remove('active');
+}
