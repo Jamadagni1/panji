@@ -1,4 +1,22 @@
-/**
+// [पिछली वाली पूरी script.js यहाँ रहेगी, बस ये 2-3 फंक्शन नीचे चेक कर लें]
+
+function toggleAccordion(e, el) { 
+    e.stopPropagation(); 
+    const item = el.parentElement;
+    item.classList.toggle("active");
+    
+    // Smooth Height Animation
+    const desc = item.querySelector('.sutra-desc');
+    if (item.classList.contains("active")) {
+        desc.style.maxHeight = desc.scrollHeight + "px";
+        desc.style.opacity = "1";
+    } else {
+        desc.style.maxHeight = "0";
+        desc.style.opacity = "0";
+    }
+}
+
+// बाकी इंजन और लोडिंग का पूरा कोड पिछले मैसेज वाला ही रखें।/**
  * PANDIT SEVA - PROFESSIONAL MARKETPLACE SCRIPT
  * Features: Ken Burns Slider, Real-time Search, AOS, Navbar FX
  */
