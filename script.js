@@ -1,4 +1,32 @@
-// ================= INIT =================
+// SIMPLE PROFESSIONAL SLIDER LOGIC
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function showNextSlide() {
+    // Purani slide se active class hatao
+    slides[current].classList.remove('active');
+    
+    // Agla index (agar aakhri hai toh wapas 0)
+    current = (current + 1) % slides.length;
+    
+    // Nayi slide pe active class lagao
+    slides[current].classList.add('active');
+}
+
+// Har 5 second mein image badalna
+if (slides.length > 0) {
+    setInterval(showNextSlide, 5000);
+}
+
+// Navbar Shadow on Scroll
+window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+    } else {
+        navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+    }
+});// ================= INIT =================
 document.addEventListener('DOMContentLoaded', () => {
 
     initAOS();
