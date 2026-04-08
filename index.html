@@ -3,142 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pandit Seva | India's Most Trusted Vedic Marketplace</title>
+    <title>Pandit Seva | India's Leading Vedic Marketplace</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#" class="logo">PANDIT<span>SEVA</span></a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#sanskaar">16 Sanskaar</a></li>
-                <li><a href="#pujas">Services</a></li>
-                <li><a href="#reviews">Testimonials</a></li>
-                <li><a href="#" class="wallet-pill"><i class="fas fa-wallet"></i> Recharge</a></li>
-            </ul>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#sanskaar">16 Sanskaar</a>
+                <a href="#experts">Our Pandits</a>
+                <a href="#reviews">Testimonials</a>
+            </div>
+            <div class="nav-right">
+                <div class="wallet-display"><i class="fas fa-wallet"></i> ₹0.00</div>
+                <button class="btn-login">Login</button>
+            </div>
         </div>
     </nav>
 
-    <header class="hero" id="home">
-        <div class="slider-container">
-            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=1920&q=80');"></div>
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?q=80&w=1920');"></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1561059488-916d69792237?q=80&w=1920');"></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1510894347713-fc3ad6c103d3?q=80&w=1920');"></div>
         </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content" data-aos="fade-up">
-            <span class="badge">TRADITION MEETS TECHNOLOGY</span>
-            <h1>Divine Guidance for <br><span>Every Sacred Moment.</span></h1>
-            <p>Connect with over 5,000+ verified Vedic experts for Pujas, 16 Sanskaars, and Shastriya rituals at your home.</p>
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Search Puja (Vivah, Namkaran, Grah Pravesh)...">
-                <button>Search Now</button>
-            </div>
-        </div>
-    </header>
-
-    <div class="stats-banner">
-        <div class="stat"><h2 class="count">15k</h2><p>Certified Pandits</p></div>
-        <div class="stat"><h2 class="count">2M+</h2><p>Blessed Families</p></div>
-        <div class="stat"><h2 class="count">4.9</h2><p>User Rating</p></div>
-    </div>
-
-    <section class="section" id="sanskaar">
-        <div class="section-header" data-aos="fade-up">
-            <span class="tag">SHODASHA SANSKAARA</span>
-            <h2>The 16 Sacred Rituals</h2>
-            <p>Refining the journey of life from conception to salvation.</p>
-        </div>
-
-        <div class="sanskaar-grid">
-            <div class="sans-box" data-aos="zoom-in">
-                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80" alt="Namkaran">
-                <div class="sans-overlay">
-                    <h3>Namkaran Sanskaar</h3>
-                    <p>Naming the child based on Nakshatra.</p>
-                    <button class="btn-sm">Book Expert</button>
-                </div>
-            </div>
-            <div class="sans-box" data-aos="zoom-in" data-aos-delay="100">
-                <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=600&q=80" alt="Mundan">
-                <div class="sans-overlay">
-                    <h3>Mundan Sanskaar</h3>
-                    <p>Traditional hair-cutting ceremony.</p>
-                    <button class="btn-sm">Book Expert</button>
-                </div>
-            </div>
-            <div class="sans-box" data-aos="zoom-in" data-aos-delay="200">
-                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80" alt="Vivah">
-                <div class="sans-overlay">
-                    <h3>Vivah Sanskaar</h3>
-                    <p>The sacred bond of marriage.</p>
-                    <button class="btn-sm">Book Expert</button>
+        
+        <div class="hero-content" data-aos="zoom-out">
+            <div class="trust-badge"><i class="fas fa-certificate"></i> Verified Vedic Scholars</div>
+            <h1>The Bridge Between <br><span>Tradition & Technology</span></h1>
+            <p>Consult with top 1% verified Pandits for 16 Sanskaars, Grah Pravesh, and Vedic Rituals from the comfort of your home.</p>
+            
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fas fa-om"></i>
+                    <input type="text" placeholder="Search for Puja (e.g. Vivah, Namkaran)...">
+                    <button>Book Now</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="parallax-quote">
-        <div class="quote-content" data-aos="fade-right">
-            <h2>"Sanskriti hi hamari pehchan hai."</h2>
-            <p>- Vedic Wisdom</p>
-        </div>
-    </div>
+    <section class="stats-section">
+        <div class="stat-box"><h3>10k+</h3><p>Verified Pandits</p></div>
+        <div class="stat-box"><h3>25M+</h3><p>Minutes of Consultation</p></div>
+        <div class="stat-box"><h3>4.9/5</h3><p>Customer Satisfaction</p></div>
+        <div class="stat-box"><h3>24/7</h3><p>Expert Support</p></div>
+    </section>
 
-    <section class="section grey-bg" id="pujas">
-        <div class="section-header">
-            <h2>Consult Our Vedic Masters</h2>
-            <p>Direct access via Chat, Call or Physical Booking.</p>
+    <section class="section" id="sanskaar">
+        <div class="section-title" data-aos="fade-up">
+            <span class="sub-heading">SHODASHA SANSKAARA</span>
+            <h2>Our Specialized 16 Sanskaar Services</h2>
+            <div class="title-line"></div>
         </div>
 
-        <div class="pandit-grid">
-            <div class="pandit-card" data-aos="fade-up">
-                <div class="card-left">
-                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=200&q=80" alt="Pandit">
-                    <span class="status">Online</span>
+        <div class="sanskaar-flex">
+            <div class="sans-card" data-aos="fade-up">
+                <div class="sans-image">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=600">
+                    <div class="sans-label">01</div>
                 </div>
-                <div class="card-right">
+                <div class="sans-info">
+                    <h3>Garbhadhana</h3>
+                    <p>The ritual of conception for a healthy child.</p>
+                    <a href="#" class="more-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="sans-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="sans-image">
+                    <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?q=80&w=600">
+                    <div class="sans-label">05</div>
+                </div>
+                <div class="sans-info">
+                    <h3>Namkaran</h3>
+                    <p>Traditional Vedic naming ceremony for the newborn.</p>
+                    <a href="#" class="more-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="sans-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="sans-image">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600">
+                    <div class="sans-label">15</div>
+                </div>
+                <div class="sans-info">
+                    <h3>Vivah Sanskaar</h3>
+                    <p>The sacred bond of marriage through Vedic chants.</p>
+                    <a href="#" class="more-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="parallax-section">
+        <div class="parallax-content" data-aos="fade-right">
+            <h2>Experience Divinity <br>In Every Shloka</h2>
+            <p>Our Pandits are handpicked from the oldest Vedic schools in Kashi, Haridwar, and Mathura.</p>
+            <button class="btn-primary">View Expert Profiles</button>
+        </div>
+    </section>
+
+    <section class="section grey-bg" id="experts">
+        <div class="section-title">
+            <h2>Talk to Verified Experts</h2>
+            <p>Chat or Call instantly with our Vedic Scholars</p>
+        </div>
+
+        <div class="expert-grid">
+            <div class="expert-card" data-aos="fade-up">
+                <div class="card-header">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=200" class="expert-img">
+                    <div class="online-indicator"></div>
+                    <div class="exp-rating"><i class="fas fa-star"></i> 4.9</div>
+                </div>
+                <div class="card-body">
                     <h3>Acharya Ved Prakash</h3>
-                    <p class="meta"><i class="fas fa-certificate"></i> Vedic Specialist | 18+ Yrs</p>
-                    <p class="desc">Expert in Marriage, Grah Pravesh and 16 Sanskaars.</p>
-                    <div class="card-footer">
-                        <span class="price">₹21 <span>/min</span></span>
-                        <button class="chat-btn">Connect Now</button>
+                    <p class="expert-meta">Vedic Rituals • 20+ Yrs Exp</p>
+                    <p class="expert-desc">Expert in Vivah Sanskaar, Grah Pravesh and Vedic Astrology.</p>
+                    <div class="card-price">
+                        <div class="price">₹25<span>/min</span></div>
+                        <button class="btn-chat">Chat Now</button>
                     </div>
                 </div>
             </div>
+            <div class="expert-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-header">
+                    <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?q=80&w=200" class="expert-img">
+                    <div class="online-indicator"></div>
+                    <div class="exp-rating"><i class="fas fa-star"></i> 5.0</div>
+                </div>
+                <div class="card-body">
+                    <h3>Pandit Ram Ji</h3>
+                    <p class="expert-meta">Sanskaar Specialist • 15+ Yrs Exp</p>
+                    <p class="expert-desc">Specialist in Namkaran, Mundan and Shanti Pujas.</p>
+                    <div class="card-price">
+                        <div class="price">₹18<span>/min</span></div>
+                        <button class="btn-chat">Chat Now</button>
+                    </div>
+                </div>
             </div>
-    </section>
-
-    <section class="gallery-section">
-        <h2 class="text-center">Captured Divine Moments</h2>
-        <div class="gallery-grid">
-            <img src="https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=600&q=80">
-            <img src="https://images.unsplash.com/photo-1510894347713-fc3ad6c103d3?auto=format&fit=crop&w=600&q=80">
-            <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=600&q=80">
-            <img src="https://images.unsplash.com/photo-1545208393-596371BA9a3c?auto=format&fit=crop&w=600&q=80">
         </div>
     </section>
 
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3 class="logo">PANDIT<span>SEVA</span></h3>
-                <p>Bringing Vedic traditions to the modern world with trust and verified experts.</p>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2 class="logo">PANDIT<span>SEVA</span></h2>
+                <p>Bringing authentic Vedic wisdom to the digital age. Trust, Tradition, and Technology combined.</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
             </div>
-            <div class="footer-col">
+            <div class="footer-links">
                 <h4>Quick Links</h4>
-                <ul><li>Shubh Muhurat</li><li>16 Sanskaar</li><li>Vedic Astrology</li></ul>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Pandit Registration</a>
             </div>
         </div>
-        <p class="copyright">© 2026 Pandit Seva Marketplace | Developed for Divine Excellence</p>
+        <div class="footer-bottom">
+            &copy; 2026 Pandit Seva Marketplace | Authentic Vedic Experience
+        </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
