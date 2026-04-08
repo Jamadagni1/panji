@@ -3,527 +3,583 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>पंडितजी सेवा - भारत के सर्वश्रेष्ठ पंडितों से बात करें</title>
-    //cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheetet">
-    //fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>पंडितजी सेवा | Verified Pandit Booking | Delhi NCR</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --purple-primary: linear-gradient(135deg, #8B5CF6, #A78BFA);
-            --pink-accent: linear-gradient(135deg, #EC4899, #F472B6);
-            --dark-bg: #0F0F23;
-            --card-bg: rgba(255,255,255,0.95);
-            --text-dark: #1F2937;
-            --text-light: #6B7280;
+            --primary: #8B0000;
+            --accent: #FF6B35;
+            --gold: #D4AF37;
+            --dark: #1F2937;
+            --white: #FFFFFF;
+            --bg-light: #FFFAF5;
+            --shadow: 0 20px 60px rgba(0,0,0,0.12);
+            --shadow-hover: 0 30px 80px rgba(139,0,0,0.25);
         }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--dark-bg);
-            color: white;
-            overflow-x: hidden;
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--bg-light); 
+            color: var(--dark); 
+            overflow-x: hidden; 
+            line-height: 1.7;
+            scroll-behavior: smooth;
         }
-        
-        /* ASTRO TALK STYLE NAVBAR */
+
+        h1, h2, h3, .logo { font-family: 'Noto Serif Devanagari', serif; }
+
+        /* Enhanced Navbar */
         .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15,15,35,0.98);
-            backdrop-filter: blur(25px);
-            z-index: 10000;
-            padding: 1rem 0;
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
+            padding: 1rem 0; border-bottom: 3px solid var(--gold);
+            box-shadow: var(--shadow); transition: all 0.3s ease;
         }
         .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
         }
         .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: var(--purple-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            cursor: pointer;
+            font-size: 2rem; font-weight: 800; color: var(--primary);
+            text-decoration: none; display: flex; align-items: center; gap: 12px;
+            transition: 0.3s;
         }
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
+        .logo:hover { transform: scale(1.05); }
+        .logo i { color: var(--accent); font-size: 2.2rem; }
+
+        .nav-menu { 
+            display: flex; list-style: none; gap: 2rem; align-items: center;
         }
         .nav-link {
-            color: rgba(255,255,255,0.9) !important;
-            text-decoration: none !important;
-            padding: 0.75rem 1.5rem !important;
-            border-radius: 25px;
-            font-weight: 500;
-            transition: all 0.3s;
-            cursor: pointer !important;
+            color: var(--dark); text-decoration: none; font-weight: 600;
+            padding: 0.75rem 1.5rem; border-radius: 12px; transition: all 0.3s;
+            position: relative; cursor: pointer;
         }
         .nav-link:hover, .nav-link.active {
-            background: var(--purple-primary) !important;
-            color: white !important;
-            box-shadow: 0 8px 25px rgba(139,92,246,0.4);
+            color: white; background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: translateY(-2px); box-shadow: var(--shadow-hover);
         }
-        .search-bar {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 25px;
-            padding: 0.75rem 1.5rem;
-            color: white;
-            backdrop-filter: blur(10px);
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%;
+            transform: translateX(-50%); width: 20px; height: 3px;
+            background: var(--gold); border-radius: 2px;
         }
-        .search-bar::placeholder {
-            color: rgba(255,255,255,0.7);
+
+        .mobile-menu { 
+            display: none; font-size: 1.8rem; cursor: pointer; color: var(--dark);
         }
-        
-        /* HERO SECTION - AstroTalk Style */
+
+        /* Hero Section Enhanced */
         .hero {
-            min-height: 100vh;
-            padding-top: 80px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a3a 100%);
+            padding-top: 140px; min-height: 100vh;
+            display: flex; align-items: center;
+            background: linear-gradient(135deg, rgba(255,251,245,0.8) 0%, transparent 70%),
+                        radial-gradient(circle at 30% 20%, rgba(255,107,53,0.1) 0%, transparent 50%);
+            position: relative; overflow: hidden;
         }
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .hero-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+            position: relative; z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1.15; margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-content p { 
+            font-size: 1.3rem; color: #4b5563; margin-bottom: 2.5rem; 
+            max-width: 500px; font-weight: 400;
+        }
+        .hero-stats {
+            display: flex; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap;
+        }
+        .stat-item {
             text-align: center;
         }
-        .hero-tagline {
-            font-size: 1.1rem;
-            color: #A78BFA;
-            font-weight: 500;
-            margin-bottom: 1rem;
-            letter-spacing: 1px;
+        .stat-number {
+            font-size: 2.5rem; font-weight: 800; color: var(--primary);
+            display: block;
         }
-        .hero-h1 {
-            font-size: clamp(3rem, 6vw, 5rem);
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            background: var(--purple-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-        }
-        .hero-subtitle {
-            font-size: 1.3rem;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 3rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-        }
-        .quick-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .quick-btn {
-            background: var(--purple-primary);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 30px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            box-shadow: 0 10px 30px rgba(139,92,246,0.3);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .quick-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(139,92,246,0.4);
-        }
-        .quick-btn-secondary {
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
+        .stat-label { color: #6b7280; font-weight: 500; font-size: 0.95rem; }
         
-        /* FEATURED PANDITS GRID - AstroTalk Core Feature */
-        .pandits-section {
-            padding: 100px 0;
-            background: rgba(255,255,255,0.02);
+        .cta-buttons {
+            display: flex; gap: 1.5rem; flex-wrap: wrap;
         }
+        .hero-cta {
+            padding: 1.3rem 3rem; border-radius: 50px; font-weight: 700;
+            font-size: 1.1rem; text-decoration: none; transition: all 0.4s;
+            box-shadow: var(--shadow); position: relative; overflow: hidden;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+        .cta-secondary {
+            background: transparent; color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .hero-cta:hover {
+            transform: translateY(-5px); box-shadow: var(--shadow-hover);
+        }
+        .hero-cta::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        .hero-cta:hover::before { left: 100%; }
+
+        .hero-image {
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%; border-radius: 40px; 
+            box-shadow: var(--shadow); border: 12px solid white;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hero-image:hover img {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Sections Enhanced */
+        .section {
+            padding: 120px 2rem; position: relative;
+        }
+        .section:nth-child(even) { background: rgba(255,255,255,0.7); }
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
+            max-width: 1400px; margin: 0 auto; padding: 0 2rem;
         }
         .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
+            text-align: center; margin-bottom: 5rem;
         }
         .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 800;
-            background: var(--purple-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1rem;
+            font-size: clamp(2.2rem, 5vw, 3.5rem); color: var(--primary);
+            margin-bottom: 1.2rem; position: relative;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%;
+            transform: translateX(-50%); width: 80px; height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            border-radius: 2px;
         }
         .section-subtitle {
-            font-size: 1.2rem;
-            color: rgba(255,255,255,0.8);
-            max-width: 600px;
-            margin: 0 auto;
+            font-size: 1.25rem; color: #6b7280; max-width: 600px;
+            margin: 0 auto; font-weight: 400;
         }
-        
+
+        /* Services Grid Enhanced */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+        .service-card {
+            background: white; border-radius: 30px; padding: 3rem 2.5rem;
+            text-align: center; border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0); transition: transform 0.5s ease;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: var(--shadow-hover); border-color: var(--gold);
+        }
+        .service-icon {
+            width: 90px; height: 90px; margin: 0 auto 2rem;
+            border-radius: 25px; display: flex; align-items: center;
+            justify-content: center; font-size: 2.2rem; color: white;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+            transition: all 0.4s;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        .service-price {
+            font-size: 2.5rem; font-weight: 900; color: var(--primary);
+            margin: 1.5rem 0; text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Pandit Profiles */
         .pandits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem; margin-top: 4rem;
         }
         .pandit-card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 2rem;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(255,255,255,0.1);
-            backdrop-filter: blur(20px);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        .pandit-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--pink-accent);
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-        }
-        .pandit-card:hover::before {
-            transform: scaleX(1);
-        }
-        .pandit-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(139,92,246,0.2);
+            background: white; border-radius: 25px; padding: 2.5rem;
+            text-align: center; box-shadow: var(--shadow);
+            transition: all 0.4s;
         }
         .pandit-avatar {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: var(--purple-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 1.5rem;
+            width: 120px; height: 120px; margin: 0 auto 1.5rem;
+            border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: white; box-shadow: var(--shadow);
         }
-        .pandit-name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
+        .rating {
+            color: #FBBF24; font-size: 1.1rem; margin: 1rem 0;
         }
-        .pandit-specialty {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-        .pandit-rating {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            color: #FBBF24;
-        }
-        .action-buttons {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1.5rem;
-        }
-        .chat-btn, .call-btn {
-            flex: 1;
-            padding: 0.75rem 1rem;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-        .chat-btn {
-            background: var(--purple-primary);
-            color: white;
-        }
-        .call-btn {
-            background: var(--pink-accent);
-            color: white;
-        }
-        .chat-btn:hover, .call-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-        
-        /* BOOKING SECTION */
-        .booking-hero {
-            padding: 100px 0;
-            background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.05));
+
+        /* Enhanced Booking Form */
+        .booking-section {
+            background: linear-gradient(135deg, white 0%, rgba(255,251,245,0.8) 100%);
+            padding: 140px 0;
         }
         .booking-card {
-            max-width: 500px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 3rem;
-            text-align: center;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            background: white; border-radius: 40px; padding: 4.5rem;
+            box-shadow: var(--shadow-hover); max-width: 900px; margin: 0 auto;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        .form-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
         }
         .form-group {
-            margin-bottom: 1.5rem;
-            text-align: left;
+            position: relative;
         }
         .form-group input, .form-group select {
-            width: 100%;
-            padding: 1rem 1.25rem;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 16px;
-            background: rgba(255,255,255,0.8);
-            font-size: 1rem;
-            transition: all 0.3s;
+            width: 100%; padding: 1.5rem 1.5rem 1.5rem 3.5rem;
+            border: 2px solid #f3f4f6; border-radius: 20px; font-size: 1.1rem;
+            font-family: inherit; transition: all 0.4s; background: #fcfcfc;
         }
         .form-group input:focus, .form-group select:focus {
-            border-color: var(--purple-primary);
-            box-shadow: 0 0 0 4px rgba(139,92,246,0.1);
-            outline: none;
+            border-color: var(--primary); box-shadow: 0 0 0 4px rgba(139,0,0,0.1);
+            background: white; transform: translateY(-2px);
         }
-        
-        /* FOOTER */
+        .form-group i {
+            position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%);
+            color: #9ca3af; font-size: 1.2rem; z-index: 2;
+        }
+        .book-btn {
+            width: 100%; padding: 1.8rem; border-radius: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; border: none; font-size: 1.3rem; font-weight: 700;
+            cursor: pointer; transition: all 0.4s; font-family: inherit;
+            box-shadow: var(--shadow);
+        }
+        .book-btn:hover {
+            transform: translateY(-4px); box-shadow: var(--shadow-hover);
+        }
+
+        /* Testimonial Slider */
+        .testimonials {
+            background: rgba(255,255,255,0.9); padding: 100px 0;
+        }
+        .testimonial-slider {
+            max-width: 1000px; margin: 0 auto; position: relative;
+            overflow: hidden; border-radius: 25px;
+        }
+        .testimonial-track {
+            display: flex; transition: transform 0.6s ease;
+        }
+        .testimonial-card {
+            min-width: 100%; padding: 3rem 2rem; text-align: center;
+            background: white; box-shadow: var(--shadow);
+        }
+        .testimonial-text {
+            font-style: italic; font-size: 1.3rem; color: #4b5563;
+            margin-bottom: 2rem; line-height: 1.6;
+        }
+        .testimonial-author {
+            font-weight: 700; color: var(--primary); font-size: 1.1rem;
+        }
+
+        /* Footer Enhanced */
         .footer {
-            background: rgba(15,15,35,0.95);
-            padding: 4rem 0 2rem;
-            text-align: center;
-            backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            color: white; padding: 5rem 2rem 2rem; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .footer::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .footer-content {
+            max-width: 1200px; margin: 0 auto; opacity: 0.9;
         }
         .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin: 2rem 0;
+            display: flex; justify-content: center; gap: 2rem;
+            margin: 2.5rem 0;
         }
         .social-link {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--purple-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-            transition: all 0.3s;
+            width: 60px; height: 60px; border-radius: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.4rem; transition: all 0.4s;
+            box-shadow: var(--shadow);
         }
         .social-link:hover {
-            transform: translateY(-4px) scale(1.1);
+            transform: translateY(-8px) scale(1.1); box-shadow: var(--shadow-hover);
         }
-        
-        /* RESPONSIVE */
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 300px;
-                height: 100vh;
-                background: rgba(15,15,35,0.99);
-                flex-direction: column;
-                padding: 6rem 2rem 2rem;
-                transition: right 0.4s ease;
+            .nav-menu { 
+                position: fixed; top: 100%; left: 0; width: 100%;
+                background: rgba(255,255,255,0.98); flex-direction: column;
+                padding: 2rem; transform: translateY(-100vh); transition: 0.4s;
             }
-            .nav-links.active {
-                right: 0;
-            }
-            .pandits-grid {
-                grid-template-columns: 1fr;
-            }
-            .quick-actions {
-                flex-direction: column;
-                align-items: center;
-            }
+            .nav-menu.active { transform: translateY(0); }
+            .mobile-menu { display: block; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+            .hero-stats { gap: 2rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .form-row { grid-template-columns: 1fr; }
         }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
     </style>
 </head>
 <body>
-    <!-- ASTRO TALK NAVBAR -->
+    <!-- Enhanced Navbar -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo" onclick="scrollTo('hero')">
-                पंडितजी सेवा
-            </div>
-            <ul class="nav-links" id="navLinksks">
-                ><a class="nav-link active" onclick="scrollTo('hero')">होम</a></l/li>
-                ><a class="nav-link" onclick="scrollTo('pandits')">पंडित खोजें</a></l/li>
-                ><a class="nav-link" onclick="scrollTo('booking')">तुरंत बुक करें</a></l/li>
-                ><a class="nav-link" href="tel:+919876543210">कॉल करें</a></l/li>
-                >
-                    <input type="text" class="search-bar" placeholder="पंडित खोजें...">
-                </li>
+            <a href="#hero" class="logo" onclick="scrollToSection('hero')">
+                <i class="fas fa-om floating"></i> पंडितजी सेवा
+            </a>
+            <i class="fas fa-bars mobile-menu" onclick="toggleMobileMenu()"></i>
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link active" onclick="scrollToSection('hero')">होम</a></li>
+                <li><a class="nav-link" onclick="scrollToSection('services')">सेवाएं</a></li>
+                <li><a class="nav-link" onclick="scrollToSection('pandits')">पंडित जी</a></li>
+                <li><a class="nav-link" onclick="scrollToSection('booking')">बुकिंग</a></li>
+                <li><a class="nav-link" href="tel:+919876543210" style="color:var(--accent)!important">
+                    <i class="fas fa-phone"></i> +91 98765 43210
+                </a></li>
             </ul>
-            <i class="fas fa-bars" style="font-size: 1.5rem; cursor: pointer; display: none;" onclick="toggleMobile()"></i>
         </div>
     </nav>
-    
-    <!-- HERO - AstroTalk Style -->
+
+    <!-- Enhanced Hero -->
     <section id="hero" class="hero">
-        <div class="hero-content">
-            <div class="hero-tagline">भारत के सर्वश्रेष्ठ पंडितों से</div>
-            <h1 class="hero-h1">घर बैठे पूजा-पाठ करवाएं</h1>
-            <p class="hero-subtitle">
-                प्रमाणित ब्राह्मण पंडितों से चैट, कॉल या लाइव।<br>
-                16 संस्कार, हवन, दैनिक पूजा। लाखों संतुष्ट ग्राहक।
-            </p>
-            <div class="quick-actions">
-                <a href="#booking" class="quick-btn" onclick="scrollTo('booking')">
-                    <i class="fas fa-comments"></i> चैट शुरू करें
-                </a>
-                <a href="tel:+919876543210" class="quick-btn quick-btn-secondary">
-                    <i class="fas fa-phone"></i> कॉल करें
-                </a>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>शुद्ध <span class="highlight">वैदिक विधि</span> द्वारा <br>पूजा एवं अनुष्ठान</h1>
+                <p>प्रमाणित और 25+ वर्ष अनुभवी विद्वान ब्राह्मणों द्वारा घर पर या ऑनलाइन पूजा।<br>दिल्ली NCR में 1 घंटे में सेवा।</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="25000">0</span>
+                        <span class="stat-label">सफल पूजा</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="500">0</span>
+                        <span class="stat-label">पंडित जी</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="4.9">0</span>
+                        <span class="stat-label">⭐ रेटिंग</span>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#booking" class="hero-cta cta-primary" onclick="scrollToSection('booking')">
+                        <i class="fab fa-whatsapp"></i> अभी बुक करें
+                    </a>
+                    <a href="tel:+919876543210" class="hero-cta cta-secondary">
+                        <i class="fas fa-phone"></i> कॉल करें
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1561059488-916d69792237?w=900" alt="Vedic Pooja">
             </div>
         </div>
     </section>
-    
-    <!-- FEATURED PANDITS - AstroTalk Grid -->
-    <section id="pandits" class="pandits-section">
+
+    <!-- Services -->
+    <section id="services" class="section">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">शीर्ष पंडित</h2>
-                <p class="section-subtitle">उच्च रेटिंग वाले अनुभवी पंडित</p>
+                <h2 class="section-title">हमारी मुख्य सेवाएं</h2>
+                <p class="section-subtitle">हर शुभ अवसर के लिए विशेषज्ञ पंडित</p>
             </div>
-            <div class="pandits-grid">
-                <div class="pandit-card" onclick="openChat('राम शर्मा')">
-                    <div class="pandit-avatar">🕉️</div>
-                    <div class="pandit-name">पंडित राम शर्मा</div>
-                    <div class="pandit-specialty">विवाह + हवन विशेषज्ञ</div>
-                    <div class="pandit-rating">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        4.9 (2.5K)
-                    </div>
-                    <div class="action-buttons">
-                        <button class="chat-btn" onclick="event.stopPropagation(); openChat('राम शर्मा')">
-                            <i class="fas fa-comments"></i> चैट ₹20/मिनट
-                        </button>
-                        <button class="call-btn" onclick="event.stopPropagation(); openCall('राम शर्मा')">
-                            <i class="fas fa-phone"></i> कॉल ₹35/मिनट
-                        </button>
-                    </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>गृह प्रवेश पूजा</h3>
+                    <p>नए घर में सुख-शांति और समृद्धि हेतु वास्तु शांति पूजा। सामग्री सहित।</p>
+                    <div class="service-price">₹5,100</div>
+                    <a href="#booking" class="hero-cta" style="padding:1rem 2rem;font-size:0.95rem;display:inline-block;" onclick="scrollToSection('booking')">अभी बुक करें</a>
                 </div>
-                
-                <div class="pandit-card" onclick="openChat('विष्णु पाठक')">
-                    <div class="pandit-avatar">🔥</div>
-                    <div class="pandit-name">पंडित विष्णु पाठक</div>
-                    <div class="pandit-specialty">ग्रह शांति + वास्तु</div>
-                    <div class="pandit-rating">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        5.0 (1.8K)
-                    </div>
-                    <div class="action-buttons">
-                        <button class="chat-btn" onclick="event.stopPropagation(); openChat('विष्णु पाठक')">
-                            <i class="fas fa-comments"></i> चैट ₹25/मिनट
-                        </button>
-                        <button class="call-btn" onclick="event.stopPropagation(); openCall('विष्णु पाठक')">
-                            <i class="fas fa-phone"></i> कॉल ₹40/मिनट
-                        </button>
-                    </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire"></i></div>
+                    <h3>महामृत्युंजय जाप</h3>
+                    <p>108 माला जाप। स्वास्थ्य, दीर्घायु और संकट निवारण हेतु।</p>
+                    <div class="service-price">₹11,000</div>
+                    <a href="#booking" class="hero-cta" style="padding:1rem 2rem;font-size:0.95rem;display:inline-block;" onclick="scrollToSection('booking')">अभी बुक करें</a>
                 </div>
-                
-                <div class="pandit-card" onclick="openChat('गोविंद शास्त्री')">
-                    <div class="pandit-avatar">📿</div>
-                    <div class="pandit-name">पंडित गोविंद शास्त्री</div>
-                    <div class="pandit-specialty">16 संस्कार विशेषज्ञ</div>
-                    <div class="pandit-rating">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-                        4.8 (3.1K)
-                    </div>
-                    <div class="action-buttons">
-                        <button class="chat-btn" onclick="event.stopPropagation(); openChat('गोविंद शास्त्री')">
-                            <i class="fas fa-comments"></i> चैट ₹18/मिनट
-                        </button>
-                        <button class="call-btn" onclick="event.stopPropagation(); openCall('गोविंद शास्त्री')">
-                            <i class="fas fa-phone"></i> कॉल ₹30/मिनट
-                        </button>
-                    </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3>नामकरण संस्कार</h3>
+                    <p>नवजात शिशु का ज्योतिषीय नामकरण। शुभ नक्षत्र आधारित।</p>
+                    <div class="service-price">₹2,100</div>
+                    <a href="#booking" class="hero-cta" style="padding:1rem 2rem;font-size:0.95rem;display:inline-block;" onclick="scrollToSection('booking')">अभी बुक करें</a>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- INSTANT BOOKING - AstroTalk Style -->
-    <section id="booking" class="booking-hero">
+
+    <!-- Pandits Section -->
+    <section id="pandits" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">हमारे अनुभवी पंडित</h2>
+                <p class="section-subtitle">प्रमाणित ब्राह्मण - 25+ वर्ष अनुभव</p>
+            </div>
+            <div class="pandits-grid">
+                <div class="pandit-card">
+                    <div class="pandit-avatar">🕉️</div>
+                    <h3>पंडित राम शर्मा जी</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span>4.9 (250+)</span>
+                    </div>
+                    <p>विवाह, गृह प्रवेश विशेषज्ञ</p>
+                </div>
+                <div class="pandit-card">
+                    <div class="pandit-avatar">🔥</div>
+                    <h3>पंडित विष्णु जी</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span>5.0 (180+)</span>
+                    </div>
+                    <p>हवन यज्ञ विशेषज्ञ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Booking -->
+    <section id="booking" class="booking-section">
         <div class="container">
             <div class="booking-card">
-                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem; background: var(--purple-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                    तुरंत पंडित बुक करें
-                </h2>
-                <form id="quickBooking">
-                    <div class="form-group">
-                        <input type="text" placeholder="पूरा नाम" required>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="section-header" style="margin-bottom: 3rem;">
+                    <h2 class="section-title">2 मिनट में पूजा बुक करें</h2>
+                </div>
+                <form id="bookingForm">
+                    <div class="form-row">
                         <div class="form-group">
-                            <input type="tel" placeholder="मोबाइल" required>
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="आपका पूरा नाम" required>
                         </div>
                         <div class="form-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" placeholder="मोबाइल नंबर" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <i class="fas fa-pray"></i>
                             <select required>
-                                <option>पूजा प्रकार</option>
-                                <option>लक्ष्मी पूजा</option>
-                                <option>हवन यज्ञ</option>
-                                <option>विवाह</option>
+                                <option value="">पूजा का प्रकार चुनें</option>
+                                <option>गृह प्रवेश पूजा</option>
+                                <option>महामृत्युंजय जाप</option>
+                                <option>नामकरण संस्कार</option>
+                                <option>विवाह पूजन</option>
+                                <option>अन्य पूजा</option>
                             </select>
                         </div>
+                        <div class="form-group">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date">
+                        </div>
                     </div>
-                    <button type="submit" style="width: 100%; background: var(--purple-primary); color: white; border: none; padding: 1.25rem; border-radius: 25px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 1rem;">
-                        <i class="fas fa-comments"></i> चैट शुरू करें (₹1/मिनट)
+                    <div class="form-row">
+                        <div class="form-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" placeholder="पूरा पता (वैकल्पिक)">
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-clock"></i>
+                            <input type="time">
+                        </div>
+                    </div>
+                    <button type="submit" class="book-btn">
+                        <i class="fab fa-whatsapp"></i> व्हाट्सएप पर भेजें (मुफ्त)
                     </button>
                 </form>
             </div>
         </div>
     </section>
-    
-    <!-- FOOTER -->
-    <footer class="footer">
+
+    <!-- Testimonials -->
+    <section class="testimonials">
         <div class="container">
-            <div class="logo" style="font-size: 2rem;">पंडितजी सेवा</div>
-            <p style="opacity: 0.9; margin: 1rem 0 2rem;">भारत का सबसे भरोसेमंद पंडित बुकिंग प्लेटफॉर्म</p>
+            <div class="section-header">
+                <h2 class="section-title">ग्राहकों के अनुभव</h2>
+            </div>
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial-track">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "बहुत सुंदर पूजा हुई। पंडित जी ने सब कुछ वैदिक विधि से किया। 
+                            घर में सकारात्मक ऊर्जा का अनुभव हो रहा है।"
+                        </div>
+                        <div class="testimonial-author">- राधिका शर्मा, नई दिल्ली</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "गृह प्रवेश पूजा के लिए समय पर पंडित जी आए। 
+                            बहुत संतुष्ट हूँ, दोस्तों को recommend करूँगा।"
+                        </div>
+                        <div class="testimonial-author">- अजय वर्मा, गुरुग्राम</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">पंडितजी सेवा</div>
+            <p>धर्मो रक्षति रक्षितः | पूरे भारत में सेवाएं उपलब्ध | 24×7 सहायता</p>
             <div class="social-links">
                 <a href="tel:+919876543210" class="social-link"><i class="fas fa-phone"></i></a>
-                <a href="https://wa.me/919876543210" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/919876543210" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
                 <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div style="margin-top: 2.5rem; opacity: 0.7; font-size: 0.9rem;">
+                © 2026 पंडितजी सेवा. Designed for Divine Excellence.
             </div>
         </div>
     </footer>
-    
+
     <script>
-        // PERFECT SCROLL FUNCTION
-        function scrollTo(id) {
+        // Enhanced Scroll Function
+        function scrollToSection(id) {
             document.getElementById(id).scrollIntoView({ 
                 behavior: 'smooth', 
                 block: 'start' 
             });
-            updateNavActive(id);
+            updateActiveNav(id);
+            closeMobileMenu();
         }
-        
-        function updateNavActive(id) {
+
+        function updateActiveNav(id) {
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('active');
                 if(link.onclick.toString().includes(`'${id}'`)) {
@@ -531,39 +587,97 @@
                 }
             });
         }
-        
-        // CHAT/ CALL FUNCTIONS - AstroTalk Style
-        function openChat(panditName) {
-            alert(`💬 ${panditName} से चैट शुरू!\nWhatsApp: wa.me/919876543210`);
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
         }
-        
-        function openCall(panditName) {
-            window.location.href = 'tel:+919876543210';
+        function closeMobileMenu() {
+            document.getElementById('navMenu').classList.remove('active');
         }
-        
-        // FORM SUBMIT
-        document.getElementById('quickBooking').addEventListener('submit', (e) => {
-            e.preventDefault();
-            window.open('https://wa.me/919876543210?text=पूजा बुकिंग: ', '_blank');
-        });
-        
-        // SCROLL DETECTION
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if(current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        }
+
+        // Testimonial Slider
+        let testimonialIndex = 0;
+        const testimonials = document.querySelector('.testimonial-track');
+        function nextTestimonial() {
+            testimonialIndex = (testimonialIndex + 1) % 2;
+            testimonials.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+        }
+        setInterval(nextTestimonial, 5000);
+
+        // Navbar Scroll Effect
         window.addEventListener('scroll', () => {
-            const sections = ['hero', 'pandits', 'booking'];
+            const navbar = document.querySelector('.navbar');
+            if(window.scrollY > 100) {
+                navbar.style.background = 'rgba(255,255,255,1)';
+                navbar.style.boxShadow = '0 20px 60px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255,255,255,0.98)';
+            }
+
+            // Update active nav
+            const sections = ['hero', 'services', 'pandits', 'booking'];
             let current = 'hero';
             sections.forEach(id => {
                 const el = document.getElementById(id);
-                if(el.getBoundingClientRect().top < 100) {
+                if(el.getBoundingClientRect().top < 150) {
                     current = id;
                 }
             });
-            updateNavActive(current);
+            updateActiveNav(current);
         });
-        
-        // MOBILE MENU
-        function toggleMobile() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
+
+        // WhatsApp Form
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const message = `नमस्ते! पूजा बुकिंग:\nनाम: ${formData.get('name') || 'N/A'}\n`;
+            window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    if(entry.target.id === 'hero') animateCounters();
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s';
+            setTimeout(() => document.body.style.opacity = '1', 100);
+        });
     </script>
 </body>
 </html>
