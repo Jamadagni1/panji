@@ -469,3 +469,28 @@ body {
 @media (max-width: 768px) {
     .lang-selector { margin-right: 4rem; } /* Space for burger menu */
 }
+/* डेस्कटॉप के लिए अलाइनमेंट */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.lang-item {
+    margin-left: 1rem; /* थोड़ा गैप देने के लिए */
+}
+
+/* मोबाइल के लिए सुधार */
+@media (max-width: 768px) {
+    .nav-menu {
+        padding-bottom: 2rem; /* मोबाइल पर नीचे थोड़ा गैप */
+    }
+    .lang-item {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+    .lang-selector {
+        width: fit-content;
+    }
+}
