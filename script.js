@@ -1,71 +1,139 @@
-/* ===== DOM READY ===== */
+/* =========================
+   DOM READY
+========================= */
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* ===== NAVBAR SCROLL EFFECT ===== */
+    /* =========================
+       NAVBAR SCROLL EFFECT
+    ========================= */
     const navbar = document.querySelector(".navbar");
 
     window.addEventListener("scroll", () => {
-        if (window.scrollY > 60) {
-            navbar.classList.add("nav-scrolled");
-        } else {
-            navbar.classList.remove("nav-scrolled");
-        }
+        navbar.classList.toggle("nav-scrolled", window.scrollY > 50);
     });
 
 
-    /* ===== SEARCH FUNCTION ===== */
-    const searchBtn = document.querySelector(".nav-search button");
-    const searchInput = document.querySelector(".nav-search input");
-
-    searchBtn.addEventListener("click", handleSearch);
-
-    searchInput.addEventListener("keypress", (e) => {
-        if (e.key === "Enter") handleSearch();
+    /* =========================
+       SMOOTH SCROLL
+    ========================= */
+    document.querySelectorAll("a[href^='#']").forEach(link => {
+        link.addEventListener("click", function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth" });
+            }
+        });
     });
 
-    function handleSearch() {
-        const query = searchInput.value.trim();
 
-        if (!query) {
-            showToast("Please enter a puja/service name");
-            return;
-        }
+    /* =========================
+       HERO IMAGE SLIDER
+    ========================= */
+    const heroImages = [
+        "https://images.unsplash.com/photo-1608976328267-e673d3ec06ce",
+        "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8",
+        "https://images.unsplash.com/photo-1614092192294-8448131139d9"
+    ];
 
-        // Replace this with real API later
-        showToast(`Searching for: ${query}`);
-    }
+    const heroImage = document.querySelector(".hero-image img");
+    let currentImage = 0;
 
-
-    /* ===== SIMPLE TOAST SYSTEM ===== */
-    function showToast(message) {
-        let toast = document.createElement("div");
-        toast.className = "toast";
-        toast.innerText = message;
-
-        document.body.appendChild(toast);
-
-        setTimeout(() => {
-            toast.classList.add("show");
-        }, 100);
-
-        setTimeout(() => {
-            toast.remove();
-        }, 3000);
-    }
-
-
-    /* ===== OPTIONAL SLIDER (SAFE) ===== */
-    const slides = document.querySelectorAll(".slide");
-    let currentSlide = 0;
-
-    if (slides.length > 0) {
-        slides[0].classList.add("active");
-
+    if (heroImage) {
         setInterval(() => {
-            slides[currentSlide].classList.remove("active");
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add("active");
-        }, 5000);
+            currentImage = (currentImage + 1) % heroImages.length;
+
+            heroImage.style.opacity = 0;
+
+            setTimeout(() => {
+                heroImage.src = heroImages[currentImage] + "?auto=format&fit=crop&w=800&q=80";
+                heroImage.style.opacity = 1;
+            }, 400);
+
+        }, 4000);
     }
+
+
+    /* =========================
+       SCROLL ANIMATION (Reveal)
+    ========================= */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+        const windowHeight = window.innerHeight;
+
+        revealElements.forEach(el => {
+            const elementTop = el.getBoundingClientRect().top;
+
+            if (elementTop < windowHeight - 80) {
+                el.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+
+    /* =========================
+       COUNTER ANIMATION
+    ========================= */
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+        counter.innerText = "0";
+
+        const updateCounter = () => {
+            const target = +counter.getAttribute("data-target");
+            const count = +counter.innerText;
+
+            const increment = target / 100;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(updateCounter, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+
+        updateCounter();
+    });
+
+
+    /* =========================
+       SEARCH FILTER (REAL)
+    ========================= */
+    const searchInput = document.querySelector(".nav-search input");
+    const cards = document.querySelectorAll(".s-card");
+
+    searchInput.addEventListener("input", () => {
+        const value = searchInput.value.toLowerCase();
+
+        cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+
+            card.style.display = text.includes(value) ? "block" : "none";
+        });
+    });
+
+
+    /* =========================
+       BUTTON RIPPLE EFFECT
+    ========================= */
+    document.querySelectorAll("button, .btn-main").forEach(btn => {
+        btn.addEventListener("click", function(e) {
+            const circle = document.createElement("span");
+            circle.classList.add("ripple");
+
+            const rect = btn.getBoundingClientRect();
+            circle.style.left = e.clientX - rect.left + "px";
+            circle.style.top = e.clientY - rect.top + "px";
+
+            this.appendChild(circle);
+
+            setTimeout(() => circle.remove(), 600);
+        });
+    });
 
 });
