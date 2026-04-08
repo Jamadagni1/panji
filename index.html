@@ -26,6 +26,17 @@
                 <li><a class="nav-link" href="tel:+919876543210">
                     <i class="fas fa-phone"></i> +91 98765 43210
                 </a></li>
+                <div class="lang-selector">
+    <div class="lang-current" onclick="toggleLang()">
+        <i class="fas fa-globe"></i>
+        <span>हिन्दी</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+    <ul class="lang-dropdown" id="langDropdown">
+        <li onclick="changeLang('hi')">🇮🇳 हिन्दी</li>
+        <li onclick="changeLang('en')">🇺🇸 English</li>
+    </ul>
+</div>
             </ul>
         </div>
     </nav>
