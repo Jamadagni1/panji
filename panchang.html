@@ -1,4 +1,74 @@
-<section class="section" style="padding-top: 150px; min-height: 80vh;">
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आज का पंचांग | Panditji Seva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 150px; min-height: 80vh;">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">आज का पंचांग</h1>
+                <p class="section-subtitle">दैनिक तिथि, नक्षत्र, योग, करण और शुभ-अशुभ मुहूर्त की सटीक जानकारी।</p>
+                <div style="margin-top: 20px; font-size: 1.5rem; color: var(--gold); font-weight: bold;">
+                    <i class="fas fa-calendar-day"></i> 09 अप्रैल 2026, गुरुवार
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-sun"></i></div>
+                    <h3 style="color: var(--gold); margin-bottom: 15px;">सूर्य और चंद्र</h3>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        <strong>सूर्योदय:</strong> 06:05 AM<br>
+                        <strong>सूर्यास्त:</strong> 06:45 PM<br>
+                        <strong>चन्द्रोदय:</strong> 07:15 AM<br>
+                        <strong>चन्द्रास्त:</strong> 08:30 PM
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-om"></i></div>
+                    <h3 style="color: var(--gold); margin-bottom: 15px;">पंचांग विवरण</h3>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        <strong>तिथि:</strong> एकादशी (04:30 PM तक)<br>
+                        <strong>नक्षत्र:</strong> पुष्य<br>
+                        <strong>योग:</strong> सुकर्मा<br>
+                        <strong>पक्ष:</strong> शुक्ल पक्ष
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-clock"></i></div>
+                    <h3 style="color: var(--gold); margin-bottom: 15px;">शुभ-अशुभ समय</h3>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        <span style="color: #4ade80;"><strong>अभिजीत मुहूर्त:</strong> 11:55 AM - 12:45 PM</span><br>
+                        <span style="color: #f87171;"><strong>राहुकाल:</strong> 01:30 PM - 03:00 PM</span><br>
+                        <span style="color: #f87171;"><strong>यमगण्ड:</strong> 06:05 AM - 07:35 AM</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html><section class="section" style="padding-top: 150px; min-height: 80vh;">
         <div class="container">
             <div class="section-header">
                 <h1 class="section-title">आज का पंचांग</h1>
