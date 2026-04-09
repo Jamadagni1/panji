@@ -6,7 +6,8 @@ const translations = {
         nav_pandits: "पंडित",
         nav_more: "अधिक",
         nav_booking: "बुकिंग",
-        // More Dropdown
+        // More Dropdown (Naamin Added)
+        more_naamin: "नामिन् (Naamin) सेवा",
         more_panchang: "पंचांग 2026",
         more_horoscope: "राशिफल",
         more_astrology: "ज्योतिष परामर्श",
@@ -40,7 +41,8 @@ const translations = {
         nav_pandits: "Pandits",
         nav_more: "More",
         nav_booking: "Booking",
-        // More Dropdown
+        // More Dropdown (Naamin Added)
+        more_naamin: "Naamin Service",
         more_panchang: "Panchang 2026",
         more_horoscope: "Horoscope",
         more_astrology: "Astrology",
@@ -85,15 +87,18 @@ function changeLang(lang) {
     // Dropdown 'More' Button
     document.querySelector('.dropbtn').innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
     
-    // Dropdown Content Links
+    // Dropdown Content Links (Updated for 6 items including Naamin)
     const moreLinks = document.querySelectorAll('.dropdown-content a');
-    moreLinks[0].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
-    moreLinks[1].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
-    moreLinks[2].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
-    moreLinks[3].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
-    moreLinks[4].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
+    if(moreLinks.length >= 6) {
+        moreLinks[0].innerHTML = `<i class="fas fa-baby"></i> ${data.more_naamin}`;
+        moreLinks[1].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
+        moreLinks[2].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
+        moreLinks[3].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
+        moreLinks[4].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
+        moreLinks[5].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
+    }
 
-    // Booking Nav Link (Since we modified HTML, it's usually the link after dropdown)
+    // Booking Nav Link 
     const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
     if(bookingLink) bookingLink.textContent = data.nav_booking;
 
@@ -102,9 +107,11 @@ function changeLang(lang) {
     document.querySelector('.hero-content p').innerHTML = data.hero_p;
     
     const statsLabels = document.querySelectorAll('.stat-label');
-    statsLabels[0].textContent = data.stat_pooja;
-    statsLabels[1].textContent = data.stat_pandits;
-    statsLabels[2].textContent = data.stat_rating;
+    if(statsLabels.length >= 3) {
+        statsLabels[0].textContent = data.stat_pooja;
+        statsLabels[1].textContent = data.stat_pandits;
+        statsLabels[2].textContent = data.stat_rating;
+    }
 
     document.querySelector('.cta-primary').innerHTML = `<i class="fab fa-whatsapp"></i> ${data.btn_book}`;
     document.querySelector('.cta-secondary').innerHTML = `<i class="fas fa-phone"></i> ${data.btn_call}`;
@@ -184,12 +191,14 @@ const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if(element) {
         element.scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('navMenu').classList.remove('active');
+        const navMenu = document.getElementById('navMenu');
+        if(navMenu) navMenu.classList.remove('active');
     }
 };
 
 const toggleMenu = () => {
-    document.getElementById('navMenu').classList.toggle('active');
+    const navMenu = document.getElementById('navMenu');
+    if(navMenu) navMenu.classList.toggle('active');
 };
 
 const animateCounters = () => {
@@ -222,7 +231,7 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const name = this.querySelector('input[name="fullName"]').value;
     const phone = this.querySelector('input[name="phone"]').value;
-    const pooja = this.querySelector('select').value;
+    const pooja = this.querySelector('select[name="poojaType"]').value;
     const date = this.querySelector('input[type="date"]').value;
 
     const message = `नमस्ते! मैं पूजा बुक करना चाहता हूँ:\n\n*नाम:* ${name}\n*फोन:* ${phone}\n*पूजा:* ${pooja}\n*तारीख:* ${date}`;
@@ -255,6 +264,7 @@ window.addEventListener('click', (e) => {
     }
 });
 
+// Inline Styles for Reveal
 document.head.insertAdjacentHTML('beforeend', `
     <style>
         .reveal-init { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
