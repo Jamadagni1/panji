@@ -369,3 +369,37 @@ body {
     .location-card { width: 95%; padding: 15px; } /* Location Modal fix */
     .city-grid { grid-template-columns: 1fr; } /* Modal cities 1 column */
 }
+/* =========================================
+   Video Background Styling
+========================================= */
+.video-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bg-video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* यह वीडियो को बिना स्ट्रेच किए पूरी स्क्रीन पर फैलाएगा */
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 15, 0.7); /* वीडियो को थोड़ा डार्क करने के लिए। इसे कम/ज़्यादा कर सकते हैं */
+    z-index: 1;
+}
