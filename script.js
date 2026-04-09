@@ -99,13 +99,13 @@ function changeLang(lang) {
     const dropBtn = document.querySelector('.dropbtn');
     if(dropBtn) dropBtn.innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
     
-    // Updated for 9 Dropdown items
+    // Updated for 9 Dropdown items (100% Correct Sequence)
     const moreLinks = document.querySelectorAll('.dropdown-content a');
     if(moreLinks.length >= 9) {
         moreLinks[0].innerHTML = `<i class="fas fa-baby"></i> ${data.more_naamin}`;
         moreLinks[1].innerHTML = `<i class="fas fa-om"></i> ${data.more_shastra}`;
-        moreLinks[2].innerHTML = `<i class="fas fa-shopping-basket"></i> ${data.more_samagri}`;
-        moreLinks[3].innerHTML = `<i class="fas fa-leaf"></i> ${data.more_yoga}`; // <--- यह नया है
+        moreLinks[2].innerHTML = `<i class="fas fa-leaf"></i> ${data.more_yoga}`; // <--- योग अब तीसरे नंबर पर है
+        moreLinks[3].innerHTML = `<i class="fas fa-shopping-basket"></i> ${data.more_samagri}`; // <--- सामग्री अब चौथे नंबर पर है
         moreLinks[4].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
         moreLinks[5].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
         moreLinks[6].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
