@@ -54,7 +54,7 @@ const translations = {
         more_gallery: "Gallery",
         // Hero Section
         hero_h1: "Pure <span>Vedic</span> Pooja<br>Ritual Services",
-        hero_p: "Live or at-home Pooja by certified Brahmins.<br>25+ Years Experience | Delhi NCR",
+        hero_p: "Live or at-home Pooja by certified Brahmins.<br>25+ Years Experience | Reaching your place in an hour",
         stat_pooja: "Successful Poojas",
         stat_pandits: "Pandit Ji",
         stat_rating: "⭐ Rating",
