@@ -365,3 +365,22 @@ document.head.insertAdjacentHTML('beforeend', `
         .revealed { opacity: 1 !important; transform: translateY(0) !important; }
     </style>
 `);
+// =========================================
+// Video Sound Toggle Logic
+// =========================================
+function toggleSound() {
+    const video = document.getElementById('bgVideoPlayer');
+    const muteBtnIcon = document.querySelector('#muteBtn i');
+
+    if (video) {
+        if (video.muted) {
+            video.muted = false; // आवाज़ चालू करें
+            muteBtnIcon.classList.remove('fa-volume-mute');
+            muteBtnIcon.classList.add('fa-volume-up');
+        } else {
+            video.muted = true; // आवाज़ बंद करें
+            muteBtnIcon.classList.remove('fa-volume-up');
+            muteBtnIcon.classList.add('fa-volume-mute');
+        }
+    }
+}
