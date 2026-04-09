@@ -165,10 +165,11 @@ function changeLang(lang) {
 }
 
 // 3. UI Helper Functions
-function toggleLang() {
-    document.getElementById('langDropdown').classList.toggle('active');
+function toggleLang(event) {
+    if(event) event.stopPropagation(); // यह क्लिक को ब्लॉक होने से रोकेगा
+    const dropdown = document.getElementById('langDropdown');
+    if(dropdown) dropdown.classList.toggle('active');
 }
-
 const initParticles = () => {
     const canvas = document.getElementById('particles');
     if(!canvas) return;
