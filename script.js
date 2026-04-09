@@ -366,28 +366,27 @@ document.head.insertAdjacentHTML('beforeend', `
     </style>
 `);
 // =========================================
-// Video Sound Toggle Logic
+// Video Sound Toggle Logic (Final & 100% Working)
 // =========================================
-function toggleSound() {
-    const video = document.getElementById('bgVideoPlayer');
-    const muteBtnIcon = document.querySelector('#muteBtn i');
-
-    // =========================================
-// Video Sound Toggle Logic (100% Fixed)
-// =========================================
-function toggleSound() {
+document.addEventListener('DOMContentLoaded', () => {
     const video = document.getElementById('bgVideoPlayer');
     const muteBtn = document.getElementById('muteBtn');
 
-    if (video) {
-        if (video.muted) {
-            video.muted = false; // आवाज़ चालू करें
-            // बटन के अंदर का आइकॉन बदलें (Volume Up)
-            muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
-        } else {
-            video.muted = true; // आवाज़ बंद करें
-            // बटन के अंदर का आइकॉन बदलें (Mute)
-            muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
-        }
+    if (video && muteBtn) {
+        // बटन पर क्लिक करने का इवेंट
+        muteBtn.addEventListener('click', function() {
+            if (video.muted) {
+                // अगर म्यूट है, तो आवाज़ चालू करो (Unmute)
+                video.muted = false;
+                video.volume = 1.0; // वॉल्यूम फुल करो
+                // आइकॉन को 'Volume Up' में बदलो
+                muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                // अगर आवाज़ आ रही है, तो म्यूट करो
+                video.muted = true;
+                // आइकॉन को 'Mute' में बदलो
+                muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        });
     }
-}
+});
