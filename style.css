@@ -105,8 +105,11 @@ body {
     background: transparent;
 }
 
-.dropdown:hover .dropdown-content, .lang-dropdown.active {
-    display: block; animation: fadeIn 0.3s ease;
+.dropdown:hover .dropdown-content, 
+.lang-selector:hover .lang-dropdown, 
+.lang-dropdown.active {
+    display: block; 
+    animation: fadeIn 0.3s ease;
 }
 
 .dropdown-content a, .lang-dropdown li {
