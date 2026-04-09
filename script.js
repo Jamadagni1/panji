@@ -10,6 +10,7 @@ const translations = {
         // More Dropdown (8 Items)
         more_naamin: "नामिन् (Naamin) सेवा",
         more_shastra: "शास्त्र प्रशिक्षण",
+        more_yoga: "पर्सनल योग ट्रेनर",
         more_samagri: "पूजा सामग्री",
         more_panchang: "पंचांग 2026",
         more_horoscope: "राशिफल",
@@ -48,6 +49,7 @@ const translations = {
         // More Dropdown (8 Items)
         more_naamin: "Naamin Service",
         more_shastra: "Shastra Training",
+        more_yoga: "Personal Yoga Trainer",
         more_samagri: "Pooja Samagri",
         more_panchang: "Panchang 2026",
         more_horoscope: "Horoscope",
@@ -97,17 +99,18 @@ function changeLang(lang) {
     const dropBtn = document.querySelector('.dropbtn');
     if(dropBtn) dropBtn.innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
     
-    // Updated for 8 Dropdown items
+    // Updated for 9 Dropdown items
     const moreLinks = document.querySelectorAll('.dropdown-content a');
-    if(moreLinks.length >= 8) {
+    if(moreLinks.length >= 9) {
         moreLinks[0].innerHTML = `<i class="fas fa-baby"></i> ${data.more_naamin}`;
         moreLinks[1].innerHTML = `<i class="fas fa-om"></i> ${data.more_shastra}`;
         moreLinks[2].innerHTML = `<i class="fas fa-shopping-basket"></i> ${data.more_samagri}`;
-        moreLinks[3].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
-        moreLinks[4].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
-        moreLinks[5].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
-        moreLinks[6].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
-        moreLinks[7].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
+        moreLinks[3].innerHTML = `<i class="fas fa-leaf"></i> ${data.more_yoga}`; // <--- यह नया है
+        moreLinks[4].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
+        moreLinks[5].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
+        moreLinks[6].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
+        moreLinks[7].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
+        moreLinks[8].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
     }
 
     const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
