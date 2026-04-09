@@ -1,23 +1,66 @@
-<section class="section" style="padding-top: 150px;">
-        <div class="container">
-            <div class="section-header">
-                <h1 class="section-title">आज का राशिफल</h1>
-                <p class="section-subtitle">अपनी राशि चुनें और जानें आज आपके सितारे क्या कहते हैं।</p>
-            </div>
-
-            <div class="services-grid sanskaar-grid">
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♈ मेष (Aries)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♉ वृषभ (Taurus)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♊ मिथुन (Gemini)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♋ कर्क (Cancer)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♌ सिंह (Leo)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♍ कन्या (Virgo)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♎ तुला (Libra)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♏ वृश्चिक (Scorpio)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♐ धनु (Sagittarius)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♑ मकर (Capricorn)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♒ कुंभ (Aquarius)</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;"><h3>♓ मीन (Pisces)</h3></div>
-            </div>
+<section class="section" style="padding-top: 150px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">आज का राशिफल</h1>
+            <p class="section-subtitle">अपनी राशि चुनें और जानें आज आपके सितारे क्या कहते हैं।</p>
         </div>
-    </section>
+
+        <div id="horoscopeResult" class="booking-card" style="display: none; margin-bottom: 3rem; text-align: center; animation: fadeIn 0.5s ease;">
+            <h2 id="horoscopeTitle" style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2.5rem;"></h2>
+            <p id="horoscopeText" style="font-size: 1.2rem; line-height: 1.8; color: #cbd5e1; margin-bottom: 2rem;"></p>
+            <button onclick="closeHoroscope()" class="book-btn" style="width: auto; padding: 1rem 2.5rem;">
+                <i class="fas fa-arrow-left"></i> वापस जाएं
+            </button>
+        </div>
+
+        <div class="services-grid sanskaar-grid" id="zodiacGrid">
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('aries', '♈ मेष (Aries)')"><h3>♈ मेष (Aries)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('taurus', '♉ वृषभ (Taurus)')"><h3>♉ वृषभ (Taurus)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('gemini', '♊ मिथुन (Gemini)')"><h3>♊ मिथुन (Gemini)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('cancer', '♋ कर्क (Cancer)')"><h3>♋ कर्क (Cancer)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('leo', '♌ सिंह (Leo)')"><h3>♌ सिंह (Leo)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('virgo', '♍ कन्या (Virgo)')"><h3>♍ कन्या (Virgo)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('libra', '♎ तुला (Libra)')"><h3>♎ तुला (Libra)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('scorpio', '♏ वृश्चिक (Scorpio)')"><h3>♏ वृश्चिक (Scorpio)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('sagittarius', '♐ धनु (Sagittarius)')"><h3>♐ धनु (Sagittarius)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('capricorn', '♑ मकर (Capricorn)')"><h3>♑ मकर (Capricorn)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('aquarius', '♒ कुंभ (Aquarius)')"><h3>♒ कुंभ (Aquarius)</h3></div>
+            <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('pisces', '♓ मीन (Pisces)')"><h3>♓ मीन (Pisces)</h3></div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // डमी राशिफल डेटा (आप इसे रोज़ अपडेट कर सकते हैं या API जोड़ सकते हैं)
+    const dailyHoroscopes = {
+        'aries': 'आज का दिन आपके लिए ऊर्जा और उत्साह से भरा रहेगा। रुके हुए कार्य पूर्ण होंगे और आर्थिक लाभ के योग हैं। शिव जी की आराधना करें।',
+        'taurus': 'परिवार के साथ अच्छा समय व्यतीत करेंगे। बेवजह की बहस से बचें। करियर में नए अवसर प्राप्त हो सकते हैं।',
+        'gemini': 'आज आपको कोई शुभ समाचार मिल सकता है। स्वास्थ्य का ध्यान रखें और लेन-देन में सावधानी बरतें।',
+        'cancer': 'मानसिक शांति मिलेगी। कार्यक्षेत्र में आपके काम की सराहना होगी। माता-पिता का आशीर्वाद लेकर घर से निकलें।',
+        'leo': 'नेतृत्व क्षमता में वृद्धि होगी। व्यापार में निवेश करने के लिए आज का दिन शुभ है। सूर्य देव को जल अर्पित करें।',
+        'virgo': 'मेहनत का फल मिलेगा। विद्यार्थियों के लिए आज का दिन उत्तम है। अपनी वाणी पर संयम रखें।',
+        'libra': 'दांपत्य जीवन में मधुरता आएगी। किसी पुराने मित्र से मुलाकात हो सकती है। विष्णु सहस्रनाम का पाठ करें।',
+        'scorpio': 'आज थोड़ा सतर्क रहने की आवश्यकता है। वाहन सावधानी से चलाएं। शाम तक स्थिति आपके अनुकूल हो जाएगी।',
+        'sagittarius': 'धार्मिक कार्यों में रुचि बढ़ेगी। यात्रा के योग बन रहे हैं। रुके हुए धन की प्राप्ति हो सकती है।',
+        'capricorn': 'काम का दबाव अधिक रह सकता है, लेकिन आप उसे सफलतापूर्वक पूरा कर लेंगे। शनि चालीसा का पाठ करें।',
+        'aquarius': 'रचनात्मक कार्यों में मन लगेगा। अचानक धन लाभ हो सकता है। किसी ज़रूरतमंद की मदद करें।',
+        'pisces': 'आज का दिन मिला-जुला रहेगा। महत्वपूर्ण निर्णय लेते समय बड़ों की सलाह अवश्य लें। ॐ नमः शिवाय का जाप करें।'
+    };
+
+    function showHoroscope(sign, title) {
+        // ग्रिड को छुपाएं और रिजल्ट दिखाएं
+        document.getElementById('zodiacGrid').style.display = 'none';
+        document.getElementById('horoscopeResult').style.display = 'block';
+        
+        // टाइटल और टेक्स्ट अपडेट करें
+        document.getElementById('horoscopeTitle').innerText = title;
+        document.getElementById('horoscopeText').innerText = dailyHoroscopes[sign];
+    }
+
+    function closeHoroscope() {
+        // वापस ग्रिड दिखाएं और रिजल्ट छुपाएं
+        document.getElementById('horoscopeResult').style.display = 'none';
+        // चूँकि हमने CSS में ग्रिड के लिए display: grid इस्तेमाल किया है, इसलिए इसे grid पर सेट करें
+        document.getElementById('zodiacGrid').style.display = 'grid'; 
+    }
+</script>
