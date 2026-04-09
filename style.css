@@ -314,3 +314,47 @@ body {
     .footer-links h3::after { left: 50%; transform: translateX(-50%); }
     .social-links, .footer-contact p { justify-content: center; }
 }
+/* Address Input with GPS Icon */
+.address-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.address-container input {
+    padding-right: 50px !important; /* GPS button ke liye jagah */
+}
+
+.locate-me-btn {
+    position: absolute;
+    right: 10px;
+    background: var(--glass);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 5;
+}
+
+.locate-me-btn:hover {
+    background: var(--gold);
+    color: var(--primary);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-glow);
+}
+
+.locate-me-btn i {
+    position: static !important; /* Form-group icons se alag karne ke liye */
+    transform: none !important;
+}
+
+/* Pulsing Animation for location fetching */
+.fetching {
+    animation: pulse 1s infinite;
+}
