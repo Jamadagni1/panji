@@ -91,7 +91,6 @@ function changeLang(lang) {
         navLinks[1].textContent = data.nav_services;
         navLinks[2].textContent = data.nav_pandits;
     } else if (navLinks.length > 0) {
-        // अगर ये कोई अंदर का पेज है (जैसे गैलरी), तो सिर्फ 'Back' बटन अपडेट करें
         navLinks[0].innerHTML = `<i class="fas fa-arrow-left"></i> ${data.nav_back}`;
     }
     
@@ -114,68 +113,7 @@ function changeLang(lang) {
     // Update Booking Nav Link Safely
     const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
     if(bookingLink) bookingLink.textContent = data.nav_booking;
-// =========================================
-// Real-time Location Picker (Ola/Uber Style)
-// =========================================
 
-function getLocation() {
-    const status = document.getElementById('locationStatus');
-    const addressInput = document.getElementById('userAddress');
-    const locateBtn = document.querySelector('.locate-me-btn');
-
-    if (!navigator.geolocation) {
-        status.textContent = "Geolocator aapke browser mein support nahi karta.";
-        return;
-    }
-
-    status.textContent = "Location dhund rahe hain...";
-    locateBtn.classList.add('fetching');
-
-    navigator.geolocation.getCurrentPosition(
-        // Success Function
-        async (position) => {
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
-
-            try {
-                // OpenStreetMap (Nominatim) API ka use karke address nikalna (Free)
-                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
-                const data = await response.json();
-                
-                if (data.display_name) {
-                    addressInput.value = data.display_name;
-                    status.textContent = "✅ Location mil gayi!";
-                } else {
-                    addressInput.value = `Lat: ${lat}, Lon: ${lon}`;
-                    status.textContent = "Coordinates mil gaye hain.";
-                }
-            } catch (error) {
-                status.textContent = "Address nikalne mein dikkat hui.";
-                addressInput.value = `Lat: ${lat}, Lon: ${lon}`;
-            }
-            locateBtn.classList.remove('fetching');
-        },
-        // Error Function
-        () => {
-            status.textContent = "❌ Permission nahi mili. Kripya manually dalein.";
-            locateBtn.classList.remove('fetching');
-        }
-    );
-}
-
-// Booking Message mein Address jodein
-const originalSubmit = document.getElementById('bookingForm').onsubmit; 
-document.getElementById('bookingForm').addEventListener('submit', function(e) {
-    const address = document.getElementById('userAddress').value;
-    // Pura message update karein taaki WhatsApp par address bhi jaye
-    const name = this.querySelector('input[name="fullName"]').value;
-    const phone = this.querySelector('input[name="phone"]').value;
-    const pooja = this.querySelector('select[name="poojaType"]').value;
-    
-    const message = `Namaste! Naye booking request:\n\n*Naam:* ${name}\n*Phone:* ${phone}\n*Pooja:* ${pooja}\n*Location:* ${address}`;
-    window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
-    e.preventDefault();
-});
     // Update Hero Section Safely
     const heroH1 = document.querySelector('.hero-content h1');
     if(heroH1) heroH1.innerHTML = data.hero_h1;
@@ -236,11 +174,60 @@ document.getElementById('bookingForm').addEventListener('submit', function(e) {
     // Close language dropdown after selection
     const dropdownMenu = document.getElementById('langDropdown');
     if(dropdownMenu) dropdownMenu.classList.remove('active');
+} // <-- Yahan changeLang function Sahi tareeke se close kiya gaya hai.
+
+// =========================================
+// Real-time Location Picker (Ola/Uber Style)
+// =========================================
+
+function getLocation() {
+    const status = document.getElementById('locationStatus');
+    const addressInput = document.getElementById('userAddress');
+    const locateBtn = document.querySelector('.locate-me-btn');
+
+    if (!navigator.geolocation) {
+        if(status) status.textContent = "Geolocator aapke browser mein support nahi karta.";
+        return;
+    }
+
+    if(status) status.textContent = "Location dhund rahe hain...";
+    if(locateBtn) locateBtn.classList.add('fetching');
+
+    navigator.geolocation.getCurrentPosition(
+        // Success Function
+        async (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            try {
+                // OpenStreetMap (Nominatim) API
+                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+                const data = await response.json();
+                
+                if (data.display_name && addressInput) {
+                    addressInput.value = data.display_name;
+                    if(status) status.textContent = "✅ Location mil gayi!";
+                } else if(addressInput) {
+                    addressInput.value = `Lat: ${lat}, Lon: ${lon}`;
+                    if(status) status.textContent = "Coordinates mil gaye hain.";
+                }
+            } catch (error) {
+                if(status) status.textContent = "Address nikalne mein dikkat hui.";
+                if(addressInput) addressInput.value = `Lat: ${lat}, Lon: ${lon}`;
+            }
+            if(locateBtn) locateBtn.classList.remove('fetching');
+        },
+        // Error Function
+        () => {
+            if(status) status.textContent = "❌ Permission nahi mili. Kripya manually dalein.";
+            if(locateBtn) locateBtn.classList.remove('fetching');
+        }
+    );
 }
 
 // 3. UI Helper Functions
 function toggleLang(event) {
-    if(event) event.stopPropagation(); // मोबाइल क्लिक में दिक्कत न आए इसके लिए
+    if(event) event.stopPropagation();
     const dropdown = document.getElementById('langDropdown');
     if(dropdown) dropdown.classList.toggle('active');
 }
@@ -326,7 +313,7 @@ const animateCounters = () => {
     });
 };
 
-// 4. Form Logic
+// 4. Form Logic (Updated for Location)
 const bookingForm = document.getElementById('bookingForm');
 if(bookingForm) {
     bookingForm.addEventListener('submit', function(e) {
@@ -334,9 +321,21 @@ if(bookingForm) {
         const name = this.querySelector('input[name="fullName"]').value;
         const phone = this.querySelector('input[name="phone"]').value;
         const pooja = this.querySelector('select[name="poojaType"]').value;
-        const date = this.querySelector('input[type="date"]').value;
+        
+        // Location Update - Fallback check just in case
+        let address = "";
+        const addressEl = document.getElementById('userAddress');
+        if (addressEl) {
+            address = addressEl.value;
+        }
 
-        const message = `नमस्ते! मैं पूजा बुक करना चाहता हूँ:\n\n*नाम:* ${name}\n*फोन:* ${phone}\n*पूजा:* ${pooja}\n*तारीख:* ${date}`;
+        const dateEl = this.querySelector('input[type="date"]');
+        const date = dateEl ? dateEl.value : "";
+
+        let message = `नमस्ते! मैं पूजा बुक करना चाहता हूँ:\n\n*नाम:* ${name}\n*फोन:* ${phone}\n*पूजा:* ${pooja}`;
+        if (address) message += `\n*लोकेशन:* ${address}`;
+        if (date) message += `\n*तारीख:* ${date}`;
+
         window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
     });
 }
