@@ -1,13 +1,15 @@
 // 1. Translation Data
 const translations = {
     hi: {
+        // Navbar
+        nav_brand: "पंडितजी सेवा",
         nav_back: "होम वापस जाएं",
         nav_home: "होम",
         nav_services: "सेवाएं",
         nav_pandits: "पंडित",
         nav_more: "अधिक",
         nav_booking: "बुकिंग",
-        // More Dropdown (8 Items)
+        // More Dropdown (9 Items)
         more_naamin: "नामिन् (Naamin) सेवा",
         more_shastra: "शास्त्र प्रशिक्षण",
         more_yoga: "पर्सनल योग ट्रेनर",
@@ -19,34 +21,48 @@ const translations = {
         more_gallery: "गैलरी",
         // Hero Section
         hero_h1: "शुद्ध <span>वैदिक</span> पूजा<br>अनुष्ठान सेवा",
-        hero_p: "प्रमाणित ब्राह्मणों द्वारा घर पर या लाइव पूजा।<br>25+ वर्ष अनुभव | 1 घंटे में आपके स्थान पर",
+        hero_p: "प्रमाणित ब्राह्मणों द्वारा घर पर या लाइव पूजा।<br> | 1 घंटे में आपके स्थान पर",
         stat_pooja: "सफल पूजा",
         stat_pandits: "पंडित जी",
-        stat_rating: "⭐ रेटिंग",
         btn_book: "अभी बुक करें",
         btn_call: "कॉल करें",
-        // 16 Sanskaars
+        // Services (16 Sanskaars)
         services_title: "षोडश (16) संस्कार",
         services_subtitle: "गर्भाधान से अंत्येष्टि तक, हम आपके हर धार्मिक अनुष्ठान के लिए अनुभवी पंडित उपलब्ध कराते हैं।",
-        s: ["गर्भाधान", "पुंसवन", "सीमन्तोन्नयन", "जातकर्म", "नामकरण", "निष्क्रमण", "अन्नप्राशन", "चूड़ाकर्म", "कर्णवेध", "यज्ञोपवीत", "वेदारंभ", "केशान्त", "समावर्तन", "विवाह", "वानप्रस्थ", "अंत्येष्टि"],
-        // Form & Footer
+        s_names: ["गर्भाधान", "पुंसवन", "सीमन्तोन्नयन", "जातकर्म", "नामकरण", "निष्क्रमण", "अन्नप्राशन", "चूड़ाकर्म", "कर्णवेध", "यज्ञोपवीत", "वेदारंभ", "केशान्त", "समावर्तन", "विवाह", "वानप्रस्थ", "अंत्येष्टि"],
+        s_descs: ["संतान प्राप्ति हेतु प्रथम संस्कार", "गर्भस्थ शिशु की रक्षा हेतु", "माता की प्रसन्नता हेतु", "शिशु के जन्म पर होने वाला उत्सव", "शिशु का नाम रखने का संस्कार", "शिशु का प्रथम बार घर से बाहर निकलना", "शिशु का प्रथम अन्न ग्रहण", "शिशु के प्रथम बार केश काटना", "कान छेदन की परंपरा", "विद्यारंभ और ब्रह्मचर्य प्रवेश", "वेदों के अध्ययन का आरंभ", "ब्रह्मचर्य के दौरान प्रथम क्षौर कर्म", "शिक्षा पूर्ण होने पर घर वापसी", "गृहस्थ आश्रम में प्रवेश", "अध्यात्म की ओर अग्रसर होना", "जीवन का अंतिम संस्कार"],
+        // Pandits Section
+        pandits_title: "प्रमाणित पंडित जी",
+        pandits_subtitle: "अनुभवी ब्राह्मण विद्वान",
+        p_names: ["पंडित राम शर्मा", "पंडित मनोहर जी", "पंडित विष्णु शास्त्री"],
+        p_descs: ["विवाह, गृह प्रवेश विशेषज्ञ", "विवाह, संस्कृत विशेषज्ञ", "हवन यज्ञ विशेषज्ञ"],
+        // Booking Form
         booking_title: "2 मिनट में बुकिंग",
         form_name: "पूरा नाम",
+        form_address: "पूजा का सटीक पता (Address) डालें...",
         form_phone: "मोबाइल नंबर",
-        form_select: "पूजा प्रकार चुनें",
+        form_select_opt: "पूजा प्रकार चुनें",
+        pooja_opts: ["गृह प्रवेश पूजा", "महामृत्युंजय जाप", "नामकरण संस्कार", "विवाह संस्कार"],
         form_btn: "WhatsApp पर भेजें",
+        // Footer
+        footer_brand_name: "पंडितजी सेवा",
         footer_p: "हमारा उद्देश्य शुद्ध वैदिक रीति-रिवाज और पूर्ण निष्ठा के साथ आपके घर में सकारात्मक ऊर्जा का संचार करना है।",
         footer_links_title: "त्वरित लिंक",
-        footer_contact_title: "संपर्क करें"
+        f_links: ["होम", "हमारी सेवाएं", "हमारे पंडित", "अभी बुक करें"],
+        footer_contact_title: "संपर्क करें",
+        f_address: "हैदराबाद, तेलङ्गाना 500032",
+        footer_copyright: "© 2026 पंडितजी सेवा | सर्वाधिकार सुरक्षित | Designed with sk techno"
     },
     en: {
+        // Navbar
+        nav_brand: "Panditji Seva",
         nav_back: "Back to Home",
         nav_home: "Home",
         nav_services: "Services",
         nav_pandits: "Pandits",
         nav_more: "More",
         nav_booking: "Booking",
-        // More Dropdown (8 Items)
+        // More Dropdown (9 Items)
         more_naamin: "Naamin Service",
         more_shastra: "Shastra Training",
         more_yoga: "Personal Yoga Trainer",
@@ -58,117 +74,120 @@ const translations = {
         more_gallery: "Gallery",
         // Hero Section
         hero_h1: "Pure <span>Vedic</span> Pooja<br>Ritual Services",
-        hero_p: "Live or at-home Pooja by certified Brahmins.<br>25+ Years Experience | Reaching your place in an hour",
+        hero_p: "Live or at-home Pooja by certified Brahmins.<br> | Reaching your place in an hour",
         stat_pooja: "Successful Poojas",
         stat_pandits: "Pandit Ji",
-        stat_rating: "⭐ Rating",
         btn_book: "Book Now",
         btn_call: "Call Now",
-        // 16 Sanskaars
+        // Services (16 Sanskaars)
         services_title: "The 16 Vedic Sanskaars",
         services_subtitle: "From birth to the final journey, we provide expert Pandits for all 16 sacred rituals.",
-        s: ["Garbhadhan", "Punsavan", "Simantonnayan", "Jatkarma", "Namkaran", "Nishkraman", "Annaprasan", "Chudakarma", "Karnavedh", "Yagyopaveet", "Vedarambh", "Keshant", "Samavartan", "Vivah", "Vanaprastha", "Antyesti"],
-        // Form & Footer
+        s_names: ["Garbhadhan", "Punsavan", "Simantonnayan", "Jatkarma", "Namkaran", "Nishkraman", "Annaprasan", "Chudakarma", "Karnavedh", "Yagyopaveet", "Vedarambh", "Keshant", "Samavartan", "Vivah", "Vanaprastha", "Antyesti"],
+        s_descs: ["First ritual for conceiving a child", "For the protection of the fetus", "For the happiness of the mother", "Celebration of the child's birth", "Naming ceremony of the child", "Child's first outing from home", "Child's first intake of solid food", "Child's first haircut", "Ear-piercing tradition", "Initiation into education and celibacy", "Beginning of Vedic studies", "First shave during celibacy", "Returning home after completing education", "Entering the householder stage", "Stepping towards spirituality", "The final rites of life"],
+        // Pandits Section
+        pandits_title: "Certified Pandit Ji",
+        pandits_subtitle: "Experienced Brahmin Scholars",
+        p_names: ["Pandit Ram Sharma", "Pandit Manohar Ji", "Pandit Vishnu Shastri"],
+        p_descs: ["Marriage, Grah Pravesh Expert", "Marriage, Sanskrit Expert", "Havan Yagya Expert"],
+        // Booking Form
         booking_title: "Book in 2 Minutes",
         form_name: "Full Name",
+        form_address: "Enter exact Pooja Address...",
         form_phone: "Mobile Number",
-        form_select: "Select Pooja Type",
+        form_select_opt: "Select Pooja Type",
+        pooja_opts: ["Grah Pravesh Pooja", "Mahamrityunjay Jaap", "Namkaran Sanskaar", "Vivah Sanskaar"],
         form_btn: "Send on WhatsApp",
+        // Footer
+        footer_brand_name: "Panditji Seva",
         footer_p: "Our aim is to bring positive energy to your home through pure Vedic rituals and full devotion.",
         footer_links_title: "Quick Links",
-        footer_contact_title: "Contact Us"
+        f_links: ["Home", "Our Services", "Our Pandits", "Book Now"],
+        footer_contact_title: "Contact Us",
+        f_address: "Hyderabad, Telangana 500032",
+        footer_copyright: "© 2026 Panditji Seva | All Rights Reserved | Designed with sk techno"
     }
 };
 
-// 2. Language Switch Logic (Error-Proof)
+// 2. Language Switch Logic (Full Page Translation)
 function changeLang(lang) {
     const data = translations[lang];
     
+    // Lang Icon Text
     const currentLangText = document.querySelector('.lang-current span');
     if(currentLangText) currentLangText.textContent = (lang === 'hi') ? 'हिन्दी' : 'English';
 
-    const navLinks = document.querySelectorAll('.nav-link');
-    if(navLinks.length >= 3) {
-        navLinks[0].textContent = data.nav_home;
-        navLinks[1].textContent = data.nav_services;
-        navLinks[2].textContent = data.nav_pandits;
-    } else if (navLinks.length > 0) {
-        navLinks[0].innerHTML = `<i class="fas fa-arrow-left"></i> ${data.nav_back}`;
-    }
+    // Navbar
+    const navBrand = document.getElementById('nav_brand'); if(navBrand) navBrand.textContent = data.nav_brand;
+    const navHome = document.getElementById('nav_home'); if(navHome) navHome.textContent = data.nav_home;
+    const navServices = document.getElementById('nav_services'); if(navServices) navServices.textContent = data.nav_services;
+    const navPandits = document.getElementById('nav_pandits'); if(navPandits) navPandits.textContent = data.nav_pandits;
+    const navMore = document.getElementById('nav_more'); if(navMore) navMore.innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
+    const navBooking = document.getElementById('nav_booking'); if(navBooking) navBooking.textContent = data.nav_booking;
     
-    const dropBtn = document.querySelector('.dropbtn');
-    if(dropBtn) dropBtn.innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
+    // Dropdown Items
+    const mNaamin = document.getElementById('more_naamin'); if(mNaamin) mNaamin.textContent = data.more_naamin;
+    const mShastra = document.getElementById('more_shastra'); if(mShastra) mShastra.textContent = data.more_shastra;
+    const mYoga = document.getElementById('more_yoga'); if(mYoga) mYoga.textContent = data.more_yoga;
+    const mSamagri = document.getElementById('more_samagri'); if(mSamagri) mSamagri.textContent = data.more_samagri;
+    const mPanchang = document.getElementById('more_panchang'); if(mPanchang) mPanchang.textContent = data.more_panchang;
+    const mHoroscope = document.getElementById('more_horoscope'); if(mHoroscope) mHoroscope.textContent = data.more_horoscope;
+    const mAstrology = document.getElementById('more_astrology'); if(mAstrology) mAstrology.textContent = data.more_astrology;
+    const mBooks = document.getElementById('more_books'); if(mBooks) mBooks.textContent = data.more_books;
+    const mGallery = document.getElementById('more_gallery'); if(mGallery) mGallery.textContent = data.more_gallery;
+
+    // Hero
+    const heroH1 = document.getElementById('hero_h1'); if(heroH1) heroH1.innerHTML = data.hero_h1;
+    const heroP = document.getElementById('hero_p'); if(heroP) heroP.innerHTML = data.hero_p;
+    const statPooja = document.getElementById('stat_pooja'); if(statPooja) statPooja.textContent = data.stat_pooja;
+    const statPandits = document.getElementById('stat_pandits'); if(statPandits) statPandits.textContent = data.stat_pandits;
+    const btnBook = document.getElementById('btn_book'); if(btnBook) btnBook.innerHTML = `<i class="fab fa-whatsapp"></i> ${data.btn_book}`;
+    const btnCall = document.getElementById('btn_call'); if(btnCall) btnCall.innerHTML = `<i class="fas fa-phone"></i> ${data.btn_call}`;
+
+    // Services
+    const sTitle = document.getElementById('services_title'); if(sTitle) sTitle.textContent = data.services_title;
+    const sSub = document.getElementById('services_subtitle'); if(sSub) sSub.textContent = data.services_subtitle;
     
-    // Updated for 9 Dropdown items (100% Correct Sequence)
-    const moreLinks = document.querySelectorAll('.dropdown-content a');
-    if(moreLinks.length >= 9) {
-        moreLinks[0].innerHTML = `<i class="fas fa-baby"></i> ${data.more_naamin}`;
-        moreLinks[1].innerHTML = `<i class="fas fa-om"></i> ${data.more_shastra}`;
-        moreLinks[2].innerHTML = `<i class="fas fa-leaf"></i> ${data.more_yoga}`; // <--- योग अब तीसरे नंबर पर है
-        moreLinks[3].innerHTML = `<i class="fas fa-shopping-basket"></i> ${data.more_samagri}`; // <--- सामग्री अब चौथे नंबर पर है
-        moreLinks[4].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
-        moreLinks[5].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
-        moreLinks[6].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
-        moreLinks[7].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
-        moreLinks[8].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
-    }
-
-    const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
-    if(bookingLink) bookingLink.textContent = data.nav_booking;
-
-    const heroH1 = document.querySelector('.hero-content h1');
-    if(heroH1) heroH1.innerHTML = data.hero_h1;
-    const heroP = document.querySelector('.hero-content p');
-    if(heroP) heroP.innerHTML = data.hero_p;
+    const sNames = document.querySelectorAll('.s_name');
+    sNames.forEach((el, index) => { if(data.s_names[index]) el.textContent = data.s_names[index]; });
     
-    const statsLabels = document.querySelectorAll('.stat-label');
-    if(statsLabels.length >= 3) {
-        statsLabels[0].textContent = data.stat_pooja;
-        statsLabels[1].textContent = data.stat_pandits;
-        statsLabels[2].textContent = data.stat_rating;
-    }
+    const sDescs = document.querySelectorAll('.s_desc');
+    sDescs.forEach((el, index) => { if(data.s_descs[index]) el.textContent = data.s_descs[index]; });
 
-    const ctaPrimary = document.querySelector('.cta-primary');
-    if(ctaPrimary) ctaPrimary.innerHTML = `<i class="fab fa-whatsapp"></i> ${data.btn_book}`;
-    const ctaSecondary = document.querySelector('.cta-secondary');
-    if(ctaSecondary) ctaSecondary.innerHTML = `<i class="fas fa-phone"></i> ${data.btn_call}`;
-
-    const secTitle = document.querySelector('#services .section-title');
-    if(secTitle && (secTitle.textContent.includes('16') || secTitle.textContent.includes('षोडश'))) {
-        secTitle.textContent = data.services_title;
-    }
-    const secSubtitle = document.querySelector('#services .section-subtitle');
-    if(secSubtitle && (secSubtitle.textContent.includes('गर्भाधान') || secSubtitle.textContent.includes('birth'))) {
-        secSubtitle.textContent = data.services_subtitle;
-    }
+    // Pandits
+    const pTitle = document.getElementById('pandits_title'); if(pTitle) pTitle.textContent = data.pandits_title;
+    const pSub = document.getElementById('pandits_subtitle'); if(pSub) pSub.textContent = data.pandits_subtitle;
     
-    const sanskaarCards = document.querySelectorAll('.sanskaar-card h3');
-    if(sanskaarCards.length > 0) {
-        sanskaarCards.forEach((h3, index) => {
-            if(data.s[index]) h3.textContent = data.s[index];
-        });
-    }
-
-    const bookTitle = document.querySelector('#booking .section-title');
-    if(bookTitle) bookTitle.textContent = data.booking_title;
+    const pNames = document.querySelectorAll('.p_name');
+    pNames.forEach((el, index) => { if(data.p_names[index]) el.textContent = data.p_names[index]; });
     
-    const nameInput = document.querySelector('input[name="fullName"]');
-    if(nameInput) nameInput.placeholder = data.form_name;
-    const phoneInput = document.querySelector('input[name="phone"]');
-    if(phoneInput) phoneInput.placeholder = data.form_phone;
-    const poojaSelect = document.querySelector('select[name="poojaType"] option:first-child');
-    if(poojaSelect) poojaSelect.textContent = data.form_select;
+    const pDescs = document.querySelectorAll('.p_desc');
+    pDescs.forEach((el, index) => { if(data.p_descs[index]) el.textContent = data.p_descs[index]; });
+
+    // Booking Form
+    const bTitle = document.getElementById('booking_title'); if(bTitle) bTitle.textContent = data.booking_title;
+    const fName = document.getElementById('form_name'); if(fName) fName.placeholder = data.form_name;
+    const fAddr = document.getElementById('userAddress'); if(fAddr) fAddr.placeholder = data.form_address;
+    const fPhone = document.getElementById('form_phone'); if(fPhone) fPhone.placeholder = data.form_phone;
+    const fSelOpt = document.getElementById('form_select_opt'); if(fSelOpt) fSelOpt.textContent = data.form_select_opt;
     
-    const submitBtn = document.querySelector('#bookingForm .book-btn');
-    if(submitBtn) submitBtn.innerHTML = `<i class="fab fa-whatsapp"></i> ${data.form_btn}`;
+    const poojaOpts = document.querySelectorAll('.pooja_opt');
+    poojaOpts.forEach((el, index) => { if(data.pooja_opts[index]) el.textContent = data.pooja_opts[index]; });
+    
+    const fBtn = document.getElementById('form_btn'); if(fBtn) fBtn.innerHTML = `<i class="fab fa-whatsapp"></i> ${data.form_btn}`;
 
-    const footerP = document.querySelector('.footer-brand p');
-    if(footerP) footerP.textContent = data.footer_p;
-    const footerLinksTitle = document.querySelector('.footer-links h3');
-    if(footerLinksTitle) footerLinksTitle.textContent = data.footer_links_title;
-    const footerContactTitle = document.querySelector('.footer-contact h3');
-    if(footerContactTitle) footerContactTitle.textContent = data.footer_contact_title;
+    // Footer
+    const fBrand = document.getElementById('footer_brand_name'); if(fBrand) fBrand.textContent = data.footer_brand_name;
+    const fP = document.getElementById('footer_p'); if(fP) fP.textContent = data.footer_p;
+    const fLinksTitle = document.getElementById('footer_links_title'); if(fLinksTitle) fLinksTitle.textContent = data.footer_links_title;
+    
+    const fLinks = document.querySelectorAll('.f_link');
+    fLinks.forEach((el, index) => { if(data.f_links[index]) el.textContent = data.f_links[index]; });
+    
+    const fContactTitle = document.getElementById('footer_contact_title'); if(fContactTitle) fContactTitle.textContent = data.footer_contact_title;
+    const fAddress = document.getElementById('f_address'); if(fAddress) fAddress.textContent = data.f_address;
+    const fCopy = document.getElementById('footer_copyright'); if(fCopy) fCopy.innerHTML = data.footer_copyright;
 
+    // Close Dropdown
     const dropdownMenu = document.getElementById('langDropdown');
     if(dropdownMenu) dropdownMenu.classList.remove('active');
 }
@@ -292,11 +311,7 @@ const animateCounters = () => {
         const updateCount = () => {
             if (count < target) {
                 count += increment;
-                if (el.dataset.target === "4.9") {
-                    el.innerText = "4.9";
-                } else {
-                    el.innerText = Math.ceil(count).toLocaleString();
-                }
+                el.innerText = Math.ceil(count).toLocaleString() + (isK ? "K" : "");
                 setTimeout(updateCount, 30);
             } else {
                 el.innerText = el.dataset.target;
@@ -365,6 +380,7 @@ document.head.insertAdjacentHTML('beforeend', `
         .revealed { opacity: 1 !important; transform: translateY(0) !important; }
     </style>
 `);
+
 // =========================================
 // Video Sound Toggle Logic (Final & 100% Working)
 // =========================================
@@ -373,18 +389,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const muteBtn = document.getElementById('muteBtn');
 
     if (video && muteBtn) {
-        // बटन पर क्लिक करने का इवेंट
         muteBtn.addEventListener('click', function() {
             if (video.muted) {
-                // अगर म्यूट है, तो आवाज़ चालू करो (Unmute)
                 video.muted = false;
-                video.volume = 1.0; // वॉल्यूम फुल करो
-                // आइकॉन को 'Volume Up' में बदलो
+                video.volume = 1.0; 
                 muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
             } else {
-                // अगर आवाज़ आ रही है, तो म्यूट करो
                 video.muted = true;
-                // आइकॉन को 'Mute' में बदलो
                 muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
             }
         });
