@@ -114,7 +114,68 @@ function changeLang(lang) {
     // Update Booking Nav Link Safely
     const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
     if(bookingLink) bookingLink.textContent = data.nav_booking;
+// =========================================
+// Real-time Location Picker (Ola/Uber Style)
+// =========================================
 
+function getLocation() {
+    const status = document.getElementById('locationStatus');
+    const addressInput = document.getElementById('userAddress');
+    const locateBtn = document.querySelector('.locate-me-btn');
+
+    if (!navigator.geolocation) {
+        status.textContent = "Geolocator aapke browser mein support nahi karta.";
+        return;
+    }
+
+    status.textContent = "Location dhund rahe hain...";
+    locateBtn.classList.add('fetching');
+
+    navigator.geolocation.getCurrentPosition(
+        // Success Function
+        async (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            try {
+                // OpenStreetMap (Nominatim) API ka use karke address nikalna (Free)
+                const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+                const data = await response.json();
+                
+                if (data.display_name) {
+                    addressInput.value = data.display_name;
+                    status.textContent = "✅ Location mil gayi!";
+                } else {
+                    addressInput.value = `Lat: ${lat}, Lon: ${lon}`;
+                    status.textContent = "Coordinates mil gaye hain.";
+                }
+            } catch (error) {
+                status.textContent = "Address nikalne mein dikkat hui.";
+                addressInput.value = `Lat: ${lat}, Lon: ${lon}`;
+            }
+            locateBtn.classList.remove('fetching');
+        },
+        // Error Function
+        () => {
+            status.textContent = "❌ Permission nahi mili. Kripya manually dalein.";
+            locateBtn.classList.remove('fetching');
+        }
+    );
+}
+
+// Booking Message mein Address jodein
+const originalSubmit = document.getElementById('bookingForm').onsubmit; 
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    const address = document.getElementById('userAddress').value;
+    // Pura message update karein taaki WhatsApp par address bhi jaye
+    const name = this.querySelector('input[name="fullName"]').value;
+    const phone = this.querySelector('input[name="phone"]').value;
+    const pooja = this.querySelector('select[name="poojaType"]').value;
+    
+    const message = `Namaste! Naye booking request:\n\n*Naam:* ${name}\n*Phone:* ${phone}\n*Pooja:* ${pooja}\n*Location:* ${address}`;
+    window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
+    e.preventDefault();
+});
     // Update Hero Section Safely
     const heroH1 = document.querySelector('.hero-content h1');
     if(heroH1) heroH1.innerHTML = data.hero_h1;
