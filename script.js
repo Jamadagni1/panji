@@ -7,9 +7,10 @@ const translations = {
         nav_pandits: "पंडित",
         nav_more: "अधिक",
         nav_booking: "बुकिंग",
-        // More Dropdown (7 Items)
+        // More Dropdown (8 Items)
         more_naamin: "नामिन् (Naamin) सेवा",
         more_shastra: "शास्त्र प्रशिक्षण",
+        more_samagri: "पूजा सामग्री",
         more_panchang: "पंचांग 2026",
         more_horoscope: "राशिफल",
         more_astrology: "ज्योतिष परामर्श",
@@ -44,9 +45,10 @@ const translations = {
         nav_pandits: "Pandits",
         nav_more: "More",
         nav_booking: "Booking",
-        // More Dropdown (7 Items)
+        // More Dropdown (8 Items)
         more_naamin: "Naamin Service",
         more_shastra: "Shastra Training",
+        more_samagri: "Pooja Samagri",
         more_panchang: "Panchang 2026",
         more_horoscope: "Horoscope",
         more_astrology: "Astrology",
@@ -80,11 +82,9 @@ const translations = {
 function changeLang(lang) {
     const data = translations[lang];
     
-    // Update Language Icon Text
     const currentLangText = document.querySelector('.lang-current span');
     if(currentLangText) currentLangText.textContent = (lang === 'hi') ? 'हिन्दी' : 'English';
 
-    // Update Navbar Links Safely
     const navLinks = document.querySelectorAll('.nav-link');
     if(navLinks.length >= 3) {
         navLinks[0].textContent = data.nav_home;
@@ -94,27 +94,25 @@ function changeLang(lang) {
         navLinks[0].innerHTML = `<i class="fas fa-arrow-left"></i> ${data.nav_back}`;
     }
     
-    // Update Dropdown 'More' Button Safely
     const dropBtn = document.querySelector('.dropbtn');
     if(dropBtn) dropBtn.innerHTML = `${data.nav_more} <i class="fas fa-chevron-down"></i>`;
     
-    // Update Dropdown Content Links Safely
+    // Updated for 8 Dropdown items
     const moreLinks = document.querySelectorAll('.dropdown-content a');
-    if(moreLinks.length >= 7) {
+    if(moreLinks.length >= 8) {
         moreLinks[0].innerHTML = `<i class="fas fa-baby"></i> ${data.more_naamin}`;
         moreLinks[1].innerHTML = `<i class="fas fa-om"></i> ${data.more_shastra}`;
-        moreLinks[2].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
-        moreLinks[3].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
-        moreLinks[4].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
-        moreLinks[5].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
-        moreLinks[6].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
+        moreLinks[2].innerHTML = `<i class="fas fa-shopping-basket"></i> ${data.more_samagri}`;
+        moreLinks[3].innerHTML = `<i class="fas fa-calendar-alt"></i> ${data.more_panchang}`;
+        moreLinks[4].innerHTML = `<i class="fas fa-star"></i> ${data.more_horoscope}`;
+        moreLinks[5].innerHTML = `<i class="fas fa-gem"></i> ${data.more_astrology}`;
+        moreLinks[6].innerHTML = `<i class="fas fa-book-open"></i> ${data.more_books}`;
+        moreLinks[7].innerHTML = `<i class="fas fa-images"></i> ${data.more_gallery}`;
     }
 
-    // Update Booking Nav Link Safely
     const bookingLink = Array.from(document.querySelectorAll('.nav-link')).find(el => el.getAttribute('onclick')?.includes('booking'));
     if(bookingLink) bookingLink.textContent = data.nav_booking;
 
-    // Update Hero Section Safely
     const heroH1 = document.querySelector('.hero-content h1');
     if(heroH1) heroH1.innerHTML = data.hero_h1;
     const heroP = document.querySelector('.hero-content p');
@@ -132,7 +130,6 @@ function changeLang(lang) {
     const ctaSecondary = document.querySelector('.cta-secondary');
     if(ctaSecondary) ctaSecondary.innerHTML = `<i class="fas fa-phone"></i> ${data.btn_call}`;
 
-    // Update 16 Sanskaar Section Safely
     const secTitle = document.querySelector('#services .section-title');
     if(secTitle && (secTitle.textContent.includes('16') || secTitle.textContent.includes('षोडश'))) {
         secTitle.textContent = data.services_title;
@@ -149,7 +146,6 @@ function changeLang(lang) {
         });
     }
 
-    // Update Booking Form Safely
     const bookTitle = document.querySelector('#booking .section-title');
     if(bookTitle) bookTitle.textContent = data.booking_title;
     
@@ -163,7 +159,6 @@ function changeLang(lang) {
     const submitBtn = document.querySelector('#bookingForm .book-btn');
     if(submitBtn) submitBtn.innerHTML = `<i class="fab fa-whatsapp"></i> ${data.form_btn}`;
 
-    // Update Footer Safely
     const footerP = document.querySelector('.footer-brand p');
     if(footerP) footerP.textContent = data.footer_p;
     const footerLinksTitle = document.querySelector('.footer-links h3');
@@ -171,15 +166,13 @@ function changeLang(lang) {
     const footerContactTitle = document.querySelector('.footer-contact h3');
     if(footerContactTitle) footerContactTitle.textContent = data.footer_contact_title;
 
-    // Close language dropdown after selection
     const dropdownMenu = document.getElementById('langDropdown');
     if(dropdownMenu) dropdownMenu.classList.remove('active');
-} // <-- Yahan changeLang function Sahi tareeke se close kiya gaya hai.
+}
 
 // =========================================
-// Real-time Location Picker (Ola/Uber Style)
+// Real-time Location Picker
 // =========================================
-
 function getLocation() {
     const status = document.getElementById('locationStatus');
     const addressInput = document.getElementById('userAddress');
@@ -194,13 +187,11 @@ function getLocation() {
     if(locateBtn) locateBtn.classList.add('fetching');
 
     navigator.geolocation.getCurrentPosition(
-        // Success Function
         async (position) => {
             const lat = position.coords.latitude;
             const lon = position.coords.longitude;
 
             try {
-                // OpenStreetMap (Nominatim) API
                 const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
                 const data = await response.json();
                 
@@ -217,7 +208,6 @@ function getLocation() {
             }
             if(locateBtn) locateBtn.classList.remove('fetching');
         },
-        // Error Function
         () => {
             if(status) status.textContent = "❌ Permission nahi mili. Kripya manually dalein.";
             if(locateBtn) locateBtn.classList.remove('fetching');
@@ -322,7 +312,6 @@ if(bookingForm) {
         const phone = this.querySelector('input[name="phone"]').value;
         const pooja = this.querySelector('select[name="poojaType"]').value;
         
-        // Location Update - Fallback check just in case
         let address = "";
         const addressEl = document.getElementById('userAddress');
         if (addressEl) {
@@ -336,7 +325,7 @@ if(bookingForm) {
         if (address) message += `\n*लोकेशन:* ${address}`;
         if (date) message += `\n*तारीख:* ${date}`;
 
-        window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
+        window.open(`https://wa.me/919413678955?text=${encodeURIComponent(message)}`, '_blank');
     });
 }
 
