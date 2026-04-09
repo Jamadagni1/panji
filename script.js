@@ -372,15 +372,22 @@ function toggleSound() {
     const video = document.getElementById('bgVideoPlayer');
     const muteBtnIcon = document.querySelector('#muteBtn i');
 
+    // =========================================
+// Video Sound Toggle Logic (100% Fixed)
+// =========================================
+function toggleSound() {
+    const video = document.getElementById('bgVideoPlayer');
+    const muteBtn = document.getElementById('muteBtn');
+
     if (video) {
         if (video.muted) {
             video.muted = false; // आवाज़ चालू करें
-            muteBtnIcon.classList.remove('fa-volume-mute');
-            muteBtnIcon.classList.add('fa-volume-up');
+            // बटन के अंदर का आइकॉन बदलें (Volume Up)
+            muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
         } else {
             video.muted = true; // आवाज़ बंद करें
-            muteBtnIcon.classList.remove('fa-volume-up');
-            muteBtnIcon.classList.add('fa-volume-mute');
+            // बटन के अंदर का आइकॉन बदलें (Mute)
+            muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
         }
     }
 }
