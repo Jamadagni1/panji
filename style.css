@@ -314,7 +314,8 @@ body {
     .footer-links h3::after { left: 50%; transform: translateX(-50%); }
     .social-links, .footer-contact p { justify-content: center; }
 }
-/* Address Input with GPS Icon */
+
+/* 11. Location GPS Input Styling */
 .address-container {
     position: relative;
     display: flex;
@@ -322,7 +323,7 @@ body {
 }
 
 .address-container input {
-    padding-right: 50px !important; /* GPS button ke liye jagah */
+    padding-right: 50px !important; /* Make room for the GPS button */
 }
 
 .locate-me-btn {
@@ -350,7 +351,7 @@ body {
 }
 
 .locate-me-btn i {
-    position: static !important; /* Form-group icons se alag karne ke liye */
+    position: static !important; /* Override form-group icon positioning */
     transform: none !important;
 }
 
