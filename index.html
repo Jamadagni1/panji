@@ -173,6 +173,16 @@
                             <i class="fas fa-user"></i>
                             <input type="text" name="fullName" placeholder="पूरा नाम" required>
                         </div>
+                        <div class="form-group address-container">
+    <i class="fas fa-map-marked-alt"></i>
+    <input type="text" id="userAddress" name="userAddress" placeholder="Pooja ka exact pata (Address) dalein..." required>
+    
+    <div class="locate-me-btn" onclick="getLocation()" title="Meri location use karein">
+        <i class="fas fa-location-arrow"></i>
+    </div>
+</div>
+
+<div id="locationStatus" style="font-size: 0.85rem; color: var(--gold); margin-top: -15px; margin-bottom: 20px; padding-left: 10px;"></div>
                         <div class="form-group">
                             <i class="fas fa-phone"></i>
                             <input type="tel" name="phone" placeholder="मोबाइल नंबर" required>
