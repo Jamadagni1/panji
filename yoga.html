@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पर्सनल योग ट्रेनर | Panditji Seva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 150px; padding-bottom: 50px;">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">पर्सनल <span style="color: #4ade80;">योग</span> ट्रेनर</h1>
+                <p class="section-subtitle">शारीरिक स्वास्थ्य और मानसिक शांति के लिए प्रमाणित योगाचार्यों द्वारा घर पर या ऑनलाइन (Live) पर्सनल योग और ध्यान सत्र।</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+                
+                <div class="pandit-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80" alt="Yoga Asanas" style="width: 100%; height: 220px; object-fit: cover;">
+                    <div style="padding: 2rem;">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #4ade80;">पारंपरिक हठ योग</h3>
+                        <p style="color: #94a3b8; margin-bottom: 20px; line-height: 1.6;">शारीरिक लचीलापन, वजन कम करने और इम्युनिटी बढ़ाने के लिए व्यक्तिगत आसन और सूर्य नमस्कार अभ्यास।</p>
+                        <button class="book-btn shimmer" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #16a34a, #4ade80);" onclick="window.open('https://wa.me/919413678955?text=नमस्ते! मुझे हठ योग की पर्सनल क्लास बुक करनी है।', '_blank')">
+                            <i class="fab fa-whatsapp"></i> डेमो क्लास बुक करें
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pandit-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Meditation" style="width: 100%; height: 220px; object-fit: cover;">
+                    <div style="padding: 2rem;">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #4ade80;">ध्यान एवं प्राणायाम</h3>
+                        <p style="color: #94a3b8; margin-bottom: 20px; line-height: 1.6;">तनाव, एंग्जायटी (Anxiety) और डिप्रेशन दूर करने के लिए वैदिक मंत्रोच्चार के साथ नाड़ी शोधन और डीप मेडिटेशन।</p>
+                        <button class="book-btn shimmer" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #16a34a, #4ade80);" onclick="window.open('https://wa.me/919413678955?text=नमस्ते! मुझे ध्यान एवं प्राणायाम की क्लास बुक करनी है।', '_blank')">
+                            <i class="fab fa-whatsapp"></i> डेमो क्लास बुक करें
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pandit-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e08c3d4e0e?w=800&q=80" alt="Therapeutic Yoga" style="width: 100%; height: 220px; object-fit: cover;">
+                    <div style="padding: 2rem;">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #4ade80;">थेरेप्यूटिक (चिकित्सा) योग</h3>
+                        <p style="color: #94a3b8; margin-bottom: 20px; line-height: 1.6;">बैक पेन, सर्वाइकल, थायराइड, डायबिटीज और पीसीओडी (PCOD) जैसी समस्याओं के लिए विशेष चिकित्सा योग।</p>
+                        <button class="book-btn shimmer" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #16a34a, #4ade80);" onclick="window.open('https://wa.me/919413678955?text=नमस्ते! मुझे थेरेप्यूटिक (चिकित्सा) योग की क्लास बुक करनी है।', '_blank')">
+                            <i class="fab fa-whatsapp"></i> डेमो क्लास बुक करें
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 3rem; text-align: center; font-size: 2.5rem;">हमारे प्रमाणित <span style="color: #4ade80;">योगाचार्य</span></h2>
+            
+            <div class="pandits-grid">
+                <div class="pandit-card">
+                    <div class="pandit-avatar" style="background: linear-gradient(135deg, #16a34a, #4ade80);">🧘‍♂️</div>
+                    <h3>आचार्य पतंजलि</h3>
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>5.0</span></div>
+                    <p>15+ वर्ष का अनुभव। हठ योग और अष्टांग योग विशेषज्ञ। आयुष मंत्रालय (YCB) से प्रमाणित।</p>
+                </div>
+                <div class="pandit-card">
+                    <div class="pandit-avatar" style="background: linear-gradient(135deg, #16a34a, #4ade80);">🧘‍♀️</div>
+                    <h3>योगिनी सौम्या</h3>
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span></div>
+                    <p>गर्भावस्था (Prenatal) योग और तनाव प्रबंधन (Stress Management) में विशेष योग्यता।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
