@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>गैलरी | Panditji Seva</title>
+    <title>गैलरी व दर्शन | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -17,6 +17,7 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="samagri.html"><i class="fas fa-shopping-basket"></i> पूजा सामग्री</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
@@ -29,29 +30,156 @@
                 <p class="section-subtitle">हमारे प्रमाणित पंडितों द्वारा संपन्न किए गए वैदिक अनुष्ठानों और पूजा-पाठ की कुछ झलकियां।</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-                <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--shadow-3d);">
-                    <img src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=800&fit=crop" alt="Havan" style="width: 100%; height: 250px; object-fit: cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            <!-- नई इमेज जोड़ने का आसान बॉक्स -->
+            <div class="gallery-manager-box">
+                <div class="gallery-manager-header" onclick="toggleAddImageBox()">
+                    <span><i class="fas fa-plus-circle"></i> नई इमेज जोड़ें या लिंक अपडेट करें</span>
+                    <i class="fas fa-chevron-down" id="addBoxIcon"></i>
                 </div>
-                <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--shadow-3d);">
-                    <img src="https://images.unsplash.com/photo-1582970716503-49033cd5a772?w=800&fit=crop" alt="Diya" style="width: 100%; height: 250px; object-fit: cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                </div>
-                <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--shadow-3d);">
-                    <img src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?w=800&fit=crop" alt="Pooja Thali" style="width: 100%; height: 250px; object-fit: cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                </div>
-                <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--shadow-3d);">
-                    <img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=800&fit=crop" alt="Temple" style="width: 100%; height: 250px; object-fit: cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                </div>
-                <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--shadow-3d);">
-                    <img src="https://images.unsplash.com/photo-1590080829875-1eb47b0a70bc?w=800&fit=crop" alt="Flowers" style="width: 100%; height: 250px; object-fit: cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                </div>
-                <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: var(--shadow-3d);">
-                    <img src="https://images.unsplash.com/photo-1610385966601-356c9a87ec09?w=800&fit=crop" alt="Rituals" style="width: 100%; height: 250px; object-fit: cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <div id="addImageFormWrap" style="display: none; margin-top: 16px;">
+                    <div class="form-row" style="margin-bottom: 12px;">
+                        <div class="form-group">
+                            <input type="text" id="newImgKey" placeholder="Image Key (जैसे: gallery_7 या samagri_1)" style="padding-left: 14px;">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="newImgTitle" placeholder="शीर्षक / Alt नाम (जैसे: रुद्राभिषेक या हवन किट)" style="padding-left: 14px;">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <input type="text" id="newImgUrl" placeholder="Image URL या Path (जैसे: images/gallery/pooja7.jpg या https://...)" style="padding-left: 14px;">
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="book-btn" style="padding: 10px 20px; font-size: 0.95rem;" onclick="saveCustomGalleryImage()">
+                            <i class="fas fa-check"></i> गैलरी में जोड़ें
+                        </button>
+                        <button type="button" class="cta-secondary hero-cta" style="padding: 10px 18px; font-size: 0.9rem;" onclick="copyGalleryConfig()">
+                            <i class="fas fa-copy"></i> `gallery-data.js` कोड कॉपी करें
+                        </button>
+                    </div>
+                    <p id="gallerySaveMsg" style="margin-top: 10px; font-size: 0.88rem; color: var(--gold);"></p>
                 </div>
             </div>
+
+            <!-- गैलरी ग्रिड -->
+            <div class="gallery-grid" id="galleryGrid"></div>
         </div>
     </section>
 
+    <!-- Image Zoom Lightbox Modal -->
+    <div id="galleryLightbox" class="lightbox-modal" onclick="closeGalleryLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+        <p id="lightboxCaption" onclick="event.stopPropagation()"></p>
+    </div>
+
+    <script src="gallery-data.js"></script>
     <script src="script.js"></script>
+    <script>
+        const DEFAULT_GALLERY_ITEMS = [
+            { key: "gallery_1", title: "हवन एवं वैदिक यज्ञ" },
+            { key: "gallery_2", title: "दीप एवं आरती दर्शन" },
+            { key: "gallery_3", title: "संपूर्ण पूजा थाली" },
+            { key: "gallery_4", title: "मंदिर एवं पवित्र स्थल" },
+            { key: "gallery_5", title: "पुष्प एवं पूजन सामग्री" },
+            { key: "gallery_6", title: "वैदिक अनुष्ठान" }
+        ];
+
+        function getMergedGalleryItems() {
+            let customList = [];
+            try {
+                customList = JSON.parse(localStorage.getItem("custom_gallery_items") || "[]");
+            } catch (e) {}
+
+            const map = new Map();
+            DEFAULT_GALLERY_ITEMS.forEach(item => map.set(item.key, { ...item }));
+            customList.forEach(item => map.set(item.key, { ...item }));
+            return Array.from(map.values());
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById("galleryGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            const items = getMergedGalleryItems();
+            items.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "gallery-card";
+                card.innerHTML = `
+                    <img data-img="${item.key}" alt="${item.title}" class="gallery-zoom-img">
+                    <div class="gallery-card-caption">${item.title}</div>
+                `;
+                card.querySelector("img").addEventListener("click", function () {
+                    openGalleryLightbox(this.src, item.title);
+                });
+                grid.appendChild(card);
+            });
+
+            if (typeof loadSiteImages === "function") {
+                loadSiteImages();
+            }
+        }
+
+        function toggleAddImageBox() {
+            const wrap = document.getElementById("addImageFormWrap");
+            const icon = document.getElementById("addBoxIcon");
+            const isOpen = wrap.style.display === "block";
+            wrap.style.display = isOpen ? "none" : "block";
+            icon.className = isOpen ? "fas fa-chevron-down" : "fas fa-chevron-up";
+        }
+
+        function saveCustomGalleryImage() {
+            const key = document.getElementById("newImgKey").value.trim().replace(/\s+/g, "_");
+            const title = document.getElementById("newImgTitle").value.trim() || key;
+            const url = document.getElementById("newImgUrl").value.trim();
+            const msg = document.getElementById("gallerySaveMsg");
+
+            if (!key || !url) {
+                msg.textContent = "कृपया Image Key और Image URL/Path दोनों भरें।";
+                return;
+            }
+
+            if (typeof SITE_IMAGES === "object") {
+                SITE_IMAGES[key] = url;
+            }
+
+            let customList = [];
+            try {
+                customList = JSON.parse(localStorage.getItem("custom_gallery_items") || "[]");
+            } catch (e) {}
+
+            const filtered = customList.filter(i => i.key !== key);
+            filtered.push({ key, title, url });
+            try {
+                localStorage.setItem("custom_gallery_items", JSON.stringify(filtered));
+            } catch (e) {}
+
+            renderGallery();
+            msg.textContent = `"${title}" (${key}) जुड़ गई है। स्थायी रूप से सेव करने के लिए "gallery-data.js कोड कॉपी करें" दबाएं।`;
+        }
+
+        function copyGalleryConfig() {
+            const msg = document.getElementById("gallerySaveMsg");
+            const dataObj = typeof SITE_IMAGES === "object" ? SITE_IMAGES : {};
+            const codeText = "const SITE_IMAGES = " + JSON.stringify(dataObj, null, 4) + ";";
+            navigator.clipboard?.writeText(codeText).then(() => {
+                msg.textContent = "SITE_IMAGES कोड कॉपी हो गया है! इसे gallery-data.js में पेस्ट कर दें।";
+            }).catch(() => {
+                msg.textContent = codeText;
+            });
+        }
+
+        function openGalleryLightbox(src, title) {
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightboxCaption").textContent = title;
+            document.getElementById("galleryLightbox").style.display = "flex";
+        }
+
+        function closeGalleryLightbox() {
+            document.getElementById("galleryLightbox").style.display = "none";
+        }
+
+        document.addEventListener("DOMContentLoaded", renderGallery);
+    </script>
 </body>
 </html>
