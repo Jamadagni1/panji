@@ -1,34 +1,36 @@
 // ===== पूरी वेबसाइट का मास्टर इमेज बैंक =====
 const SITE_IMAGES = {
-    samagri_1: "images/samagri/hawan-kit.jpg",
-    samagri_2: "images/samagri/grihapravesh-kit.jpg",
-    samagri_3: "images/samagri/nityapuja-kit.jpg",
-    samagri_4: "images/samagri/satyanarayanpuja-kit.jpg",
-    samagri_5: "images/samagri/rudravishek-kit.jpg",
-    samagri_6: "images/samagri/vivahsanskar-kit.jpg",
-    samagri_7: "images/samagri/namakaran-kit.jpg",
-    samagri_8: "images/samagri/navgrah-kit.jpg",
-    samagri_9: "images/samagri/pitrikarma-kit.jpg",
-    samagri_10: "images/samagri/dipawalinavratri-kit.jpg",
+    // 10 पूजा सामग्री किट्स की इमेज (samagri/ फ़ोल्डर के अनुसार)
+    samagri_1: "samagri/hawan-kit.jpg",
+    samagri_2: "samagri/grihapravesh-kit.jpg",
+    samagri_3: "samagri/nityapuja-kit.jpg",
+    samagri_4: "samagri/satyanarayanpuja-kit.jpg",
+    samagri_5: "samagri/rudravishek-kit.jpg",
+    samagri_6: "samagri/vivahsanskar-kit.jpg",
+    samagri_7: "samagri/namakaran-kit.jpg",
+    samagri_8: "samagri/navgrah-kit.jpg",
+    samagri_9: "samagri/pitrikarma-kit.jpg",
+    samagri_10: "samagri/dipawalinavratri-kit.jpg",
 
-    "hawan-kit.jpg": "images/samagri/hawan-kit.jpg",
-    "grihapravesh-kit.jpg": "images/samagri/grihapravesh-kit.jpg",
-    "nityapuja-kit.jpg": "images/samagri/nityapuja-kit.jpg",
-    "satyanarayanpuja-kit.jpg": "images/samagri/satyanarayanpuja-kit.jpg",
-    "rudravishek-kit.jpg": "images/samagri/rudravishek-kit.jpg",
-    "vivahsanskar-kit.jpg": "images/samagri/vivahsanskar-kit.jpg",
-    "namakaran-kit.jpg": "images/samagri/namakaran-kit.jpg",
-    "navgrah-kit.jpg": "images/samagri/navgrah-kit.jpg",
-    "pitrikarma-kit.jpg": "images/samagri/pitrikarma-kit.jpg",
-    "dipawalinavratri-kit.jpg": "images/samagri/dipawalinavratri-kit.jpg",
+    "hawan-kit.jpg": "samagri/hawan-kit.jpg",
+    "grihapravesh-kit.jpg": "samagri/grihapravesh-kit.jpg",
+    "nityapuja-kit.jpg": "samagri/nityapuja-kit.jpg",
+    "satyanarayanpuja-kit.jpg": "samagri/satyanarayanpuja-kit.jpg",
+    "rudravishek-kit.jpg": "samagri/rudravishek-kit.jpg",
+    "vivahsanskar-kit.jpg": "samagri/vivahsanskar-kit.jpg",
+    "namakaran-kit.jpg": "samagri/namakaran-kit.jpg",
+    "navgrah-kit.jpg": "samagri/navgrah-kit.jpg",
+    "pitrikarma-kit.jpg": "samagri/pitrikarma-kit.jpg",
+    "dipawalinavratri-kit.jpg": "samagri/dipawalinavratri-kit.jpg",
 
-    hero_banner: "images/gallery/hero-pooja.jpg",
-    gallery_1: "images/gallery/yagya-1.jpg",
-    gallery_2: "images/gallery/rudra-2.jpg",
-    gallery_3: "images/gallery/griha-3.jpg",
-    gallery_4: "images/gallery/vivah-4.jpg",
-    gallery_5: "images/gallery/flowers-5.jpg",
-    gallery_6: "images/gallery/ritual-6.jpg"
+    // गैलरी की इमेज (gallery/ फ़ोल्डर के अनुसार)
+    hero_banner: "gallery/hero-pooja.jpg",
+    gallery_1: "gallery/yagya-1.jpg",
+    gallery_2: "gallery/rudra-2.jpg",
+    gallery_3: "gallery/griha-3.jpg",
+    gallery_4: "gallery/vivah-4.jpg",
+    gallery_5: "gallery/flowers-5.jpg",
+    gallery_6: "gallery/ritual-6.jpg"
 };
 
 function syncCustomGalleryImages() {
