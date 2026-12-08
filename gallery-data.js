@@ -64,7 +64,12 @@ function loadSiteImages() {
                 return;
             }
             this.onerror = null;
-            this.src = "https://placehold.co/800x500/1a1423/FDCB6E?text=" + encodeURIComponent(this.alt || "Panditji Seva");
+            const label = (this.getAttribute("data-img") || "Panditji Seva").replace(/[<>&"]/g, "");
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+                <rect width="800" height="500" fill="#1a1423"/>
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FDCB6E" font-family="Arial, sans-serif" font-size="28">${label}</text>
+            </svg>`;
+            this.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
         };
     });
 }
