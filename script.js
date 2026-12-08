@@ -401,3 +401,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+// पूजा कार्ड से "बुक करें" दबाने पर फॉर्म में पूजा ऑटो-सिलेक्ट करें
+function bookSpecificPooja(poojaTitle) {
+    if (typeof scrollToSection === "function") {
+        scrollToSection('booking');
+    } else {
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const selectEl = document.getElementById('form_select');
+    if (selectEl) {
+        let found = false;
+        for (let i = 0; i < selectEl.options.length; i++) {
+            if (selectEl.options[i].text === poojaTitle || selectEl.options[i].value === poojaTitle) {
+                selectEl.selectedIndex = i;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            const opt = new Option(poojaTitle, poojaTitle, true, true);
+            selectEl.add(opt);
+        }
+    }
+}
