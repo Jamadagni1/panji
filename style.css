@@ -923,3 +923,131 @@ body {
     .location-card { width: 95%; padding: 15px; }
     .city-grid { grid-template-columns: 1fr; }
 }
+/* ===== 10 पूजा सामग्री कार्ड्स और इमेज गैलरी स्टाइल ===== */
+.samagri-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+    align-items: start;
+}
+
+.samagri-card {
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    height: auto !important;
+    align-self: start;
+}
+
+.samagri-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.samagri-body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.samagri-body h3 {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin: 0;
+}
+
+.samagri-body p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.samagri-price {
+    font-size: 1.45rem;
+    color: #fff;
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+.samagri-btn {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+/* गैलरी ग्रिड और Lightbox */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-caption {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 20000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox-modal img {
+    max-width: 90%;
+    max-height: 75vh;
+    border-radius: 14px;
+    border: 2px solid var(--gold);
+}
+
+.lightbox-modal p {
+    color: var(--gold);
+    margin-top: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
