@@ -26,11 +26,11 @@ const SITE_IMAGES = {
     // गैलरी की इमेज (gallery/ व samagri/ फ़ोल्डर के अनुसार)
     hero_banner: "gallery/hero-pooja.jpg",
     gallery_1: "samagri/grihapravesh-kit.jpg",
-    gallery_2: "gallery/rudra-2.jpg",
-    gallery_3: "gallery/griha-3.jpg",
-    gallery_4: "gallery/vivah-4.jpg",
-    gallery_5: "gallery/flowers-5.jpg",
-    gallery_6: "gallery/ritual-6.jpg"
+    gallery_2: "gallery/satyanarayanpuja-kit.jpg",
+    gallery_3: "gallery/navgrah-kit.jpg",
+    gallery_4: "gallery/namakaran-kit.jpg",
+    gallery_5: "gallery/vivahsanskar-kit.jpg",
+    gallery_6: "gallery/rudravishek-kit.jpg"
 };
 
 function syncCustomGalleryImages() {
