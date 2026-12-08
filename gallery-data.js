@@ -23,9 +23,9 @@ const SITE_IMAGES = {
     "pitrikarma-kit.jpg": "samagri/pitrikarma-kit.jpg",
     "dipawalinavratri-kit.jpg": "samagri/dipawalinavratri-kit.jpg",
 
-    // गैलरी की इमेज (gallery/ फ़ोल्डर के अनुसार)
+    // गैलरी की इमेज (gallery/ व samagri/ फ़ोल्डर के अनुसार)
     hero_banner: "gallery/hero-pooja.jpg",
-    gallery_1: "gallery/samagri/grihapravesh-kit.jpg",
+    gallery_1: "samagri/grihapravesh-kit.jpg",
     gallery_2: "gallery/rudra-2.jpg",
     gallery_3: "gallery/griha-3.jpg",
     gallery_4: "gallery/vivah-4.jpg",
@@ -64,10 +64,8 @@ function loadSiteImages() {
                 return;
             }
             this.onerror = null;
-            const label = (this.getAttribute("data-img") || "Panditji Seva").replace(/[<>&"]/g, "");
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
                 <rect width="800" height="500" fill="#1a1423"/>
-                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FDCB6E" font-family="Arial, sans-serif" font-size="28">${label}</text>
             </svg>`;
             this.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
         };
