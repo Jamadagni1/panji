@@ -1,20 +1,16 @@
 // ===== पूरी वेबसाइट का मास्टर इमेज बैंक =====
-// यहाँ इमेज का लिंक बदलते ही पूरी वेबसाइट (सामग्री, गैलरी, होम) में फोटो अपने-आप बदल जाएगी।
-
 const SITE_IMAGES = {
-    // 10 पूजा सामग्री किट्स की इमेज
-    samagri_1: "images/samagri/hawan-kit.jpg",              // संपूर्ण हवन किट
-    samagri_2: "images/samagri/grihapravesh-kit.jpg",         // गृह प्रवेश महा-किट
-    samagri_3: "images/samagri/nityapuja-kit.jpg",            // नित्य पूजा बॉक्स
-    samagri_4: "images/samagri/satyanarayanpuja-kit.jpg",     // सत्यनारायण पूजा किट
-    samagri_5: "images/samagri/rudravishek-kit.jpg",          // रुद्राभिषेक सामग्री
-    samagri_6: "images/samagri/vivahsanskar-kit.jpg",         // विवाह संस्कार किट
-    samagri_7: "images/samagri/namakaran-kit.jpg",          // नामकरण एवं अन्नप्राशन किट
-    samagri_8: "images/samagri/navgrah-kit.jpg",              // नवग्रह एवं वास्तु शांति किट
-    samagri_9: "images/samagri/pitrikarma-kit.jpg",           // पितृ श्राद्ध एवं तर्पण किट
-    samagri_10: "images/samagri/dipawalinavratri-kit.jpg",    // दीपावली एवं नवरात्रि विशेष थाली
+    samagri_1: "images/samagri/hawan-kit.jpg",
+    samagri_2: "images/samagri/grihapravesh-kit.jpg",
+    samagri_3: "images/samagri/nityapuja-kit.jpg",
+    samagri_4: "images/samagri/satyanarayanpuja-kit.jpg",
+    samagri_5: "images/samagri/rudravishek-kit.jpg",
+    samagri_6: "images/samagri/vivahsanskar-kit.jpg",
+    samagri_7: "images/samagri/namakaran-kit.jpg",
+    samagri_8: "images/samagri/navgrah-kit.jpg",
+    samagri_9: "images/samagri/pitrikarma-kit.jpg",
+    samagri_10: "images/samagri/dipawalinavratri-kit.jpg",
 
-    // samagri.html के सीधे फ़ाइल नाम वाले data-img के लिए तालमेल
     "hawan-kit.jpg": "images/samagri/hawan-kit.jpg",
     "grihapravesh-kit.jpg": "images/samagri/grihapravesh-kit.jpg",
     "nityapuja-kit.jpg": "images/samagri/nityapuja-kit.jpg",
@@ -26,7 +22,6 @@ const SITE_IMAGES = {
     "pitrikarma-kit.jpg": "images/samagri/pitrikarma-kit.jpg",
     "dipawalinavratri-kit.jpg": "images/samagri/dipawalinavratri-kit.jpg",
 
-    // वेबसाइट के अन्य हिस्सों (Hero, Gallery आदि) के लिए इमेज
     hero_banner: "images/gallery/hero-pooja.jpg",
     gallery_1: "images/gallery/yagya-1.jpg",
     gallery_2: "images/gallery/rudra-2.jpg",
@@ -46,29 +41,34 @@ function syncCustomGalleryImages() {
                 }
             });
         }
-    } catch (e) {
-        // storage access error को नज़रअंदाज़ करें
-    }
+    } catch (e) {}
 }
 
-// वेबसाइट में कहीं भी <img data-img="samagri_1"> या <img data-img="hawan-kit.jpg"> लिखने पर इमेज लगाएगा
 function loadSiteImages() {
     syncCustomGalleryImages();
 
     document.querySelectorAll("[data-img]").forEach((imgEl) => {
         const key = imgEl.getAttribute("data-img");
-        const targetSrc = SITE_IMAGES[key];
+        const mappedPath = SITE_IMAGES[key] || key;
+        const baseFileName = mappedPath.split("/").pop();
 
-        if (targetSrc) {
-            imgEl.src = targetSrc;
-        }
+        imgEl.src = mappedPath;
 
-        // यदि अभी लोकल इमेज फोल्डर में नहीं डाली है, तो साफ़ प्लेसहोल्डर दिखेगा
         imgEl.onerror = function () {
+            // यदि सब-फ़ोल्डर पाथ फ़ेल हो, तो एक बार सीधे रूट फ़ाइल नाम से कोशिश करें
+            if (!this.dataset.rootTried && baseFileName && mappedPath !== baseFileName) {
+                this.dataset.rootTried = "1";
+                this.src = baseFileName;
+                return;
+            }
             this.onerror = null;
             this.src = "https://placehold.co/800x500/1a1423/FDCB6E?text=" + encodeURIComponent(this.alt || "Panditji Seva");
         };
     });
 }
 
-document.addEventListener("DOMContentLoaded", loadSiteImages);
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadSiteImages);
+} else {
+    loadSiteImages();
+}
