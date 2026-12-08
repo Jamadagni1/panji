@@ -25,7 +25,7 @@ const SITE_IMAGES = {
 
     // गैलरी की इमेज (gallery/ फ़ोल्डर के अनुसार)
     hero_banner: "gallery/hero-pooja.jpg",
-    gallery_1: "gallery/yagya-1.jpg",
+    gallery_1: "gallery/samagri/grihapravesh-kit.jpg",
     gallery_2: "gallery/rudra-2.jpg",
     gallery_3: "gallery/griha-3.jpg",
     gallery_4: "gallery/vivah-4.jpg",
