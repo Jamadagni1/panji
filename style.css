@@ -11,12 +11,20 @@
     --shadow-glow: 0 0 40px rgba(244, 92, 39, 0.3);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { 
-    font-family: 'Inter', sans-serif; 
-    background: var(--dark); 
-    color: #e2e8f0; 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    background: var(--dark);
+    color: #e2e8f0;
     overflow-x: hidden;
     position: relative;
     width: 100%;
@@ -24,8 +32,12 @@ body {
 
 /* 2. Cosmic Background */
 #particles {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    z-index: -1; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
     background: radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3), transparent 50%),
                 radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3), transparent 50%),
                 radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3), transparent 50%);
@@ -33,342 +45,729 @@ body {
 
 /* 3. Navbar & Navigation */
 .navbar {
-    position: fixed; top: 0; width: 100%; z-index: 10000;
-    background: rgba(10,10,15,0.95); backdrop-filter: blur(30px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10000;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(30px);
     border-bottom: 1px solid var(--glass-border);
-    padding: 1.2rem 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1.2rem 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-container {
-    max-width: 1600px; margin: 0 auto; padding: 0 3rem;
-    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-    font-size: 2.2rem; font-weight: 900; 
+    font-size: 2.2rem;
+    font-weight: 900;
     background: linear-gradient(135deg, var(--accent), var(--gold));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    display: flex; align-items: center; gap: 1rem;
-    cursor: pointer; position: relative;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    position: relative;
 }
 
 .logo i {
-    font-size: 2.8rem; background: linear-gradient(135deg, var(--primary), var(--accent));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     animation: pulse 3s infinite;
 }
 
 .nav-menu {
-    display: flex; list-style: none; gap: 1.5rem; align-items: center;
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
 }
 
 .nav-link {
-    color: #94a3b8; font-weight: 500; text-decoration: none;
-    padding: 0.8rem 1.5rem; border-radius: 20px; position: relative;
+    color: #94a3b8;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    position: relative;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px); cursor: pointer;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
 }
 
 .nav-link:hover, .nav-link.active {
-    color: white; background: var(--glass);
-    transform: translateY(-4px); box-shadow: var(--shadow-glow);
+    color: white;
+    background: var(--glass);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
     border: 1px solid var(--glass-border);
 }
 
 .nav-link.active::after {
-    content: ''; position: absolute; bottom: 0; left: 50%;
-    width: 30px; height: 3px; background: var(--gold);
-    transform: translateX(-50%) scaleX(1); border-radius: 2px;
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 30px;
+    height: 3px;
+    background: var(--gold);
+    transform: translateX(-50%) scaleX(1);
+    border-radius: 2px;
 }
 
-.mobile-menu { display: none; cursor: pointer; color: white; }
+.mobile-menu {
+    display: none;
+    cursor: pointer;
+    color: white;
+}
 
 /* 4. Dropdown (More & Language) */
-.dropdown, .lang-item { position: relative; }
-.dropbtn, .lang-current { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.dropdown, .lang-item {
+    position: relative;
+}
+
+.dropbtn, .lang-current {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
 .dropdown-content, .lang-dropdown {
-    display: none; position: absolute; top: 100%; left: 0;
-    background: rgba(10, 10, 15, 0.98); backdrop-filter: blur(25px);
-    min-width: 220px; border: 1px solid var(--glass-border);
-    border-radius: 15px; box-shadow: var(--shadow-3d);
-    z-index: 1000; padding: 10px 0; margin-top: 15px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: blur(25px);
+    min-width: 220px;
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: var(--shadow-3d);
+    z-index: 1000;
+    padding: 10px 0;
+    margin-top: 15px;
 }
 
 /* Hover Gap Fix - Invisible Bridge */
 .dropdown-content::before, .lang-dropdown::before {
-    content: ''; position: absolute; top: -15px; left: 0;
-    width: 100%; height: 15px; background: transparent;
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: transparent;
 }
 
-.dropdown:hover .dropdown-content, 
-.lang-selector:hover .lang-dropdown, 
+.dropdown:hover .dropdown-content,
+.lang-selector:hover .lang-dropdown,
 .lang-dropdown.active {
-    display: block; animation: fadeIn 0.3s ease;
+    display: block;
+    animation: fadeIn 0.3s ease;
 }
 
 .dropdown-content a, .lang-dropdown li {
-    color: #94a3b8; padding: 12px 20px; text-decoration: none;
-    display: flex; align-items: center; gap: 12px;
-    font-size: 0.95rem; transition: 0.3s; cursor: pointer;
+    color: #94a3b8;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    cursor: pointer;
 }
 
-.dropdown-content a i { color: var(--gold); width: 20px; }
+.dropdown-content a i {
+    color: var(--gold);
+    width: 20px;
+}
+
 .dropdown-content a:hover, .lang-dropdown li:hover {
-    background: var(--glass); color: white; padding-left: 25px;
+    background: var(--glass);
+    color: white;
+    padding-left: 25px;
 }
 
-.lang-selector { position: relative; cursor: pointer; z-index: 10001; }
+.lang-selector {
+    position: relative;
+    cursor: pointer;
+    z-index: 10001;
+}
+
 .lang-current {
-    padding: 0.6rem 1.2rem; background: var(--glass);
-    border: 1px solid var(--glass-border); border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
 }
 
 /* 5. Hero Section */
 .hero {
-    min-height: 100vh; display: flex; align-items: center;
-    position: relative; padding-top: 120px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 120px;
 }
-.hero-container {
-    max-width: 1600px; margin: 0 auto; padding: 0 3rem;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
-}
-.hero-content h1 {
-    font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.1;
-    background: linear-gradient(135deg, white 0%, var(--gold) 50%, var(--accent) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 2.5rem; position: relative;
-}
-.hero-content h1::before {
-    content: 'ॐ'; position: absolute; top: -20px; left: -40px;
-    font-size: 3rem; opacity: 0.3; animation: float 4s ease-in-out infinite;
-}
-.hero-content p { font-size: 1.4rem; color: #94a3b8; max-width: 550px; margin-bottom: 3.5rem; line-height: 1.8; }
 
-.hero-image { perspective: 1000px; width: 100%; }
+.hero-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, white 0%, var(--gold) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.hero-content h1::before {
+    content: 'ॐ';
+    position: absolute;
+    top: -20px;
+    left: -40px;
+    font-size: 3rem;
+    opacity: 0.3;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    color: #94a3b8;
+    max-width: 550px;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+}
+
+.hero-image {
+    perspective: 1000px;
+    width: 100%;
+}
+
 .hero-image img {
-    width: 100%; border-radius: 40px; 
-    box-shadow: var(--shadow-3d); border: 1px solid var(--glass-border);
+    width: 100%;
+    border-radius: 40px;
+    box-shadow: var(--shadow-3d);
+    border: 1px solid var(--glass-border);
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.hero-image:hover img { transform: rotateY(10deg) rotateX(5deg) scale(1.05); }
 
-/* 6. Grids (Stats, Sanskaar, Pandits) */
-.stats-grid, .sanskaar-grid, .pandits-grid { display: grid; gap: 1.5rem; width: 100%; }
+.hero-image:hover img {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+}
 
-.stats-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 4rem; }
-.sanskaar-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.pandits-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+/* 6. Grids (Stats, Puja, Sanskaar, Pandits) */
+.stats-grid, .puja-grid, .sanskaar-grid, .pandits-grid {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin-bottom: 4rem;
+}
+
+.puja-grid, .sanskaar-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    align-items: start; /* कार्ड को जबरन बराबर ऊँचाई तक खींचने से रोकता है */
+}
+
+.pandits-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
+}
 
 .stat-card, .service-card, .pandit-card, .sanskaar-card {
-    background: var(--glass); backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border); border-radius: 24px;
-    padding: 2.5rem 1.5rem; text-align: center;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem 1.25rem;
+    text-align: left;
+    height: auto;
+    min-height: 0;
+    align-self: start;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem 1.25rem;
 }
 
 .stat-card:hover, .service-card:hover, .pandit-card:hover, .sanskaar-card:hover {
-    transform: translateY(-10px); box-shadow: var(--shadow-glow);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-glow);
     border-color: var(--gold);
 }
 
 .stat-number {
-    font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--gold), var(--accent));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    margin-bottom: 0.5rem;
 }
-.stat-label { font-size: 1rem; color: #cbd5e1; }
 
-.sanskaar-card { min-height: 180px; display: flex; flex-direction: column; justify-content: center; padding: 2.5rem 1.5rem !important;}
-.sanskaar-card h3 { font-size: 1.3rem; color: var(--gold); margin-bottom: 0.8rem; }
-.sanskaar-card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.4; }
+.stat-label {
+    font-size: 1rem;
+    color: #cbd5e1;
+}
+
+/* Compact Sanskaar & Puja Cards (टेक्स्ट के अनुसार कॉम्पैक्ट) */
+.sanskaar-card, .puja-card {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1.25rem 1.25rem !important;
+}
+
+.sanskaar-card h3, .puja-card h3 {
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+}
+
+.sanskaar-card p, .puja-card p {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.puja-card {
+    border-top: 3px solid var(--accent);
+}
+
+.puja-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 10px;
+    background: rgba(242, 92, 39, 0.16);
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+}
+
+.puja-book-btn {
+    margin-top: 0.85rem;
+    padding: 6px 14px;
+    width: fit-content;
+    align-self: flex-start;
+    border-radius: 8px;
+    border: 1px solid rgba(253, 203, 110, 0.5);
+    background: rgba(242, 92, 39, 0.15);
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.puja-book-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.pandit-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
 
 .pandit-avatar {
-    width: 100px; height: 100px; margin: 0 auto 1.5rem;
-    border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2.5rem; box-shadow: var(--shadow-glow);
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: var(--shadow-glow);
 }
-.rating { color: var(--gold); font-size: 1.1rem; margin: 1rem 0; display: flex; justify-content: center; gap: 5px; }
+
+.rating {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
 
 /* 7. Components (Buttons & General Section Styling) */
-.section { padding: 100px 0; position: relative; width: 100%; }
-.container { max-width: 1600px; margin: 0 auto; padding: 0 3rem; width: 100%; }
-.section-header { text-align: center; margin-bottom: 4rem; }
-.section-title {
-    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900;
-    background: linear-gradient(135deg, white 0%, var(--gold) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 1rem;
+.section {
+    padding: 80px 0;
+    position: relative;
+    width: 100%;
 }
-.section-subtitle { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto; line-height: 1.8; }
 
-.cta-buttons { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.hero-cta, .book-btn {
-    padding: 1.2rem 2.5rem; border-radius: 50px; font-weight: 700;
-    font-size: 1.15rem; position: relative; overflow: hidden;
-    backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    text-decoration: none; cursor: pointer; text-align: center;
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    width: 100%;
 }
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, white 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.8rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.hero-cta, .book-btn {
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+}
+
 .cta-primary, .book-btn {
     background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: white; box-shadow: var(--shadow-3d); border: none;
+    color: white;
+    box-shadow: var(--shadow-3d);
+    border: none;
 }
-.cta-secondary { background: var(--glass); color: white; }
+
+.cta-secondary {
+    background: var(--glass);
+    color: white;
+}
+
 .cta-primary:hover, .book-btn:hover {
     transform: translateY(-5px) scale(1.02);
     box-shadow: 0 20px 40px rgba(164,22,26,0.4);
 }
 
 /* 8. Booking Form & Footer */
-.booking-section { background: rgba(255, 255, 255, 0.02); padding: 100px 0; width: 100%; }
+.booking-section {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 100px 0;
+    width: 100%;
+}
+
 .booking-card {
-    background: var(--glass); backdrop-filter: blur(40px);
-    border: 1px solid var(--glass-border); border-radius: 40px;
-    padding: 4rem; max-width: 900px; margin: 0 auto; width: 100%;
+    background: var(--glass);
+    backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    padding: 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
 }
-.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; width: 100%; }
-.form-group { position: relative; width: 100%; }
-.form-group i.fa-user, .form-group i.fa-map-marked-alt, .form-group i.fa-phone, .form-group i.fa-pray, .form-group i.fa-calendar { 
-    position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); color: var(--gold); z-index: 2;
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
 }
+
+.form-group {
+    position: relative;
+    width: 100%;
+}
+
+.form-group i.fa-user,
+.form-group i.fa-map-marked-alt,
+.form-group i.fa-phone,
+.form-group i.fa-pray,
+.form-group i.fa-calendar {
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    z-index: 2;
+}
+
 .form-group input, .form-group select {
-    width: 100%; padding: 1.2rem 1.2rem 1.2rem 3.5rem;
-    background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
-    border-radius: 15px; color: white; outline: none; transition: 0.3s;
-    font-size: 1rem; box-sizing: border-box;
+    width: 100%;
+    padding: 1.2rem 1.2rem 1.2rem 3.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+    font-size: 1rem;
+    box-sizing: border-box;
 }
+
+.form-group select option,
+.form-group select optgroup {
+    background: #14141f;
+    color: #f8fafc;
+}
+
 .form-group input:focus, .form-group select:focus {
-    border-color: var(--gold); box-shadow: var(--shadow-glow); background: rgba(0,0,0,0.5);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-glow);
+    background: rgba(0,0,0,0.5);
 }
 
-.footer { background: rgba(10, 10, 15, 0.98); border-top: 1px solid var(--glass-border); padding: 80px 0 30px; margin-top: 50px; width: 100%; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 4rem; margin-bottom: 50px;}
+.footer {
+    background: rgba(10, 10, 15, 0.98);
+    border-top: 1px solid var(--glass-border);
+    padding: 80px 0 30px;
+    margin-top: 50px;
+    width: 100%;
+}
 
-.footer-brand .logo { margin-bottom: 1.5rem; }
-.footer-brand p { color: #94a3b8; line-height: 1.8; margin-bottom: 2rem; }
-.social-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 4rem;
+    margin-bottom: 50px;
+}
+
+.footer-brand .logo {
+    margin-bottom: 1.5rem;
+}
+
+.footer-brand p {
+    color: #94a3b8;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
 .social-links a {
-    width: 45px; height: 45px; background: var(--glass); border: 1px solid var(--glass-border);
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: var(--gold); text-decoration: none; transition: 0.4s; font-size: 1.2rem;
+    width: 45px;
+    height: 45px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.4s;
+    font-size: 1.2rem;
 }
-.social-links a:hover { background: var(--accent); color: white; transform: translateY(-5px) rotate(360deg); box-shadow: var(--shadow-glow); }
 
-.footer-links h3, .footer-contact h3 { font-size: 1.5rem; color: white; margin-bottom: 2rem; position: relative; }
-.footer-links h3::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 40px; height: 2px; background: var(--gold); }
-.footer-links ul { list-style: none; }
-.footer-links ul li { margin-bottom: 1.2rem; }
-.footer-links ul li a { color: #94a3b8; text-decoration: none; transition: 0.3s; cursor: pointer; display: block; }
-.footer-links ul li a:hover { color: var(--gold); padding-left: 8px; }
+.social-links a:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-5px) rotate(360deg);
+    box-shadow: var(--shadow-glow);
+}
 
-.footer-contact p { color: #94a3b8; margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center; }
-.footer-contact i { color: var(--accent); font-size: 1.2rem; flex-shrink: 0; }
-.footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid var(--glass-border); color: #64748b; font-size: 0.9rem; }
+.footer-links h3, .footer-contact h3 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.footer-links h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 1.2rem;
+}
+
+.footer-links ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+    display: block;
+}
+
+.footer-links ul li a:hover {
+    color: var(--gold);
+    padding-left: 8px;
+}
+
+.footer-contact p {
+    color: #94a3b8;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.footer-contact i {
+    color: var(--accent);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--glass-border);
+    color: #64748b;
+    font-size: 0.9rem;
+}
 
 /* 9. Animations */
-@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
-.shimmer { position: relative; overflow: hidden; }
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
 .shimmer::after {
-    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; 
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
     animation: shimmer 2s infinite;
 }
 
 /* 10. Location GPS Input Styling */
-.address-container { position: relative; display: flex; align-items: center; width: 100%; }
-.address-container input { padding-right: 55px !important; }
+.address-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.address-container input {
+    padding-right: 55px !important;
+}
 
 .locate-me-btn {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    background: var(--glass); border: 1px solid var(--gold); color: var(--gold);
-    width: 38px; height: 38px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: 0.3s; z-index: 5;
-}
-.locate-me-btn:hover { background: var(--gold); color: var(--primary); box-shadow: var(--shadow-glow); }
-.locate-me-btn i { position: static !important; transform: none !important; margin: 0; }
-.fetching { animation: pulse 1s infinite; }
-
-/* =======================================================
-   11. 📱 ULTIMATE RESPONSIVE DESIGN (Mobiles & Tablets) 
-======================================================= */
-
-/* Laptops / Tablets */
-@media (max-width: 1024px) {
-    .hero-container { gap: 3rem; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--glass);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 5;
 }
 
-/* Tablets / Large Phones */
-@media (max-width: 768px) {
-    /* Container Adjustments for Padding */
-    .nav-container, .container, .hero-container { padding: 0 1.5rem; }
-    .section { padding: 60px 0; }
-    
-    /* Navigation Menu */
-    .mobile-menu { display: block; font-size: 1.5rem; }
-    .nav-menu {
-        position: fixed; top: 70px; left: 0; width: 100%; height: calc(100vh - 70px);
-        background: var(--dark); flex-direction: column; 
-        padding: 2rem; transform: translateY(-150%); transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        overflow-y: auto; align-items: flex-start; z-index: 999; border-top: 1px solid var(--glass-border);
-    }
-    .nav-menu.active { transform: translateY(0); }
-    
-    .dropdown-content, .lang-dropdown {
-        position: static; background: transparent; border: none;
-        box-shadow: none; padding-left: 1.5rem; display: block; margin-top: 10px;
-    }
-    .lang-item { margin-left: 0; margin-top: 1rem; width: 100%; }
-    
-    /* Location Button Adjust */
-    .location-selector { margin-left: auto; margin-right: 15px; padding: 6px 12px; }
-    .location-selector span { display: none; } /* Hide text on mobile */
-
-    /* Hero Section Fixes */
-    .hero { min-height: auto; padding-top: 120px; padding-bottom: 60px; }
-    .hero-container { grid-template-columns: 1fr; text-align: center; }
-    .hero-content h1::before { left: 50%; transform: translateX(-50%); top: -30px; }
-    .hero-content p { margin: 0 auto 2.5rem; }
-    .cta-buttons { justify-content: center; }
-
-    /* Grid Fixes (Prevent cut-off) */
-    .sanskaar-grid, .pandits-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
-    
-    /* Booking Form Fixes */
-    .booking-card { padding: 2.5rem 1.5rem; border-radius: 25px; }
-    .form-row { grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
-    
-    /* Footer Fixes */
-    .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
-    .footer-links h3::after, .footer-contact h3::after { left: 50%; transform: translateX(-50%); }
-    .social-links, .footer-contact p { justify-content: center; }
+.locate-me-btn:hover {
+    background: var(--gold);
+    color: var(--primary);
+    box-shadow: var(--shadow-glow);
 }
 
-/* Small Phones */
-@media (max-width: 480px) {
-    .nav-container, .container, .hero-container { padding: 0 1rem; }
-    .hero-content h1 { font-size: 2.5rem; }
-    .section-title { font-size: 2rem; }
-    
-    .stats-grid { grid-template-columns: 1fr; } /* Stack stats on very small screens */
-    
-    .cta-buttons { flex-direction: column; width: 100%; }
-    .hero-cta { width: 100%; text-align: center; justify-content: center; }
-    
-    .booking-card { padding: 1.5rem 1rem; }
-    .form-group input, .form-group select { font-size: 0.95rem; }
-    .book-btn { width: 100%; } /* Full width submit button */
-    
-    .location-card { width: 95%; padding: 15px; } /* Location Modal fix */
-    .city-grid { grid-template-columns: 1fr; } /* Modal cities 1 column */
+.locate-me-btn i {
+    position: static !important;
+    transform: none !important;
+    margin: 0;
 }
+
+.fetching {
+    animation: pulse 1s infinite;
+}
+
 /* =========================================
    Video Background Styling
 ========================================= */
@@ -391,7 +790,7 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    object-fit: cover; /* यह वीडियो को बिना स्ट्रेच किए पूरी स्क्रीन पर फैलाएगा */
+    object-fit: cover;
 }
 
 .video-overlay {
@@ -400,9 +799,10 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(10, 10, 15, 0.7); /* वीडियो को थोड़ा डार्क करने के लिए। इसे कम/ज़्यादा कर सकते हैं */
+    background: rgba(10, 10, 15, 0.7);
     z-index: 1;
 }
+
 /* =========================================
    Sound Toggle Button Styling
 ========================================= */
@@ -433,7 +833,70 @@ body {
     box-shadow: var(--shadow-glow);
 }
 
+/* =======================================================
+11. ULTIMATE RESPONSIVE DESIGN (Mobiles & Tablets)
+======================================================= */
+@media (max-width: 1024px) {
+    .hero-container { gap: 3rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 768px) {
+    .nav-container, .container, .hero-container { padding: 0 1.5rem; }
+    .section { padding: 50px 0; }
+
+    .mobile-menu { display: block; font-size: 1.5rem; }
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--dark);
+        flex-direction: column;
+        padding: 2rem;
+        transform: translateY(-150%);
+        transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        align-items: flex-start;
+        z-index: 999;
+        border-top: 1px solid var(--glass-border);
+    }
+    .nav-menu.active { transform: translateY(0); }
+
+    .dropdown-content, .lang-dropdown {
+        position: static;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding-left: 1.5rem;
+        display: block;
+        margin-top: 10px;
+    }
+    .lang-item { margin-left: 0; margin-top: 1rem; width: 100%; }
+
+    .location-selector { margin-left: auto; margin-right: 15px; padding: 6px 12px; }
+    .location-selector span { display: none; }
+
+    .hero { min-height: auto; padding-top: 120px; padding-bottom: 60px; }
+    .hero-container { grid-template-columns: 1fr; text-align: center; }
+    .hero-content h1::before { left: 50%; transform: translateX(-50%); top: -30px; }
+    .hero-content p { margin: 0 auto 2.5rem; }
+    .cta-buttons { justify-content: center; }
+
+    .puja-grid, .sanskaar-grid, .pandits-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .booking-card { padding: 2.5rem 1.5rem; border-radius: 25px; }
+    .form-row { grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+
+    .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+    .footer-links h3::after, .footer-contact h3::after { left: 50%; transform: translateX(-50%); }
+    .social-links, .footer-contact p { justify-content: center; }
+
     .mute-btn {
         bottom: 20px;
         right: 20px;
@@ -442,47 +905,21 @@ body {
         font-size: 1rem;
     }
 }
-/* ===== 16 संस्कार के ऊपर पूजा-पाठ कार्ड्स का स्टाइल ===== */
-.puja-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-top: 3px solid #ff9933;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
 
-.puja-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 24px rgba(255, 153, 51, 0.18);
-}
+@media (max-width: 480px) {
+    .nav-container, .container, .hero-container { padding: 0 1rem; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
 
-.puja-tag {
-    display: inline-block;
-    align-self: flex-start;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 12px;
-    background: rgba(255, 153, 51, 0.15);
-    color: #ffb74d;
-    margin-bottom: 10px;
-}
+    .stats-grid { grid-template-columns: 1fr; }
 
-.puja-book-btn {
-    margin-top: 14px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 193, 7, 0.5);
-    background: rgba(255, 153, 51, 0.12);
-    color: #ffd54f;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
+    .cta-buttons { flex-direction: column; width: 100%; }
+    .hero-cta { width: 100%; text-align: center; justify-content: center; }
 
-.puja-book-btn:hover {
-    background: #ff9933;
-    color: #111;
-    border-color: #ff9933;
+    .booking-card { padding: 1.5rem 1rem; }
+    .form-group input, .form-group select { font-size: 0.95rem; }
+    .book-btn { width: 100%; }
+
+    .location-card { width: 95%; padding: 15px; }
+    .city-grid { grid-template-columns: 1fr; }
 }
