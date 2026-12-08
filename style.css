@@ -442,3 +442,47 @@ body {
         font-size: 1rem;
     }
 }
+/* ===== 16 संस्कार के ऊपर पूजा-पाठ कार्ड्स का स्टाइल ===== */
+.puja-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 3px solid #ff9933;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.puja-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(255, 153, 51, 0.18);
+}
+
+.puja-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(255, 153, 51, 0.15);
+    color: #ffb74d;
+    margin-bottom: 10px;
+}
+
+.puja-book-btn {
+    margin-top: 14px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 193, 7, 0.5);
+    background: rgba(255, 153, 51, 0.12);
+    color: #ffd54f;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.puja-book-btn:hover {
+    background: #ff9933;
+    color: #111;
+    border-color: #ff9933;
+}
