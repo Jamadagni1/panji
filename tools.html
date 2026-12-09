@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पूजा टूल्स व गाइड | Panditji Seva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="samagri.html"><i class="fas fa-shopping-basket"></i> पूजा सामग्री</a></li>
+                <li><a class="nav-link" href="gallery.html"><i class="fas fa-images"></i> गैलरी</a></li>
+                <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 140px; min-height: 100vh;">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">वैदिक <span style="color: var(--accent, #ff6b35);">पूजा टूल्स व गाइड</span></h1>
+                <p class="section-subtitle">पूजा की तैयारी, बजट, संकल्प और शास्त्र-सम्मत जानकारी — सब एक ही जगह।</p>
+            </div>
+
+            <!-- Feature Navigation Tabs -->
+            <div class="tools-tabs">
+                <button class="tool-tab active" onclick="openToolTab('checklist', this)"><i class="fas fa-tasks"></i> घर की तैयारी</button>
+                <button class="tool-tab" onclick="openToolTab('budget', this)"><i class="fas fa-calculator"></i> बजट कैलकुलेटर</button>
+                <button class="tool-tab" onclick="openToolTab('sankalp', this)"><i class="fas fa-scroll"></i> मेरा संकल्प</button>
+                <button class="tool-tab" onclick="openToolTab('companion', this)"><i class="fas fa-book-open"></i> पूजा गाइड</button>
+                <button class="tool-tab" onclick="openToolTab('audio', this)"><i class="fas fa-volume-up"></i> मंत्र उच्चारण</button>
+                <button class="tool-tab" onclick="openToolTab('qa', this)"><i class="fas fa-question-circle"></i> शास्त्र Q&amp;A</button>
+            </div>
+
+            <!-- 1. GHAR KI TAIYARI CHECKLIST -->
+            <div id="tab-checklist" class="tool-panel active">
+                <h2 class="tool-heading">1. घर की तैयारी चेकलिस्ट (पूजा से 1 दिन पहले)</h2>
+                <div class="tool-control-row">
+                    <label for="checklistPujaSelect">पूजा चुनें:</label>
+                    <select id="checklistPujaSelect" class="tool-input" onchange="renderChecklist()">
+                        <option value="grihapravesh">गृह प्रवेश पूजा</option>
+                        <option value="satyanarayan">श्री सत्यनारायण कथा</option>
+                        <option value="hawan">संपूर्ण हवन / यज्ञ</option>
+                    </select>
+                </div>
+                <div class="checklist-grid">
+                    <div class="checklist-box">
+                        <h3><i class="fas fa-box-open"></i> हम लाएंगे (सामग्री किट में शामिल)</h3>
+                        <ul id="kitItemsList" class="checklist-ul"></ul>
+                    </div>
+                    <div class="checklist-box">
+                        <h3><i class="fas fa-home"></i> आपको घर पर रखना है (ताज़ा सामान)</h3>
+                        <ul id="homeItemsList" class="checklist-ul"></ul>
+                    </div>
+                </div>
+                <button class="book-btn shimmer" style="margin-top: 1.5rem;" onclick="shareChecklistWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> घर के सामान की लिस्ट WhatsApp पर भेजें
+                </button>
+            </div>
+
+            <!-- 2. TRANSPARENT BUDGET CALCULATOR -->
+            <div id="tab-budget" class="tool-panel">
+                <h2 class="tool-heading">2. पारदर्शी पूजा बजट कैलकुलेटर (Zero Hidden Cost)</h2>
+                <div class="tool-form-grid">
+                    <div>
+                        <label>पूजा का प्रकार</label>
+                        <select id="calcPuja" class="tool-input" onchange="calculateBudget()">
+                            <option value="2100">सत्यनारायण कथा (₹ 2,100)</option>
+                            <option value="3100">गृह प्रवेश पूजा (₹ 3,100)</option>
+                            <option value="2500">रुद्राभिषेक (₹ 2,500)</option>
+                            <option value="5100">नवग्रह शांति एवं हवन (₹ 5,100)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>पंडित जी की संख्या</label>
+                        <select id="calcPandits" class="tool-input" onchange="calculateBudget()">
+                            <option value="1">1 पंडित जी</option>
+                            <option value="2">2 पंडित जी (+₹ 1,500)</option>
+                            <option value="5">5 पंडित जी (+₹ 6,000)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>पूजा सामग्री किट चाहिए?</label>
+                        <select id="calcSamagri" class="tool-input" onchange="calculateBudget()">
+                            <option value="1100">हाँ, संपूर्ण शुद्ध किट (+₹ 1,100)</option>
+                            <option value="0">नहीं, सामग्री हम खुद लाएंगे (₹ 0)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="budget-result-box">
+                    <p>अनुमानित कुल राशि (Fixed Price):</p>
+                    <div class="budget-total" id="budgetTotalDisplay">₹ 3,200</div>
+                    <small style="color: #a8e6cf;"><i class="fas fa-shield-alt"></i> इसके अलावा ₹1 भी अतिरिक्त या छिपा हुआ शुल्क नहीं।</small>
+                    <div style="margin-top: 1rem;">
+                        <button class="book-btn shimmer" onclick="bookCalculatedPuja()">
+                            <i class="fab fa-whatsapp"></i> इसी बजट में बुकिंग कन्फर्म करें
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. MERA SANKALP GENERATOR -->
+            <div id="tab-sankalp" class="tool-panel">
+                <h2 class="tool-heading">3. मेरा संकल्प कार्ड (गोत्र व नाम हेल्पर)</h2>
+                <div class="tool-form-grid">
+                    <div>
+                        <label>यजमान का नाम</label>
+                        <input type="text" id="sankalpName" class="tool-input" placeholder="जैसे: संतोष कुमार">
+                    </div>
+                    <div>
+                        <label>आपका शहर</label>
+                        <input type="text" id="sankalpCity" class="tool-input" placeholder="जैसे: हैदराबाद">
+                    </div>
+                    <div>
+                        <label>गोत्र (यदि नहीं पता तो खाली छोड़ें)</label>
+                        <input type="text" id="sankalpGotra" class="tool-input" placeholder="जैसे: भारद्वाज या खाली छोड़ें">
+                    </div>
+                    <div>
+                        <label>पूजा का नाम</label>
+                        <input type="text" id="sankalpPuja" class="tool-input" placeholder="जैसे: गृह प्रवेश">
+                    </div>
+                </div>
+                <button class="book-btn shimmer" style="margin-top: 1rem;" onclick="generateSankalp()">
+                    <i class="fas fa-magic"></i> संकल्प कार्ड बनाएं
+                </button>
+                <div id="sankalpCardResult" class="sankalp-card" style="display: none;"></div>
+            </div>
+
+            <!-- 4. LIVE PUJA COMPANION -->
+            <div id="tab-companion" class="tool-panel">
+                <h2 class="tool-heading">4. लाइव पूजा गाइड (पूजा के दौरान सरल अर्थ समझें)</h2>
+                <div class="tool-control-row">
+                    <label for="companionSelect">पूजा चुनें:</label>
+                    <select id="companionSelect" class="tool-input" onchange="renderCompanion()">
+                        <option value="grihapravesh">गृह प्रवेश के मुख्य चरण</option>
+                        <option value="satyanarayan">सत्यनारायण पूजा के मुख्य चरण</option>
+                    </select>
+                </div>
+                <div id="companionSteps" class="companion-list"></div>
+            </div>
+
+            <!-- 5. PANDITJI 15-SECOND AUDIO SAMPLE -->
+            <div id="tab-audio" class="tool-panel">
+                <h2 class="tool-heading">5. प्रमाणित विद्वानों का मंत्र उच्चारण सुनें</h2>
+                <p style="margin-bottom: 1.5rem; opacity: 0.85;">बुकिंग से पहले हमारे गुरुकुल एवं संस्कृत विश्वविद्यालय से शिक्षित पंडितों का शुद्ध वैदिक उच्चारण सुनें।</p>
+                <div class="audio-grid">
+                    <div class="audio-card">
+                        <span class="puja-tag">यजुर्वेद आचार्य • काशी</span>
+                        <h3>पं. राघवेन्द्र शास्त्री</h3>
+                        <p>12+ वर्ष अनुभव | गृह प्रवेश, रुद्राभिषेक</p>
+                        <!-- अपनी ऑडियो फाइल audio/mantra1.mp3 में रखें -->
+                        <audio controls style="width: 100%; margin-top: 10px;">
+                            <source src="audio/mantra1.mp3" type="audio/mpeg">
+                            आपका ब्राउज़र ऑडियो सपोर्ट नहीं करता।
+                        </audio>
+                    </div>
+                    <div class="audio-card">
+                        <span class="puja-tag">ज्योतिष एवं कर्मकांड • हरिद्वार</span>
+                        <h3>पं. विवेकानन्द मिश्रा</h3>
+                        <p>9+ वर्ष अनुभव | हवन, नवग्रह शांति, विवाह</p>
+                        <audio controls style="width: 100%; margin-top: 10px;">
+                            <source src="audio/mantra2.mp3" type="audio/mpeg">
+                            आपका ब्राउज़र ऑडियो सपोर्ट नहीं करता।
+                        </audio>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. SHASTRA-SAMMATA PRACTICAL Q&A -->
+            <div id="tab-qa" class="tool-panel">
+                <h2 class="tool-heading">6. आम सवाल, शास्त्र का सीधा जवाब (बिना डर के)</h2>
+                <input type="text" id="qaSearch" class="tool-input" placeholder="सवाल खोजें (जैसे: मंदिर, खंडित मूर्ति, गोत्र)..." oninput="renderQA()" style="margin-bottom: 1.2rem;">
+                <div id="qaList" class="qa-list"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // --- Tab Switching ---
+        function openToolTab(tabId, btnEl) {
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tool-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btnEl.classList.add('active');
+        }
+
+        // --- 1. Checklist Data & Logic ---
+        const CHECKLIST_DATA = {
+            grihapravesh: {
+                kit: ["तांबे का कलश", "रोली, मोली, हल्दी, अक्षत", "हवन सामग्री व समिधा", "नवग्रह वस्त्र व सुपारी", "गंगाजल व कपूर"],
+                home: ["ताज़ा दूध (उबालने हेतु)", "आम के पत्ते (तोरण के लिए)", "ताज़े फूल और 2 माला", "5 प्रकार के फल व मिठाई", "लकड़ी की चौकी व 2 आसन"]
+            },
+            satyanarayan: {
+                kit: ["कथा पुस्तक", "पीला वस्त्र व जनेऊ", "शहद, घी, इत्र, धूप", "सुपारी, लौंग, इलायची", "रोली, चंदन, कुमकुम"],
+                home: ["कच्चा दूध, दही, तुलसी दल (पंचामृत हेतु)", "आटे की पंजीरी / सूजी का हलवा", "केले के पत्ते या ताज़े फल", "ताज़े फूल व दीपक", "लोटा और थाली"]
+            },
+            hawan: {
+                kit: ["108 जड़ी-बूटी हवन सामग्री", "शुद्ध देसी घी", "जौ, काले तिल, गूगल", "नवग्रह समिधा व गौ-कंडे", "कपूर व माचिस"],
+                home: ["हवन कुंड (यदि घर में हो)", "ताज़े फूल व फल", "जल का लोटा व आचमनी", "बैठने के लिए आसन", "प्रसाद हेतु मिठाई"]
+            }
+        };
+
+        function renderChecklist() {
+            const key = document.getElementById('checklistPujaSelect').value;
+            const data = CHECKLIST_DATA[key];
+            document.getElementById('kitItemsList').innerHTML = data.kit.map(item => `<li><i class="fas fa-check-circle" style="color:#4cd137;"></i> ${item}</li>`).join('');
+            document.getElementById('homeItemsList').innerHTML = data.home.map((item, i) => `
+                <li><label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="homechk_${i}"> <span>${item}</span>
+                </label></li>`).join('');
+        }
+
+        function shareChecklistWhatsApp() {
+            const sel = document.getElementById('checklistPujaSelect');
+            const pujaName = sel.options[sel.selectedIndex].text;
+            const items = CHECKLIST_DATA[sel.value].home.map((it, i) => `${i + 1}. ${it}`).join('\n');
+            const msg = `नमस्ते! *${pujaName}* के लिए घर पर ये ताज़ा सामान लाना है:\n\n${items}\n\n(बाकी पूजा सामग्री Panditji Seva की किट में आएगी)`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // --- 2. Budget Calculator ---
+        function calculateBudget() {
+            const base = parseInt(document.getElementById('calcPuja').value, 10);
+            const pandits = parseInt(document.getElementById('calcPandits').value, 10);
+            const samagri = parseInt(document.getElementById('calcSamagri').value, 10);
+            const extraPanditCost = pandits === 2 ? 1500 : (pandits === 5 ? 6000 : 0);
+            const total = base + extraPanditCost + samagri;
+            document.getElementById('budgetTotalDisplay').textContent = '₹ ' + total.toLocaleString('en-IN');
+            return total;
+        }
+
+        function bookCalculatedPuja() {
+            const pujaEl = document.getElementById('calcPuja');
+            const pujaText = pujaEl.options[pujaEl.selectedIndex].text;
+            const pandits = document.getElementById('calcPandits').value;
+            const samagriEl = document.getElementById('calcSamagri');
+            const samagriText = samagriEl.value === "0" ? "नहीं" : "हाँ";
+            const total = calculateBudget();
+            const msg = `नमस्ते! मुझे पूजा बुक करनी है:\n• पूजा: ${pujaText}\n• पंडित जी: ${pandits}\n• सामग्री किट: ${samagriText}\n• कुल बजट: ₹ ${total.toLocaleString('en-IN')}`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // --- 3. Sankalp Generator ---
+        function generateSankalp() {
+            const name = document.getElementById('sankalpName').value.trim() || "यजमान";
+            const city = document.getElementById('sankalpCity').value.trim() || "भारतवर्ष";
+            let gotra = document.getElementById('sankalpGotra').value.trim();
+            const puja = document.getElementById('sankalpPuja').value.trim() || "वैदिक पूजन";
+
+            let gotraNote = "";
+            if (!gotra) {
+                gotra = "कश्यप गोत्र";
+                gotraNote = `<p style="font-size:0.85rem; color:#FDCB6E; margin-top:8px;">*शास्त्र नियम: यदि अपना गोत्र ज्ञात न हो, तो महर्षि कश्यप (कश्यप गोत्र) का उच्चारण करना सर्वमान्य है।</p>`;
+            }
+
+            const box = document.getElementById('sankalpCardResult');
+            box.style.display = 'block';
+            box.innerHTML = `
+                <h3 style="color:#FDCB6E; margin-bottom:10px;"><i class="fas fa-om"></i> आपका पूजा संकल्प</h3>
+                <p><strong>स्थान:</strong> ${city} क्षेत्रे</p>
+                <p><strong>गोत्र:</strong> ${gotra} उत्पन्नः</p>
+                <p><strong>नाम:</strong> अहं <strong>${name}</strong> सपरिवारः</p>
+                <p><strong>उद्देश्य:</strong> मम आत्मनः श्रुति-स्मृति-पुराणोक्त फलप्राप्तये <strong>${puja}</strong> कर्म करिष्ये।</p>
+                ${gotraNote}
+            `;
+        }
+
+        // --- 4. Live Puja Companion ---
+        const COMPANION_DATA = {
+            grihapravesh: [
+                { step: "1. द्वार पूजन एवं कलश प्रवेश", meaning: "घर के मुख्य द्वार पर मंगल चिह्न बनाकर सकारात्मक ऊर्जा और समृद्धि का स्वागत किया जाता है।" },
+                { step: "2. गणेश एवं गौरी पूजन", meaning: "नए घर में किसी भी बाधा को दूर करने और शुभ शुरुआत के लिए प्रथम पूज्य गणेश जी का आह्वान होता है।" },
+                { step: "3. वास्तु एवं नवग्रह शांति", meaning: "घर की सभी दिशाओं और ग्रहों के संतुलन के लिए प्रार्थना की जाती है ताकि परिवार में शांति बनी रहे।" },
+                { step: "4. हवन एवं पूर्णाहुति", meaning: "औषधीय जड़ी-बूटियों की आहुति से घर का वातावरण शुद्ध और कीटाणु-मुक्त होता है।" }
+            ],
+            satyanarayan: [
+                { step: "1. संकल्प एवं कलश स्थापना", meaning: "सत्य और धर्म के मार्ग पर चलने का संकल्प लेकर कलश में सभी तीर्थों का आह्वान किया जाता है।" },
+                { step: "2. श्री विष्णु पूजन", meaning: "भगवान सत्यनारायण को पंचामृत, तुलसी और पुष्प अर्पित कर कृतज्ञता व्यक्त की जाती है।" },
+                { step: "3. पाँच अध्यायों की कथा", meaning: "ये कथाएँ सिखाती हैं कि सत्य का पालन, विनम्रता और प्रसाद का सम्मान जीवन में सुख लाता है।" },
+                { step: "4. आरती एवं प्रसाद वितरण", meaning: "सबके साथ मिलकर प्रसाद ग्रहण करने से परिवार और समाज में प्रेम बढ़ता है।" }
+            ]
+        };
+
+        function renderCompanion() {
+            const key = document.getElementById('companionSelect').value;
+            const list = COMPANION_DATA[key];
+            document.getElementById('companionSteps').innerHTML = list.map(item => `
+                <div class="companion-item">
+                    <h4>${item.step}</h4>
+                    <p>${item.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- 6. Shastra Q&A ---
+        const QA_DATA = [
+            { q: "यदि अपना गोत्र न पता हो तो पूजा में क्या बोलें?", a: "शास्त्रों के अनुसार यदि गोत्र ज्ञात न हो तो 'कश्यप गोत्र' बोलना चाहिए, क्योंकि कश्यप ऋषि को समस्त जीवों का आदि पिता माना गया है।" },
+            { q: "घर में मंदिर किस दिशा में होना चाहिए?", a: "ईशान कोण (उत्तर-पूर्व / North-East) सबसे उत्तम है। यदि स्थान न हो तो पूर्व या उत्तर दिशा की ओर मुख करके पूजा की जा सकती है।" },
+            { q: "खंडित (टूटी हुई) मूर्ति का क्या करें?", a: "बिना किसी डर के, खंडित मूर्ति को सम्मानपूर्वक किसी पवित्र नदी में प्रवाहित कर दें या किसी पीपल/बेल के पेड़ के नीचे स्वच्छ स्थान पर रख दें।" },
+            { q: "क्या पूजा में महंगे रत्न या बड़े उपाय ज़रूरी होते हैं?", a: "बिल्कुल नहीं। शास्त्रों में शुद्ध भाव, नियमित प्रार्थना और सात्विक आचरण को ही सबसे बड़ा उपाय माना गया है।" }
+        ];
+
+        function renderQA() {
+            const qText = (document.getElementById('qaSearch').value || "").toLowerCase();
+            const filtered = QA_DATA.filter(item => item.q.toLowerCase().includes(qText) || item.a.toLowerCase().includes(qText));
+            document.getElementById('qaList').innerHTML = filtered.map(item => `
+                <div class="qa-card">
+                    <h4><i class="fas fa-lightbulb" style="color:#FDCB6E;"></i> ${item.q}</h4>
+                    <p>${item.a}</p>
+                </div>
+            `).join('') || `<p style="opacity:0.7;">कोई मिलता-जुलता सवाल नहीं मिला।</p>`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderChecklist();
+            calculateBudget();
+            renderCompanion();
+            renderQA();
+        });
+    </script>
+</body>
+</html>
