@@ -110,28 +110,81 @@
 
             <!-- 3. MERA SANKALP GENERATOR -->
             <div id="tab-sankalp" class="tool-panel">
-                <h2 class="tool-heading">3. मेरा संकल्प कार्ड (गोत्र व नाम हेल्पर)</h2>
+                <h2 class="tool-heading">3. मेरा संकल्प कार्ड (सभी विवरण बॉक्स)</h2>
+                <p style="margin-bottom: 1.2rem; opacity: 0.85;">जो विवरण ज्ञात हो वह भरें; बाकी बॉक्स खाली छोड़ दें तो वहाँ <code>________</code> ही रहेगा।</p>
+
                 <div class="tool-form-grid">
                     <div>
                         <label>यजमान का नाम</label>
                         <input type="text" id="sankalpName" class="tool-input" placeholder="जैसे: ओम् कुमार">
                     </div>
                     <div>
-                        <label>आपका शहर</label>
-                        <input type="text" id="sankalpCity" class="tool-input" placeholder="जैसे: हैदराबाद">
-                    </div>
-                    <div>
-                        <label>गोत्र (यदि नहीं पता तो खाली छोड़ें)</label>
+                        <label>गोत्र (खाली छोड़ने पर कश्यप गोत्र)</label>
                         <input type="text" id="sankalpGotra" class="tool-input" placeholder="जैसे: भारद्वाज या खाली छोड़ें">
                     </div>
                     <div>
-                        <label>पूजा का नाम</label>
+                        <label>पूजा / यज्ञ / पाठ / कथा</label>
                         <input type="text" id="sankalpPuja" class="tool-input" placeholder="जैसे: गृह प्रवेश">
                     </div>
+                    <div>
+                        <label>नगर / शहर (________ नगरे)</label>
+                        <input type="text" id="sankalpCity" class="tool-input" placeholder="जैसे: हैदराबाद">
+                    </div>
+                    <div>
+                        <label>स्थान / क्षेत्र / मोहल्ला (________ स्थाने)</label>
+                        <input type="text" id="sankalpPlace" class="tool-input" placeholder="जैसे: कोंडापुर">
+                    </div>
+                    <div>
+                        <label>संवत्सर (________ नाम संवत्सरे)</label>
+                        <input type="text" id="sankalpSamvatsara" class="tool-input" placeholder="जैसे: सिद्धार्थ / पिंगल">
+                    </div>
+                    <div>
+                        <label>अयन (________ अयने)</label>
+                        <input type="text" id="sankalpAyana" class="tool-input" placeholder="जैसे: उत्तरायण / दक्षिणायन">
+                    </div>
+                    <div>
+                        <label>ऋतु (________ ऋतौ)</label>
+                        <input type="text" id="sankalpRitu" class="tool-input" placeholder="जैसे: हेमन्त / शिशिर / वसन्त">
+                    </div>
+                    <div>
+                        <label>मास (________ मासे)</label>
+                        <input type="text" id="sankalpMasa" class="tool-input" placeholder="जैसे: मार्गशीर्ष / पौष">
+                    </div>
+                    <div>
+                        <label>पक्ष (________ पक्षे)</label>
+                        <input type="text" id="sankalpPaksha" class="tool-input" placeholder="जैसे: शुक्ल / कृष्ण">
+                    </div>
+                    <div>
+                        <label>तिथि (________ तिथौ)</label>
+                        <input type="text" id="sankalpTithi" class="tool-input" placeholder="जैसे: पंचमी / एकादशी">
+                    </div>
+                    <div>
+                        <label>वार (________ वासरे)</label>
+                        <input type="text" id="sankalpVasara" class="tool-input" placeholder="जैसे: बुध / गुरु / शुक्र">
+                    </div>
+                    <div>
+                        <label>नक्षत्र (________ नक्षत्रे)</label>
+                        <input type="text" id="sankalpNakshatra" class="tool-input" placeholder="जैसे: रोहिणी / पुष्य">
+                    </div>
+                    <div>
+                        <label>योग (________ योगे)</label>
+                        <input type="text" id="sankalpYoga" class="tool-input" placeholder="जैसे: प्रीति / आयुष्मान">
+                    </div>
+                    <div>
+                        <label>करण (________ करणे)</label>
+                        <input type="text" id="sankalpKarana" class="tool-input" placeholder="जैसे: बव / बालव">
+                    </div>
                 </div>
-                <button class="book-btn shimmer" style="margin-top: 1rem;" onclick="generateSankalp()">
-                    <i class="fas fa-magic"></i> संकल्प कार्ड बनाएं
-                </button>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.2rem;">
+                    <button type="button" class="book-btn shimmer" onclick="generateSankalp()">
+                        <i class="fas fa-magic"></i> संकल्प कार्ड बनाएं
+                    </button>
+                    <button type="button" class="tool-tab" onclick="clearSankalpFields()">
+                        <i class="fas fa-eraser"></i> सभी बॉक्स साफ़ करें
+                    </button>
+                </div>
+
                 <div id="sankalpCardResult" class="sankalp-card" style="display: none;"></div>
             </div>
 
@@ -252,37 +305,92 @@
         }
 
         // --- 3. Sankalp Generator ---
-function generateSankalp() {
-    const name = document.getElementById('sankalpName').value.trim() || "यजमान";
-    const city = document.getElementById('sankalpCity').value.trim();
-    let gotra = document.getElementById('sankalpGotra').value.trim();
-    const puja = document.getElementById('sankalpPuja').value.trim() || "वैदिक";
+        function fillSankalpField(id, fallbackBlank) {
+            const el = document.getElementById(id);
+            const val = el ? el.value.trim() : "";
+            return val ? `<strong>${val}</strong>` : fallbackBlank;
+        }
 
-    let gotraNote = "";
-    let gotraDisplay = gotra;
+        function generateSankalp() {
+            const name = document.getElementById('sankalpName').value.trim() || "यजमान";
+            const gotraInput = document.getElementById('sankalpGotra').value.trim();
+            const puja = fillSankalpField('sankalpPuja', "________");
 
-    if (!gotra) {
-        gotraDisplay = "कश्यप";
-        gotraNote = `<p style="font-size:0.85rem; color:#FDCB6E; margin-top:10px;">*शास्त्र नियम: यदि अपना गोत्र ज्ञात न हो, तो महर्षि कश्यप (कश्यप गोत्र) का उच्चारण करना सर्वमान्य है।</p>`;
-    }
+            const city = fillSankalpField('sankalpCity', "________");
+            const place = fillSankalpField('sankalpPlace', "________");
+            const samvatsara = fillSankalpField('sankalpSamvatsara', "________");
+            const ayana = fillSankalpField('sankalpAyana', "________");
+            const ritu = fillSankalpField('sankalpRitu', "________");
+            const masa = fillSankalpField('sankalpMasa', "________");
+            const paksha = fillSankalpField('sankalpPaksha', "________");
+            const tithi = fillSankalpField('sankalpTithi', "________");
+            const vasara = fillSankalpField('sankalpVasara', "________");
+            const nakshatra = fillSankalpField('sankalpNakshatra', "________");
+            const yoga = fillSankalpField('sankalpYoga', "________");
+            const karana = fillSankalpField('sankalpKarana', "________");
 
-    const nagarText = city ? `<strong>${city}</strong> नगरे` : `________ नगरे`;
+            let gotraNote = "";
+            let gotraDisplay = `<strong>${gotraInput}</strong>`;
 
-    const box = document.getElementById('sankalpCardResult');
-    box.style.display = 'block';
-    box.innerHTML = `
-        <h3 style="color:#FDCB6E; margin-bottom:12px;"><i class="fas fa-om"></i> आपका पूजा संकल्प</h3>
-        <div style="line-height: 1.9; font-size: 1rem;">
-            <p>
-                ॐ तत्सत् श्रीब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे जम्बूद्वीपे भारतवर्षे भरतखण्डे आर्यावर्तैकदेशान्तर्गते पुण्यप्रदेशे ${nagarText} ________ स्थाने प्रवर्तमानस्याद्यब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे ________ नाम संवत्सरे ________ अयने ________ ऋतौ ________ मासे ________ पक्षे ________ तिथौ ________ वासरे ________ नक्षत्रे ________ योगे ________ करणे एवं गुणविशेषणविशिष्टायां शुभपुण्यतिथौ।
-            </p>
-            <p style="margin-top: 10px;">
-                <strong>${gotraDisplay}</strong> गोत्रोत्पन्नः अहं <strong>${name}</strong> सपरिवारः मम आत्मनः श्रुतिस्मृतिपुराणोक्तफलप्राप्त्यर्थं सकलपापक्षयपूर्वकं सर्वारिष्टनिवारणार्थम्, आयुरारोग्यैश्वर्याभिवृद्ध्यर्थं, धर्मार्थकाममोक्षचतुर्विधपुरुषार्थसिद्ध्यर्थं, श्रीपरमेश्वरप्रीत्यर्थं, श्रीसाम्बसदाशिवप्रीत्यर्थं <strong>${puja}</strong> पूजा/यज्ञ/पाठ/कथा करिष्ये।
-            </p>
-        </div>
-        ${gotraNote}
-    `;
-}
+            if (!gotraInput) {
+                gotraDisplay = "<strong>कश्यप</strong>";
+                gotraNote = `<p style="font-size:0.85rem; color:#FDCB6E; margin-top:10px;">*शास्त्र नियम: यदि अपना गोत्र ज्ञात न हो, तो महर्षि कश्यप (कश्यप गोत्र) का उच्चारण करना सर्वमान्य है।</p>`;
+            }
+
+            const box = document.getElementById('sankalpCardResult');
+            box.style.display = 'block';
+            box.innerHTML = `
+                <h3 style="color:#FDCB6E; margin-bottom:12px;"><i class="fas fa-om"></i> आपका पूजा संकल्प</h3>
+                <div id="sankalpFullText" style="line-height: 1.9; font-size: 1rem;">
+                    <p>
+                        ॐ तत्सत् श्रीब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे जम्बूद्वीपे भारतवर्षे भरतखण्डे आर्यावर्तैकदेशान्तर्गते पुण्यप्रदेशे ${city} नगरे ${place} स्थाने प्रवर्तमानस्याद्यब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे ${samvatsara} नाम संवत्सरे ${ayana} अयने ${ritu} ऋतौ ${masa} मासे ${paksha} पक्षे ${tithi} तिथौ ${vasara} वासरे ${nakshatra} नक्षत्रे ${yoga} योगे ${karana} करणे एवं गुणविशेषणविशिष्टायां शुभपुण्यतिथौ।
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ${gotraDisplay} गोत्रोत्पन्नः अहं <strong>${name}</strong> सपरिवारः मम आत्मनः श्रुतिस्मृतिपुराणोक्तफलप्राप्त्यर्थं सकलपापक्षयपूर्वकं सर्वारिष्टनिवारणार्थम्, आयुरारोग्यैश्वर्याभिवृद्ध्यर्थं, धर्मार्थकाममोक्षचतुर्विधपुरुषार्थसिद्ध्यर्थं, श्रीपरमेश्वरप्रीत्यर्थं, श्रीसाम्बसदाशिवप्रीत्यर्थं ${puja} पूजा/यज्ञ/पाठ/कथा करिष्ये।
+                    </p>
+                </div>
+                ${gotraNote}
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:1rem;">
+                    <button type="button" class="tool-tab" onclick="copySankalpText()"><i class="fas fa-copy"></i> पाठ कॉपी करें</button>
+                    <button type="button" class="book-btn shimmer" onclick="shareSankalpWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp पर भेजें</button>
+                </div>
+            `;
+        }
+
+        function clearSankalpFields() {
+            [
+                'sankalpName', 'sankalpGotra', 'sankalpPuja', 'sankalpCity', 'sankalpPlace',
+                'sankalpSamvatsara', 'sankalpAyana', 'sankalpRitu', 'sankalpMasa', 'sankalpPaksha',
+                'sankalpTithi', 'sankalpVasara', 'sankalpNakshatra', 'sankalpYoga', 'sankalpKarana'
+            ].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            const box = document.getElementById('sankalpCardResult');
+            if (box) {
+                box.style.display = 'none';
+                box.innerHTML = "";
+            }
+        }
+
+        function getPlainSankalpText() {
+            const el = document.getElementById('sankalpFullText');
+            return el ? el.innerText.trim() : "";
+        }
+
+        function copySankalpText() {
+            const text = getPlainSankalpText();
+            if (!text) return;
+            navigator.clipboard?.writeText(text).then(() => {
+                alert("संकल्प पाठ कॉपी हो गया है।");
+            });
+        }
+
+        function shareSankalpWhatsApp() {
+            const text = getPlainSankalpText();
+            if (!text) return;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
 
         // --- 4. Live Puja Companion ---
         const COMPANION_DATA = {
