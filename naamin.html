@@ -3,10 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>नामिन् सेवा | Panditji Seva</title>
+    <title>नामिन् (Naamin) | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .naamin-cta-card {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 2.6rem 2.2rem;
+            border-radius: 26px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.16), rgba(138, 43, 226, 0.16));
+            border: 1px solid rgba(253, 203, 110, 0.45);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(16px);
+        }
+
+        .naamin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(253, 203, 110, 0.16);
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            color: #FDCB6E;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .naamin-url-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1.2rem 0 1.8rem;
+            padding: 12px 22px;
+            border-radius: 14px;
+            background: rgba(15, 10, 26, 0.85);
+            border: 1px dashed rgba(253, 203, 110, 0.65);
+            color: #FDCB6E;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .naamin-url-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(253, 203, 110, 0.2);
+        }
+
+        .naamin-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .naamin-main-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e, #FDCB6E);
+            color: #140d1f;
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(255, 107, 53, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .naamin-main-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 34px rgba(255, 107, 53, 0.55);
+        }
+
+        .naamin-quick-select {
+            padding: 0.95rem 1.2rem;
+            border-radius: 50px;
+            background: rgba(20, 15, 32, 0.9);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -22,28 +107,42 @@
         </div>
     </nav>
 
-    <section class="hero section" style="min-height: 60vh; padding-top: 150px;">
+    <section class="hero section" style="min-height: 62vh; padding-top: 145px;">
         <div class="container text-center">
-            <div class="section-header">
-                <h1 class="section-title" style="font-size: 4rem;">नामिन् <span style="color: var(--accent)">(Naamin)</span> सेवा</h1>
-                <p class="section-subtitle">वैदिक ज्योतिष और आधुनिकता का संगम। अपने नवजात शिशु के लिए नक्षत्र और राशि के अनुसार सबसे उत्तम, अर्थपूर्ण और प्रभावशाली संस्कृत नाम खोजें।</p>
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h1 class="section-title" style="font-size: 3.6rem;">नामिन् <span style="color: var(--accent)">(Naamin)</span> सेवा</h1>
+                <p class="section-subtitle">वैदिक ज्योतिष, संस्कृत अर्थ और आधुनिक सौंदर्य के साथ शिशु व ब्रांड नामकरण का संपूर्ण प्लेटफ़ॉर्म।</p>
             </div>
-            
-            <div class="booking-card" style="max-width: 800px; padding: 3rem;">
-                <form class="form-row" style="margin-bottom: 0;">
-                    <div class="form-group">
-                        <i class="fas fa-font"></i>
-                        <select required>
-                            <option value="">नक्षत्र/राशि का अक्षर चुनें (उदा: च, छ, ज)</option>
-                            <option>अ, आ, इ, ई (कृत्तिका)</option>
-                            <option>च, छ, ज, झ (पुष्य)</option>
-                            <option>क, ख, ग, घ (मृगशिरा)</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="book-btn shimmer" style="width: auto; padding: 1.2rem 2rem;">
-                        <i class="fas fa-search"></i> नाम खोजें
-                    </button>
-                </form>
+
+            <div class="naamin-cta-card">
+                <div class="naamin-badge">
+                    <i class="fas fa-sparkles"></i> आधिकारिक नामकरण प्लेटफ़ॉर्म
+                </div>
+
+                <h2 style="font-size: 1.8rem; margin-bottom: 0.4rem;">सीधे Naamin वेबसाइट पर जाएं</h2>
+                <p style="opacity: 0.88; font-size: 1rem;">1 लाख+ अर्थपूर्ण नाम, नक्षत्र-राशि चयन और विशेष नामकरण अनुभव के लिए नीचे लिंक पर क्लिक करें।</p>
+
+                <div>
+                    <a href="https://naamin.com" target="_blank" rel="noopener noreferrer" class="naamin-url-pill">
+                        <i class="fas fa-globe"></i>
+                        <span>https://naamin.com</span>
+                        <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.95rem;"></i>
+                    </a>
+                </div>
+
+                <div class="naamin-action-row">
+                    <a id="naaminDirectLink" href="https://naamin.com" target="_blank" rel="noopener noreferrer" class="naamin-main-btn shimmer">
+                        <i class="fas fa-external-link-alt"></i> Naamin खोलें
+                    </a>
+
+                    <select id="naaminLetterFilter" class="naamin-quick-select" onchange="updateNaaminLink()">
+                        <option value="">अक्षर चुनें (वैकल्पिक)</option>
+                        <option value="a">अ / आ / इ / ई (कृत्तिका)</option>
+                        <option value="ch">च / छ / ज / झ (पुष्य)</option>
+                        <option value="k">क / ख / ग / घ (मृगशिरा)</option>
+                        <option value="s">स / श / ष (शतभिषा)</option>
+                    </select>
+                </div>
             </div>
         </div>
     </section>
@@ -71,5 +170,19 @@
     </section>
 
     <script src="script.js"></script>
+    <script>
+        function updateNaaminLink() {
+            const letter = document.getElementById("naaminLetterFilter").value;
+            const baseUrl = "https://naamin.com";
+            const finalUrl = letter ? `${baseUrl}/?letter=${encodeURIComponent(letter)}` : baseUrl;
+
+            const mainBtn = document.getElementById("naaminDirectLink");
+            const urlPill = document.querySelector(".naamin-url-pill");
+
+            mainBtn.href = finalUrl;
+            urlPill.href = finalUrl;
+            urlPill.querySelector("span").textContent = finalUrl.replace("https://", "");
+        }
+    </script>
 </body>
 </html>
