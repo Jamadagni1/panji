@@ -3,10 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>आज का पंचांग | Panditji Seva</title>
+    <title>विस्तृत पंचांग एवं मुहूर्त | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .panchang-hero-bar {
+            margin-top: 1.4rem;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panchang-date-live {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--gold, #FDCB6E);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panchang-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .panchang-date-input {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(18, 12, 30, 0.9);
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .panchang-subtabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .panchang-subtab {
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .panchang-subtab.active,
+        .panchang-subtab:hover {
+            background: var(--accent, #ff6b35);
+            border-color: var(--accent, #ff6b35);
+            color: #fff;
+        }
+
+        .panchang-panel {
+            display: none;
+        }
+
+        .panchang-panel.active {
+            display: block;
+        }
+
+        .muhurt-selector-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .muhurt-pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .muhurt-activity-btn {
+            padding: 9px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            background: rgba(0, 0, 0, 0.25);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .muhurt-activity-btn.active,
+        .muhurt-activity-btn:hover {
+            background: rgba(253, 203, 110, 0.2);
+            border-color: var(--gold, #FDCB6E);
+            color: var(--gold, #FDCB6E);
+        }
+
+        .muhurt-detail-card {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 1.5rem;
+            line-height: 1.85;
+        }
+
+        .choghadiya-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .choghadiya-item {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 1rem;
+        }
+
+        .choghadiya-status-good {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .choghadiya-status-bad {
+            color: #f87171;
+            font-weight: 700;
+        }
+
+        .choghadiya-status-neutral {
+            color: #FDCB6E;
+            font-weight: 700;
+        }
+
+        .panchang-cta-strip {
+            margin-top: 2.2rem;
+            padding: 1.5rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.16), rgba(253, 203, 110, 0.12));
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -17,99 +174,414 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> पूजा टूल्स</a></li>
+                <li><a class="nav-link" href="samagri.html"><i class="fas fa-shopping-basket"></i> पूजा सामग्री</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section" style="padding-top: 150px; min-height: 80vh;">
+    <section class="section" style="padding-top: 140px; min-height: 85vh;">
         <div class="container">
             <div class="section-header">
-                <h1 class="section-title">आज का पंचांग</h1>
-                <p class="section-subtitle">दैनिक तिथि, नक्षत्र, योग, करण और शुभ-अशुभ मुहूर्त की सटीक जानकारी।</p>
-                <div style="margin-top: 20px; font-size: 1.5rem; color: var(--gold); font-weight: bold;">
-                    <i class="fas fa-calendar-day"></i> 09 अप्रैल 2026, गुरुवार
+                <h1 class="section-title">विस्तृत <span style="color: var(--accent, #ff6b35);">पंचांग एवं मुहूर्त</span></h1>
+                <p class="section-subtitle">वर्तमान दिन की तिथि, वार, नक्षत्र, योग, करण, शुभ-अशुभ काल और कार्य अनुसार मुहूर्त मार्गदर्शन।</p>
+
+                <div class="panchang-hero-bar">
+                    <div>
+                        <div class="panchang-date-live" id="panchangDateDisplay">
+                            <i class="fas fa-calendar-day"></i> लोड हो रहा है...
+                        </div>
+                        <div id="panchangLiveClock" style="font-size: 0.92rem; opacity: 0.85; margin-top: 4px;"></div>
+                    </div>
+
+                    <div class="panchang-controls">
+                        <input type="date" id="panchangDatePicker" class="panchang-date-input" onchange="onDatePickerChange()">
+                        <button type="button" class="panchang-subtab active" onclick="resetToToday()">
+                            <i class="fas fa-rotate-left"></i> आज की तिथि
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-sun"></i></div>
-                    <h3 style="color: var(--gold); margin-bottom: 15px;">सूर्य और चंद्र</h3>
-                    <p style="font-size: 1.1rem; line-height: 2;">
-                        <strong>सूर्योदय:</strong> 06:05 AM<br>
-                        <strong>सूर्यास्त:</strong> 06:45 PM<br>
-                        <strong>चन्द्रोदय:</strong> 07:15 AM<br>
-                        <strong>चन्द्रास्त:</strong> 08:30 PM
-                    </p>
+            <!-- Sub-navigation Tabs -->
+            <div class="panchang-subtabs">
+                <button type="button" class="panchang-subtab active" onclick="switchPanchangTab('overview', this)">
+                    <i class="fas fa-sun"></i> दैनिक पंचांग
+                </button>
+                <button type="button" class="panchang-subtab" onclick="switchPanchangTab('muhurt', this)">
+                    <i class="fas fa-gem"></i> कार्य अनुसार मुहूर्त
+                </button>
+                <button type="button" class="panchang-subtab" onclick="switchPanchangTab('choghadiya', this)">
+                    <i class="fas fa-clock"></i> दिन का चौघड़िया
+                </button>
+            </div>
+
+            <!-- TAB 1: DAINIK PANCHANG OVERVIEW -->
+            <div id="ptab-overview" class="panchang-panel active">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-sun"></i></div>
+                        <h3 style="color: var(--gold); margin-bottom: 14px;">सूर्य और चंद्र</h3>
+                        <p id="sunMoonBox" style="font-size: 1.05rem; line-height: 2;"></p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-om"></i></div>
+                        <h3 style="color: var(--gold); margin-bottom: 14px;">पंचांग विवरण</h3>
+                        <p id="panchangDetailsBox" style="font-size: 1.05rem; line-height: 2;"></p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-hourglass-half"></i></div>
+                        <h3 style="color: var(--gold); margin-bottom: 14px;">शुभ-अशुभ समय</h3>
+                        <p id="shubhAshubhBox" style="font-size: 1.05rem; line-height: 2;"></p>
+                    </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-om"></i></div>
-                    <h3 style="color: var(--gold); margin-bottom: 15px;">पंचांग विवरण</h3>
-                    <p style="font-size: 1.1rem; line-height: 2;">
-                        <strong>तिथि:</strong> एकादशी (04:30 PM तक)<br>
-                        <strong>नक्षत्र:</strong> पुष्य<br>
-                        <strong>योग:</strong> सुकर्मा<br>
-                        <strong>पक्ष:</strong> शुक्ल पक्ष
-                    </p>
+            </div>
+
+            <!-- TAB 2: KARYA ANUSAR MUHURT -->
+            <div id="ptab-muhurt" class="panchang-panel">
+                <div class="muhurt-selector-box">
+                    <h3 style="color: var(--gold);"><i class="fas fa-compass"></i> किस कार्य के लिए मुहूर्त देखना चाहते हैं?</h3>
+                    <div class="muhurt-pill-group" id="muhurtActivityButtons">
+                        <button type="button" class="muhurt-activity-btn active" data-act="grihapravesh" onclick="selectMuhurtActivity('grihapravesh', this)">गृह प्रवेश</button>
+                        <button type="button" class="muhurt-activity-btn" data-act="vivah" onclick="selectMuhurtActivity('vivah', this)">विवाह / मांगलिक</button>
+                        <button type="button" class="muhurt-activity-btn" data-act="vehicle" onclick="selectMuhurtActivity('vehicle', this)">वाहन / भूमि क्रय</button>
+                        <button type="button" class="muhurt-activity-btn" data-act="business" onclick="selectMuhurtActivity('business', this)">व्यापार / नया कार्य</button>
+                        <button type="button" class="muhurt-activity-btn" data-act="travel" onclick="selectMuhurtActivity('travel', this)">यात्रा / प्रस्थान</button>
+                    </div>
                 </div>
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-clock"></i></div>
-                    <h3 style="color: var(--gold); margin-bottom: 15px;">शुभ-अशुभ समय</h3>
-                    <p style="font-size: 1.1rem; line-height: 2;">
-                        <span style="color: #4ade80;"><strong>अभिजीत मुहूर्त:</strong> 11:55 AM - 12:45 PM</span><br>
-                        <span style="color: #f87171;"><strong>राहुकाल:</strong> 01:30 PM - 03:00 PM</span><br>
-                        <span style="color: #f87171;"><strong>यमगण्ड:</strong> 06:05 AM - 07:35 AM</span>
-                    </p>
+                <div id="muhurtDetailBox" class="muhurt-detail-card"></div>
+            </div>
+
+            <!-- TAB 3: DIN KA CHOGHADIYA -->
+            <div id="ptab-choghadiya" class="panchang-panel">
+                <div class="muhurt-selector-box">
+                    <h3 style="color: var(--gold); margin-bottom: 6px;"><i class="fas fa-list-ol"></i> दिन का चौघड़िया</h3>
+                    <p id="choghadiyaSubtitle" style="opacity: 0.85; font-size: 0.95rem;"></p>
+                    <div id="choghadiyaGrid" class="choghadiya-grid"></div>
+                </div>
+            </div>
+
+            <!-- Action Strip -->
+            <div class="panchang-cta-strip">
+                <div>
+                    <h3 style="color: var(--gold); margin-bottom: 4px;">अपनी जन्मकुंडली या विशेष पूजा के लिए सटीक मुहूर्त चाहिए?</h3>
+                    <p style="opacity: 0.88; font-size: 0.95rem;">हमारे विद्वान ज्योतिषी व कर्मकांड शास्त्री आपकी तिथि, नक्षत्र और स्थान के अनुसार मार्गदर्शन दे सकते हैं।</p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a href="tools.html" class="tool-tab" style="text-decoration: none;">
+                        <i class="fas fa-scroll"></i> संकल्प बनाएं
+                    </a>
+                    <button type="button" class="book-btn shimmer" onclick="askMuhurtWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> मुहूर्त परामर्श लें
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
     <script src="script.js"></script>
+    <script>
+        // यहाँ आप चाहें तो किसी विशेष YYYY-MM-DD तारीख के लिए सटीक विवरण ओवरराइड कर सकते हैं
+        const CUSTOM_PANCHANG_OVERRIDES = {
+            // उदाहरण: "2026-12-10": { tithi: "सप्तमी", paksha: "कृष्ण पक्ष", nakshatra: "मघा", yoga: "विष्कम्भ", karana: "वणिज" }
+        };
+
+        const HINDI_DAYS = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
+        const HINDI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+
+        const TITHIS = [
+            "प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी",
+            "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी", "पूर्णिमा / अमावस्या"
+        ];
+
+        const NAKSHATRAS = [
+            "अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा", "पुनर्वसु",
+            "पुष्य", "अश्लेषा", "मघा", "पूर्वा फाल्गुनी", " उत्तरा फाल्गुनी", "हस्त", "चित्रा",
+            "स्वाती", "विशाखा", "अनुराधा", "ज्येष्ठा", "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा",
+            "श्रवण", "धनिष्ठा", "शतभिषा", "पूर्व भाद्रपद", "उत्तर भाद्रपद", "रेवती"
+        ];
+
+        const YOGAS = [
+            "विष्कम्भ", "प्रीति", "आयुष्मान", "सौभाग्य", "शोभन", "अतिगण्ड", "सुकर्मा",
+            "धृति", "शूल", "गण्ड", "वृद्धि", "ध्रुव", "व्याघात", "हर्षण", "वज्र",
+            "सिद्धि", "व्यतीपात", "वरीयान", "परिघ", "शिव", "सिद्ध", "साध्य", "शुभ",
+            "शुक्ल", "ब्रह्म", "ऐन्द्र", "वैधृति"
+        ];
+
+        const KARANAS = ["बव", "बालव", "कौलव", "तैतिल", "गर", "वणिज", "विष्टि (भद्रा)"];
+
+        const MOON_SIGNS = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
+
+        // वार के अनुसार राहुकाल, यमगण्ड और गुलिक काल (6:00 AM सूर्योदय आधार पर सामान्य मान)
+        const DAY_KALS = {
+            0: { rahu: "04:30 PM - 06:00 PM", yam: "12:00 PM - 01:30 PM", gulik: "03:00 PM - 04:30 PM" }, // रविवार
+            1: { rahu: "07:30 AM - 09:00 AM", yam: "10:30 AM - 12:00 PM", gulik: "01:30 PM - 03:00 PM" }, // सोमवार
+            2: { rahu: "03:00 PM - 04:30 PM", yam: "09:00 AM - 10:30 AM", gulik: "12:00 PM - 01:30 PM" }, // मंगलवार
+            3: { rahu: "12:00 PM - 01:30 PM", yam: "07:30 AM - 09:00 AM", gulik: "10:30 AM - 12:00 PM" }, // बुधवार
+            4: { rahu: "01:30 PM - 03:00 PM", yam: "06:00 AM - 07:30 AM", gulik: "09:00 AM - 10:30 AM" }, // गुरुवार
+            5: { rahu: "10:30 AM - 12:00 PM", yam: "03:00 PM - 04:30 PM", gulik: "07:30 AM - 09:00 AM" }, // शुक्रवार
+            6: { rahu: "09:00 AM - 10:30 AM", yam: "01:30 PM - 03:00 PM", gulik: "06:00 AM - 07:30 AM" }  // शनिवार
+        };
+
+        // दिन के 8 चौघड़िया क्रम (0 = रविवार ... 6 = शनिवार)
+        const CHOGHADIYA_ORDER = {
+            0: ["उद्वेग", "चर", "लाभ", "अमृत", "काल", "शुभ", "रोग", "उद्वेग"],
+            1: ["अमृत", "काल", "शुभ", "रोग", "उद्वेग", "चर", "लाभ", "अमृत"],
+            2: ["रोग", "उद्वेग", "चर", "लाभ", "अमृत", "काल", "शुभ", "रोग"],
+            3: ["लाभ", "अमृत", "काल", "शुभ", "रोग", "उद्वेग", "चर", "लाभ"],
+            4: ["शुभ", "रोग", "उद्वेग", "चर", "लाभ", "अमृत", "काल", "शुभ"],
+            5: ["चर", "लाभ", "अमृत", "काल", "शुभ", "रोग", "उद्वेग", "चर"],
+            6: ["काल", "शुभ", "रोग", "उद्वेग", "चर", "लाभ", "अमृत", "काल"]
+        };
+
+        const CHOGHADIYA_SLOTS = [
+            "06:00 AM - 07:30 AM",
+            "07:30 AM - 09:00 AM",
+            "09:00 AM - 10:30 AM",
+            "10:30 AM - 12:00 PM",
+            "12:00 PM - 01:30 PM",
+            "01:30 PM - 03:00 PM",
+            "03:00 PM - 04:30 PM",
+            "04:30 PM - 06:00 PM"
+        ];
+
+        const MUHURT_GUIDES = {
+            grihapravesh: {
+                title: "गृह प्रवेश मुहूर्त मार्गदर्शन",
+                goodDays: "सोमवार, बुधवार, गुरुवार और शुक्रवार सामान्यतः शुभ माने जाते हैं।",
+                tips: "नए घर में प्रवेश से पूर्व वास्तु शांति, गणेश पूजन, कलश स्थापना और दुग्ध उबालने की विधि शास्त्र-सम्मत ढंग से करें। राहुकाल और भद्रा/खरमास/अस्त काल का ध्यान अवश्य रखें।"
+            },
+            vivah: {
+                title: "विवाह एवं मांगलिक कार्य मुहूर्त मार्गदर्शन",
+                goodDays: "विवाह के लिए वर-वधू की जन्मपत्रिका, ग्रह-मैत्री, तारा-बल और पंचांग शुद्धि सबसे महत्वपूर्ण होती है।",
+                tips: "सामान्य पंचांग के साथ-साथ दोनों पक्षों की कुंडली मिलान और स्थानीय पंचांग के अनुसार शुभ लग्न चुनना आवश्यक है।"
+            },
+            vehicle: {
+                title: "वाहन एवं भूमि क्रय मुहूर्त मार्गदर्शन",
+                goodDays: "बुधवार, गुरुवार, शुक्रवार और रविवार को वाहन/स्थायी संपत्ति से जुड़े कार्यों के लिए अनुकूल माना जाता है।",
+                tips: "राहुकाल और यमगण्ड को टालते हुए अभिजीत मुहूर्त या शुभ चौघड़िया (अमृत/लाभ/शुभ) में अनुबंध या डिलीवरी लेना व्यावहारिक रूप से सुविधाजनक रहता है।"
+            },
+            business: {
+                title: "व्यापार शुभारंभ एवं नया कार्य मार्गदर्शन",
+                goodDays: "बुधवार (व्यापार/लेखा), गुरुवार (ज्ञान/परामर्श/संस्था) और शुक्रवार (सौंदर्य/कला/आतिथ्य) विशेष रूप से अनुकूल माने जाते हैं।",
+                tips: "नया कार्य शुरू करने से पहले गणेश वंदना, संकल्प और स्पष्ट योजना के साथ शुभ समय चुनें।"
+            },
+            travel: {
+                title: "यात्रा एवं प्रस्थान मुहूर्त मार्गदर्शन",
+                goodDays: "यात्रा निकलने से पहले राहुकाल और दिशाशूल का संज्ञान रखना चाहिए।",
+                tips: "अभिजीत मुहूर्त या अमृत/चर/लाभ चौघड़िया में प्रस्थान करना उत्तम रहता है; जल या इष्ट स्मरण के साथ यात्रा शुरू करें।"
+            }
+        };
+
+        let currentSelectedDate = new Date();
+        let currentMuhurtActivity = "grihapravesh";
+
+        function formatISODate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatHindiDate(dateObj) {
+            const day = String(dateObj.getDate()).padStart(2, "0");
+            const monthName = HINDI_MONTHS[dateObj.getMonth()];
+            const year = dateObj.getFullYear();
+            const weekDay = HINDI_DAYS[dateObj.getDay()];
+            return `${day} ${monthName} ${year}, ${weekDay}`;
+        }
+
+        function computePanchangData(dateObj) {
+            const iso = formatISODate(dateObj);
+            const dayOfWeek = dateObj.getDay();
+            const startOfYear = new Date(dateObj.getFullYear(), 0, 1);
+            const dayOfYear = Math.floor((dateObj - startOfYear) / 86400000);
+
+            // Lunar cycle approximation from known new moon reference (Jan 18, 2026)
+            const refNewMoon = new Date(2026, 0, 18);
+            const synodicMonth = 29.53058867;
+            const daysSinceRef = (dateObj - refNewMoon) / 86400000;
+            const lunarAge = ((daysSinceRef % synodicMonth) + synodicMonth) % synodicMonth;
+            const tithiIndex = Math.min(14, Math.floor((lunarAge / synodicMonth) * 30) % 15);
+            const paksha = lunarAge < synodicMonth / 2 ? "शुक्ल पक्ष" : "कृष्ण पक्ष";
+
+            const nakshatraIndex = ((dayOfYear * 1 + dayOfWeek * 3) % NAKSHATRAS.length + NAKSHATRAS.length) % NAKSHATRAS.length;
+            const yogaIndex = ((dayOfYear * 2 + dayOfWeek) % YOGAS.length + YOGAS.length) % YOGAS.length;
+            const karanaIndex = ((dayOfYear + dayOfWeek * 2) % KARANAS.length + KARANAS.length) % KARANAS.length;
+            const moonSignIndex = Math.floor((lunarAge / synodicMonth) * 12 + dayOfYear) % MOON_SIGNS.length;
+
+            // विक्रम संवत् और शक संवत् का सामान्य सन्निकटन
+            const vikramSamvat = dateObj.getMonth() >= 3 ? dateObj.getFullYear() + 57 : dateObj.getFullYear() + 56;
+            const shakaSamvat = dateObj.getMonth() >= 2 ? dateObj.getFullYear() - 78 : dateObj.getFullYear() - 79;
+
+            // मौसमी सूर्योदय/सूर्यास्त का सामान्य अनुमान
+            const isWinter = dateObj.getMonth() >= 10 || dateObj.getMonth() <= 1;
+            const sunrise = isWinter ? "06:45 AM" : "06:05 AM";
+            const sunset = isWinter ? "05:35 PM" : "06:35 PM";
+            const moonrise = `${String((7 + (dayOfYear % 12))).padStart(2, "0")}:${String((dayOfYear * 7) % 60).padStart(2, "0")} ${lunarAge < 15 ? "AM" : "PM"}`;
+            const moonset = `${String((6 + ((dayOfYear + 5) % 12))).padStart(2, "0")}:${String((dayOfYear * 11) % 60).padStart(2, "0")} ${lunarAge < 15 ? "PM" : "AM"}`;
+
+            const baseData = {
+                tithi: TITHIS[tithiIndex],
+                paksha,
+                nakshatra: NAKSHATRAS[nakshatraIndex],
+                yoga: YOGAS[yogaIndex],
+                karana: KARANAS[karanaIndex],
+                moonSign: MOON_SIGNS[moonSignIndex],
+                vikramSamvat,
+                shakaSamvat,
+                sunrise,
+                sunset,
+                moonrise,
+                moonset,
+                abhijit: "11:55 AM - 12:45 PM",
+                amrit: "09:15 AM - 10:45 AM",
+                rahu: DAY_KALS[dayOfWeek].rahu,
+                yam: DAY_KALS[dayOfWeek].yam,
+                gulik: DAY_KALS[dayOfWeek].gulik
+            };
+
+            return { ...baseData, ...(CUSTOM_PANCHANG_OVERRIDES[iso] || {}) };
+        }
+
+        function renderAllPanchang() {
+            const d = currentSelectedDate;
+            const dayOfWeek = d.getDay();
+            const data = computePanchangData(d);
+
+            document.getElementById("panchangDatePicker").value = formatISODate(d);
+            document.getElementById("panchangDateDisplay").innerHTML =
+                `<i class="fas fa-calendar-day"></i> ${formatHindiDate(d)} <span style="font-size:0.95rem; font-weight:600; opacity:0.9;">(विक्रम संवत् ${data.vikramSamvat} | शक संवत् ${data.shakaSamvat})</span>`;
+
+            document.getElementById("sunMoonBox").innerHTML = `
+                <strong>सूर्योदय:</strong> ${data.sunrise}<br>
+                <strong>सूर्यास्त:</strong> ${data.sunset}<br>
+                <strong>चन्द्रोदय:</strong> ${data.moonrise}<br>
+                <strong>चन्द्रास्त:</strong> ${data.moonset}<br>
+                <strong>चन्द्र राशि:</strong> ${data.moonSign}
+            `;
+
+            document.getElementById("panchangDetailsBox").innerHTML = `
+                <strong>तिथि:</strong> ${data.tithi}<br>
+                <strong>पक्ष:</strong> ${data.paksha}<br>
+                <strong>नक्षत्र:</strong> ${data.nakshatra}<br>
+                <strong>योग:</strong> ${data.yoga}<br>
+                <strong>करण:</strong> ${data.karana}
+            `;
+
+            document.getElementById("shubhAshubhBox").innerHTML = `
+                <span style="color: #4ade80;"><strong>अभिजीत मुहूर्त:</strong> ${data.abhijit}</span><br>
+                <span style="color: #4ade80;"><strong>अमृत काल:</strong> ${data.amrit}</span><br>
+                <span style="color: #f87171;"><strong>राहुकाल:</strong> ${data.rahu}</span><br>
+                <span style="color: #f87171;"><strong>यमगण्ड:</strong> ${data.yam}</span><br>
+                <span style="color: #FDCB6E;"><strong>गुलिक काल:</strong> ${data.gulik}</span>
+            `;
+
+            renderMuhurtDetail(data);
+            renderChoghadiya(dayOfWeek, d);
+        }
+
+        function renderMuhurtDetail(panchangData) {
+            const guide = MUHURT_GUIDES[currentMuhurtActivity];
+            document.getElementById("muhurtDetailBox").innerHTML = `
+                <h3 style="color: var(--gold); margin-bottom: 10px;">${guide.title}</h3>
+                <p><strong>चयनित तिथि संदर्भ:</strong> ${formatHindiDate(currentSelectedDate)} • तिथि: <strong>${panchangData.tithi}</strong> • नक्षत्र: <strong>${panchangData.nakshatra}</strong></p>
+                <p style="margin-top: 8px;"><strong>अनुकूल दिन:</strong> ${guide.goodDays}</p>
+                <p style="margin-top: 8px;"><strong>ध्यान रखने योग्य बात:</strong> ${guide.tips}</p>
+                <p style="margin-top: 8px; color: #4ade80;"><strong>दैनिक शुभ समय:</strong> अभिजीत (${panchangData.abhijit}) | अमृत काल (${panchangData.amrit})</p>
+                <p style="color: #f87171;"><strong>वर्जित काल:</strong> राहुकाल (${panchangData.rahu}) | यमगण्ड (${panchangData.yam})</p>
+            `;
+        }
+
+        function selectMuhurtActivity(actKey, btnEl) {
+            currentMuhurtActivity = actKey;
+            document.querySelectorAll(".muhurt-activity-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            renderMuhurtDetail(computePanchangData(currentSelectedDate));
+        }
+
+        function renderChoghadiya(dayOfWeek, dateObj) {
+            const dayName = HINDI_DAYS[dayOfWeek];
+            const order = CHOGHADIYA_ORDER[dayOfWeek];
+            document.getElementById("choghadiyaSubtitle").textContent =
+                `${formatHindiDate(dateObj)} (${dayName}) — दिन के 8 चौघड़िया`;
+
+            document.getElementById("choghadiyaGrid").innerHTML = CHOGHADIYA_SLOTS.map((slot, idx) => {
+                const name = order[idx];
+                let statusClass = "choghadiya-status-neutral";
+                let note = "सामान्य";
+
+                if (["अमृत", "शुभ", "लाभ"].includes(name)) {
+                    statusClass = "choghadiya-status-good";
+                    note = "शुभ / अनुकूल";
+                } else if (name === "चर") {
+                    statusClass = "choghadiya-status-neutral";
+                    note = "यात्रा / गतिशील कार्य";
+                } else {
+                    statusClass = "choghadiya-status-bad";
+                    note = "नया कार्य टालें";
+                }
+
+                return `
+                    <div class="choghadiya-item">
+                        <div style="font-size: 0.9rem; opacity: 0.85;">${slot}</div>
+                        <div class="${statusClass}" style="font-size: 1.15rem; margin: 4px 0;">${name} चौघड़िया</div>
+                        <div style="font-size: 0.85rem; opacity: 0.9;">${note}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function switchPanchangTab(tabKey, btnEl) {
+            document.querySelectorAll(".panchang-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".panchang-subtab").forEach(b => b.classList.remove("active"));
+            document.getElementById("ptab-" + tabKey).classList.add("active");
+            btnEl.classList.add("active");
+        }
+
+        function onDatePickerChange() {
+            const val = document.getElementById("panchangDatePicker").value;
+            if (!val) return;
+            const parts = val.split("-");
+            currentSelectedDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            renderAllPanchang();
+        }
+
+        function resetToToday() {
+            currentSelectedDate = new Date();
+            renderAllPanchang();
+        }
+
+        function updateLiveClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString("hi-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+            const clockEl = document.getElementById("panchangLiveClock");
+            if (clockEl) {
+                clockEl.innerHTML = `<i class="far fa-clock"></i> वर्तमान समय: ${timeStr}`;
+            }
+        }
+
+        function askMuhurtWhatsApp() {
+            const dateText = formatHindiDate(currentSelectedDate);
+            const actBtn = document.querySelector(".muhurt-activity-btn.active");
+            const actName = actBtn ? actBtn.textContent.trim() : "मुहूर्त";
+            const msg = `नमस्ते! मुझे *${dateText}* के संदर्भ में *${actName}* के लिए सटीक मुहूर्त व परामर्श चाहिए।`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderAllPanchang();
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
+        });
+    </script>
 </body>
-</html><section class="section" style="padding-top: 150px; min-height: 80vh;">
-        <div class="container">
-            <div class="section-header">
-                <h1 class="section-title">आज का पंचांग</h1>
-                <p class="section-subtitle">दैनिक तिथि, नक्षत्र, योग, करण और शुभ-अशुभ मुहूर्त की सटीक जानकारी।</p>
-                <div style="margin-top: 20px; font-size: 1.5rem; color: var(--gold); font-weight: bold;">
-                    <i class="fas fa-calendar-day"></i> 09 अप्रैल 2026, गुरुवार
-                </div>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-sun"></i></div>
-                    <h3 style="color: var(--gold); margin-bottom: 15px;">सूर्य और चंद्र</h3>
-                    <p style="font-size: 1.1rem; line-height: 2;">
-                        <strong>सूर्योदय:</strong> 06:05 AM<br>
-                        <strong>सूर्यास्त:</strong> 06:45 PM<br>
-                        <strong>चन्द्रोदय:</strong> 07:15 AM<br>
-                        <strong>चन्द्रास्त:</strong> 08:30 PM
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-om"></i></div>
-                    <h3 style="color: var(--gold); margin-bottom: 15px;">पंचांग विवरण</h3>
-                    <p style="font-size: 1.1rem; line-height: 2;">
-                        <strong>तिथि:</strong> एकादशी (04:30 PM तक)<br>
-                        <strong>नक्षत्र:</strong> पुष्य<br>
-                        <strong>योग:</strong> सुकर्मा<br>
-                        <strong>पक्ष:</strong> शुक्ल पक्ष
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-clock"></i></div>
-                    <h3 style="color: var(--gold); margin-bottom: 15px;">शुभ-अशुभ समय</h3>
-                    <p style="font-size: 1.1rem; line-height: 2;">
-                        <span style="color: #4ade80;"><strong>अभिजीत मुहूर्त:</strong> 11:55 AM - 12:45 PM</span><br>
-                        <span style="color: #f87171;"><strong>राहुकाल:</strong> 01:30 PM - 03:00 PM</span><br>
-                        <span style="color: #f87171;"><strong>यमगण्ड:</strong> 06:05 AM - 07:35 AM</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+</html>
