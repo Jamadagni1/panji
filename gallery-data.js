@@ -1,6 +1,7 @@
-// ===== पूरी वेबसाइट का मास्टर इमेज बैंक =====
-const SITE_IMAGES = {
-    // 10 पूजा सामग्री किट्स की इमेज (samagri/ फ़ोल्डर के अनुसार)
+// ===== पूरी वेबसाइट का सेक्शन-वाइज मास्टर इमेज बैंक =====
+
+// 1. पूजा सामग्री (samagri/ फ़ोल्डर)
+const SAMAGRI_IMAGES = {
     samagri_1: "samagri/hawan-kit.jpg",
     samagri_2: "samagri/grihapravesh-kit.jpg",
     samagri_3: "samagri/nityapuja-kit.jpg",
@@ -21,9 +22,11 @@ const SITE_IMAGES = {
     "namakaran-kit.jpg": "samagri/namakaran-kit.jpg",
     "navgrah-kit.jpg": "samagri/navgrah-kit.jpg",
     "pitrikarma-kit.jpg": "samagri/pitrikarma-kit.jpg",
-    "dipawalinavratri-kit.jpg": "samagri/dipawalinavratri-kit.jpg",
+    "dipawalinavratri-kit.jpg": "samagri/dipawalinavratri-kit.jpg"
+};
 
-    // गैलरी की इमेज (gallery/ व samagri/ फ़ोल्डर के अनुसार)
+// 2. गैलरी व दर्शन (gallery/ व samagri/ फ़ोल्डर)
+const GALLERY_IMAGES = {
     hero_banner: "gallery/hero-pooja.jpg",
     gallery_1: "samagri/grihapravesh-kit.jpg",
     gallery_2: "gallery/satyanarayanpuja-kit.jpg",
@@ -31,7 +34,71 @@ const SITE_IMAGES = {
     gallery_4: "gallery/namakaran-kit.jpg",
     gallery_5: "gallery/vivahsanskar-kit.jpg",
     gallery_6: "gallery/rudravishek-kit.jpg"
+    // भविष्य की नई गैलरी इमेज यहाँ जोड़ें:
+    // gallery_7: "gallery/gallery-7.jpg",
 };
+
+// 3. योग व ध्यान (yoga.html — gallery/ फ़ोल्डर)
+const YOGA_IMAGES = {
+    yoga_hot: "gallery/yoga-hot.jpg",
+    yoga_hatha: "gallery/yoga-hatha.jpg",
+    yoga_meditation: "gallery/yoga-meditation.jpg",
+    yoga_therapy: "gallery/yoga-therapy.jpg",
+    yoga_nidra: "gallery/yoga-nidra.jpg",
+    yoga_ashtanga: "gallery/yoga-ashtanga.jpg",
+    yoga_surya: "gallery/yoga-surya.jpg",
+    yoga_prenatal: "gallery/yoga-prenatal.jpg"
+};
+
+// 4. पंडित व आचार्य प्रोफ़ाइल (gallery/ फ़ोल्डर)
+const PANDIT_IMAGES = {
+    pandit_1: "gallery/pandit-1.jpg",
+    pandit_2: "gallery/pandit-2.jpg",
+    pandit_3: "gallery/pandit-3.jpg",
+    acharya_yoga_1: "gallery/acharya-yoga-1.jpg",
+    acharya_yoga_2: "gallery/acharya-yoga-2.jpg"
+};
+
+// 5. पूजा व अनुष्ठान सेवाएँ (gallery/ फ़ोल्डर)
+const PUJA_SERVICES_IMAGES = {
+    puja_grihapravesh: "gallery/puja-grihapravesh.jpg",
+    puja_satyanarayan: "gallery/puja-satyanarayan.jpg",
+    puja_rudrabhishek: "gallery/puja-rudrabhishek.jpg",
+    puja_hawan: "gallery/puja-hawan.jpg",
+    puja_vivah: "gallery/puja-vivah.jpg",
+    puja_navgrah: "gallery/puja-navgrah.jpg"
+};
+
+// 6. धर्म ग्रंथ व शास्त्र प्रशिक्षण (books.html / shastra.html — gallery/ फ़ोल्डर)
+const SHASTRA_BOOKS_IMAGES = {
+    book_gita: "gallery/book-gita.jpg",
+    book_ramayana: "gallery/book-ramayana.jpg",
+    book_mahabharata: "gallery/book-mahabharata.jpg",
+    book_vedas: "gallery/book-vedas.jpg",
+    book_upanishads: "gallery/book-upanishads.jpg",
+    book_puranas: "gallery/book-puranas.jpg",
+    book_darshana: "gallery/book-darshana.jpg",
+    book_panchatantra: "gallery/book-panchatantra.jpg"
+};
+
+// 7. नामिन् / ज्योतिष / पंचांग बैनर (gallery/ फ़ोल्डर)
+const NAAMIN_IMAGES = {
+    naamin_banner: "gallery/naamin-banner.jpg",
+    jyotish_banner: "gallery/jyotish-banner.jpg",
+    panchang_banner: "gallery/panchang-banner.jpg"
+};
+
+// सभी सेक्शन ब्लॉक्स को एक मास्टर ऑब्जेक्ट में जोड़ना
+const SITE_IMAGES = Object.assign(
+    {},
+    SAMAGRI_IMAGES,
+    GALLERY_IMAGES,
+    YOGA_IMAGES,
+    PANDIT_IMAGES,
+    PUJA_SERVICES_IMAGES,
+    SHASTRA_BOOKS_IMAGES,
+    NAAMIN_IMAGES
+);
 
 function syncCustomGalleryImages() {
     try {
