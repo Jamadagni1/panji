@@ -3,10 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ज्योतिष परामर्श | Panditji Seva</title>
+    <title>ज्योतिष परामर्श एवं कुंडली मार्गदर्शन | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .astro-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .astro-highlight-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(253, 203, 110, 0.32);
+            border-radius: 16px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .astro-highlight-card i {
+            color: var(--gold, #FDCB6E);
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .astro-highlight-card h3 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .astro-highlight-card p {
+            color: #cbd5e1;
+            font-size: 0.86rem;
+        }
+
+        .astro-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .astro-filter-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .astro-filter-btn.active,
+        .astro-filter-btn:hover {
+            background: linear-gradient(135deg, #ff6b35, #FDCB6E);
+            color: #140d1f;
+            border-color: #FDCB6E;
+        }
+
+        .astro-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.4rem;
+        }
+
+        .astro-topic-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 1.4rem;
+            text-align: left;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .astro-topic-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(253, 203, 110, 0.5);
+        }
+
+        .astro-topic-card h4 {
+            color: var(--gold, #FDCB6E);
+            font-size: 1.12rem;
+            margin-bottom: 8px;
+        }
+
+        .astro-topic-card p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .astro-form-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            border-radius: 24px;
+            padding: 2.2rem;
+            margin-top: 2rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .astro-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.1rem;
+            margin-top: 1.3rem;
+            text-align: left;
+        }
+
+        .astro-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(16, 11, 28, 0.9);
+            color: #fff;
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -17,38 +139,151 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="horoscope.html"><i class="fas fa-star"></i> राशिफल व 2027</a></li>
+                <li><a class="nav-link" href="panchang.html"><i class="fas fa-calendar-alt"></i> पंचांग</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section" style="padding-top: 150px; min-height: 100vh;">
+    <!-- HERO & HIGHLIGHTS -->
+    <section class="section" style="padding-top: 145px; padding-bottom: 40px;">
         <div class="container">
             <div class="section-header">
-                <h1 class="section-title">ज्योतिष परामर्श</h1>
-                <p class="section-subtitle">हमारे सिद्ध और अनुभवी ज्योतिषियों से अपनी जन्म कुंडली, करियर, विवाह और भविष्य के बारे में सटीक मार्गदर्शन प्राप्त करें।</p>
+                <h1 class="section-title">वैदिक <span style="color: var(--accent, #ff6b35);">ज्योतिष परामर्श</span></h1>
+                <p class="section-subtitle">जन्म कुंडली, विवाह व गुण मिलान, करियर दिशा, मुहूर्त और वास्तु — अनुभवी आचार्यों व ज्योतिषियों से स्पष्ट, व्यावहारिक और भय-मुक्त मार्गदर्शन।</p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1.5rem;">
+                    <a href="#astroBookingFormSection" class="book-btn shimmer" style="text-decoration: none; padding: 0.95rem 2rem;">
+                        <i class="fab fa-whatsapp"></i> जन्म विवरण भेजकर परामर्श लें
+                    </a>
+                    <a href="#astrologersSection" class="tool-tab" style="text-decoration: none; padding: 0.95rem 1.8rem;">
+                        <i class="fas fa-user-tie"></i> विशेषज्ञ देखें
+                    </a>
+                </div>
             </div>
 
-            <div class="pandits-grid">
-                <div class="pandit-card">
-                    <div class="pandit-avatar">👁️</div>
-                    <h3>आचार्य शिवेंद्र</h3>
-                    <p style="color: var(--gold); margin-bottom: 10px;">वैदिक ज्योतिष विशेषज्ञ</p>
-                    <p>20+ वर्ष का अनुभव। कुंडली विश्लेषण और वास्तु शास्त्र में निपुण।</p>
-                    <div class="service-price" style="font-size: 1.8rem; margin: 15px 0;">₹1,100 / 30 Min</div>
-                    <button class="book-btn shimmer" onclick="window.open('https://wa.me/919876543210?text=नमस्ते! मुझे आचार्य शिवेंद्र जी से ज्योतिष परामर्श बुक करना है।', '_blank')">
-                        <i class="fab fa-whatsapp"></i> अभी बुक करें
-                    </button>
+            <div class="astro-highlights">
+                <div class="astro-highlight-card">
+                    <i class="fas fa-scroll"></i>
+                    <h3>संपूर्ण कुंडली विश्लेषण</h3>
+                    <p>लग्न, ग्रह स्थिति, दशा व गोचर का स्पष्ट अध्ययन</p>
+                </div>
+                <div class="astro-highlight-card">
+                    <i class="fas fa-shield-heart"></i>
+                    <h3>भय-मुक्त मार्गदर्शन</h3>
+                    <p>अंधविश्वास के बजाय विवेक व सात्विक उपाय</p>
+                </div>
+                <div class="astro-highlight-card">
+                    <i class="fas fa-video"></i>
+                    <h3>कॉल / वीडियो / चैट</h3>
+                    <p>आपकी सुविधा के अनुसार सीधा संवाद</p>
+                </div>
+                <div class="astro-highlight-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>पूर्ण गोपनीयता</h3>
+                    <p>आपके जन्म विवरण व प्रश्न पूर्णतः गोपनीय</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSULTATION TOPICS -->
+    <section class="section" style="padding-top: 15px; padding-bottom: 35px;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 0.6rem; font-size: 1.9rem; border-left: 4px solid var(--gold); padding-left: 15px;">प्रमुख परामर्श विषय</h2>
+            <p style="color: #cbd5e1;">जीवन के विभिन्न चरणों में स्पष्ट निर्णय के लिए परामर्श क्षेत्र चुनें:</p>
+
+            <div class="astro-services-grid">
+                <div class="astro-topic-card">
+                    <h4><i class="fas fa-chart-pie"></i> जन्म कुंडली एवं दशा विचार</h4>
+                    <p>जन्म लग्न, ग्रहों के बलाबल, वर्तमान दशा-अंतर्दशा और आगामी समय की व्यावहारिक रूपरेखा।</p>
+                </div>
+                <div class="astro-topic-card">
+                    <h4><i class="fas fa-rings-wedding"></i> विवाह एवं कुंडली मिलान</h4>
+                    <p>गुण मिलान के साथ-साथ स्वभाव, पारिवारिक तालमेल, मांगलिक/दोष स्थिति का संतुलित आकलन।</p>
+                </div>
+                <div class="astro-topic-card">
+                    <h4><i class="fas fa-briefcase"></i> करियर, शिक्षा एवं व्यवसाय</h4>
+                    <p>सही विषय/क्षेत्र चयन, नौकरी या व्यवसाय परिवर्तन, साझेदारी और अनुकूल समय का मार्गदर्शन।</p>
+                </div>
+                <div class="astro-topic-card">
+                    <h4><i class="fas fa-compass"></i> वास्तु एवं गृह मार्गदर्शन</h4>
+                    <p>घर, कार्यालय या नए भवन में दिशा, ऊर्जा संतुलन और बिना तोड़फोड़ के सरल वास्तु सुझाव।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASTROLOGERS SECTION -->
+    <section id="astrologersSection" class="section" style="padding-top: 20px;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1.2rem; font-size: 1.9rem; border-left: 4px solid var(--gold); padding-left: 15px;">हमारे अनुभवी ज्योतिषी एवं परामर्शदाता</h2>
+
+            <div class="astro-filter-bar">
+                <button type="button" class="astro-filter-btn active" onclick="filterAstrologers('all', this)">सभी विशेषज्ञ</button>
+                <button type="button" class="astro-filter-btn" onclick="filterAstrologers('vedic', this)">वैदिक व वास्तु</button>
+                <button type="button" class="astro-filter-btn" onclick="filterAstrologers('marriage', this)">कुंडली व विवाह</button>
+                <button type="button" class="astro-filter-btn" onclick="filterAstrologers('numerology', this)">अंक व प्रश्न ज्योतिष</button>
+            </div>
+
+            <div class="pandits-grid" id="astrologersGrid"></div>
+        </div>
+    </section>
+
+    <!-- DETAILED BIRTH DETAILS & CONSULTATION FORM -->
+    <section id="astroBookingFormSection" class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="astro-form-panel">
+                <h2 style="color: var(--gold, #FDCB6E); font-size: 1.9rem; margin-bottom: 6px;"><i class="fas fa-star-and-crescent"></i> अपना जन्म विवरण और प्रश्न भेजें</h2>
+                <p style="color: #cbd5e1;">सटीक मार्गदर्शन के लिए अपनी जन्मतिथि, समय और स्थान भरें — विवरण सीधे WhatsApp पर तैयार हो जाएगा।</p>
+
+                <div class="astro-form-grid">
+                    <div>
+                        <label style="color:#FDCB6E; font-weight:600;">आपका नाम</label>
+                        <input type="text" id="astroName" class="astro-input" placeholder="पूरा नाम लिखें">
+                    </div>
+                    <div>
+                        <label style="color:#FDCB6E; font-weight:600;">जन्मतिथि (Date of Birth)</label>
+                        <input type="date" id="astroDob" class="astro-input">
+                    </div>
+                    <div>
+                        <label style="color:#FDCB6E; font-weight:600;">जन्म समय (अनुमानित भी चल सकता है)</label>
+                        <input type="time" id="astroTime" class="astro-input">
+                    </div>
+                    <div>
+                        <label style="color:#FDCB6E; font-weight:600;">जन्म स्थान (शहर / जिला / राज्य)</label>
+                        <input type="text" id="astroPlace" class="astro-input" placeholder="जैसे: हैदराबाद, तेलंगाना">
+                    </div>
+                    <div>
+                        <label style="color:#FDCB6E; font-weight:600;">परामर्श का मुख्य विषय</label>
+                        <select id="astroTopic" class="astro-input">
+                            <option value="जन्म कुंडली विश्लेषण">जन्म कुंडली विश्लेषण</option>
+                            <option value="विवाह एवं कुंडली मिलान">विवाह एवं कुंडली मिलान</option>
+                            <option value="करियर एवं व्यवसाय मार्गदर्शन">करियर एवं व्यवसाय मार्गदर्शन</option>
+                            <option value="2027 वार्षिक व गोचर मार्गदर्शन">2027 वार्षिक व गोचर मार्गदर्शन</option>
+                            <option value="वास्तु परामर्श">वास्तु परामर्श</option>
+                            <option value="अंक एवं प्रश्न ज्योतिष">अंक एवं प्रश्न ज्योतिष</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color:#FDCB6E; font-weight:600;">परामर्श का माध्यम</label>
+                        <select id="astroMedium" class="astro-input">
+                            <option value="ऑडियो कॉल / WhatsApp कॉल">ऑडियो कॉल / WhatsApp कॉल</option>
+                            <option value="वीडियो कॉल">वीडियो कॉल</option>
+                            <option value="लिखित / चैट मार्गदर्शन">लिखित / चैट मार्गदर्शन</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="pandit-card">
-                    <div class="pandit-avatar">✨</div>
-                    <h3>डॉ. मीनाक्षी शर्मा</h3>
-                    <p style="color: var(--gold); margin-bottom: 10px;">टैरो और अंक ज्योतिष</p>
-                    <p>करियर, प्रेम और जीवन के अहम फैसलों के लिए सटीक मार्गदर्शन।</p>
-                    <div class="service-price" style="font-size: 1.8rem; margin: 15px 0;">₹1,500 / 30 Min</div>
-                    <button class="book-btn shimmer" onclick="window.open('https://wa.me/919876543210?text=नमस्ते! मुझे डॉ. मीनाक्षी शर्मा जी से टैरो/अंक ज्योतिष परामर्श बुक करना है।', '_blank')">
-                        <i class="fab fa-whatsapp"></i> अभी बुक करें
+                <div style="margin-top: 1.1rem; text-align: left;">
+                    <label style="color:#FDCB6E; font-weight:600;">आपके मुख्य प्रश्न (वैकल्पिक)</label>
+                    <textarea id="astroQuestion" class="astro-input" rows="3" placeholder="अपने प्रश्न संक्षेप में लिखें (जैसे: करियर में बदलाव कब सही रहेगा, विवाह या परिवार से जुड़ा प्रश्न)..."></textarea>
+                </div>
+
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <button type="button" class="book-btn shimmer" style="width: auto; padding: 1.05rem 2.5rem;" onclick="submitAstroQueryWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> WhatsApp पर परामर्श अनुरोध भेजें
                     </button>
                 </div>
             </div>
@@ -56,5 +291,87 @@
     </section>
 
     <script src="script.js"></script>
+    <script>
+        const ASTROLOGERS_DATA = [
+            {
+                id: "shivendra",
+                cat: "vedic",
+                avatar: "👁️",
+                name: "आचार्य शिवेंद्र",
+                role: "वैदिक ज्योतिष एवं वास्तु विशेषज्ञ",
+                exp: "20+ वर्ष का अनुभव | कुंडली विश्लेषण, गोचर व वास्तु शास्त्र में निपुण।",
+                fee: "₹1,100 / 30 Min"
+            },
+            {
+                id: "meenakshi",
+                cat: "numerology",
+                avatar: "✨",
+                name: "डॉ. मीनाक्षी शर्मा",
+                role: "टैरो, अंक एवं प्रश्न ज्योतिष",
+                exp: "करियर, संबंधों और जीवन के महत्वपूर्ण निर्णयों के लिए स्पष्ट व व्यावहारिक मार्गदर्शन।",
+                fee: "₹1,500 / 30 Min"
+            },
+            {
+                id: "raghav_jyotish",
+                cat: "marriage",
+                avatar: "🪔",
+                name: "पं. राघवेंद्र शास्त्री",
+                role: "कुंडली मिलान एवं मुहूर्त शास्त्री",
+                exp: "14+ वर्ष का अनुभव | विवाह मिलान, गृह प्रवेश/अनुष्ठान मुहूर्त और पारिवारिक परामर्श।",
+                fee: "₹1,100 / 30 Min"
+            }
+        ];
+
+        let activeAstroFilter = "all";
+
+        function filterAstrologers(catKey, btnEl) {
+            activeAstroFilter = catKey;
+            document.querySelectorAll(".astro-filter-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            renderAstrologers();
+        }
+
+        function renderAstrologers() {
+            const grid = document.getElementById("astrologersGrid");
+            const list = ASTROLOGERS_DATA.filter(a => activeAstroFilter === "all" || a.cat === activeAstroFilter);
+
+            grid.innerHTML = list.map(person => `
+                <div class="pandit-card">
+                    <div class="pandit-avatar">${person.avatar}</div>
+                    <h3>${person.name}</h3>
+                    <p style="color: var(--gold); margin-bottom: 10px; font-weight: 600;">${person.role}</p>
+                    <p style="color: #cbd5e1; line-height: 1.65;">${person.exp}</p>
+                    <div class="service-price" style="font-size: 1.7rem; margin: 15px 0;">${person.fee}</div>
+                    <button type="button" class="book-btn shimmer" onclick="bookSpecificAstrologer('${person.name}', '${person.fee}')">
+                        <i class="fab fa-whatsapp"></i> अभी बुक करें
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function bookSpecificAstrologer(name, fee) {
+            const msg = `नमस्ते! मुझे *${name}* (${fee}) जी से ज्योतिष परामर्श बुक करना है।`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function submitAstroQueryWhatsApp() {
+            const name = document.getElementById("astroName").value.trim() || "जिज्ञासु";
+            const dob = document.getElementById("astroDob").value || "उल्लिखित नहीं";
+            const time = document.getElementById("astroTime").value || "उल्लिखित नहीं";
+            const place = document.getElementById("astroPlace").value.trim() || "उल्लिखित नहीं";
+            const topic = document.getElementById("astroTopic").value;
+            const medium = document.getElementById("astroMedium").value;
+            const question = document.getElementById("astroQuestion").value.trim();
+
+            let msg = `नमस्ते! मुझे ज्योतिष परामर्श लेना है:\n• नाम: ${name}\n• जन्मतिथि: ${dob}\n• जन्म समय: ${time}\n• जन्म स्थान: ${place}\n• विषय: ${topic}\n• माध्यम: ${medium}`;
+            if (question) {
+                msg += `\n• प्रश्न: ${question}`;
+            }
+
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        document.addEventListener("DOMContentLoaded", renderAstrologers);
+    </script>
 </body>
 </html>
