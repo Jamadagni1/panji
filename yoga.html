@@ -3,10 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>पर्सनल योग ट्रेनर | Panditji Seva</title>
+    <title>पर्सनल योग एवं ध्यान केंद्र | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .yoga-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .yoga-stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 16px;
+            padding: 1.1rem;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .yoga-stat-card h3 {
+            color: #4ade80;
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .yoga-stat-card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .yoga-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .yoga-filter-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .yoga-filter-btn.active,
+        .yoga-filter-btn:hover {
+            background: linear-gradient(135deg, #16a34a, #4ade80);
+            border-color: #4ade80;
+            color: #0b1610;
+            font-weight: 700;
+        }
+
+        .yoga-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .yoga-program-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .yoga-program-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(74, 222, 128, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .yoga-program-card.hot-yoga-highlight {
+            border-color: rgba(251, 146, 60, 0.55);
+            background: linear-gradient(180deg, rgba(251, 146, 60, 0.08), rgba(255, 255, 255, 0.04));
+        }
+
+        .yoga-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 225px;
+            overflow: hidden;
+            background: #141c18;
+        }
+
+        .yoga-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .yoga-program-card:hover .yoga-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .yoga-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(12, 22, 16, 0.85);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            backdrop-filter: blur(6px);
+        }
+
+        .yoga-badge.hot-badge {
+            color: #fb923c;
+            border-color: rgba(251, 146, 60, 0.6);
+        }
+
+        .yoga-card-body {
+            padding: 1.7rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .yoga-benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.3rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .yoga-benefits-list li i {
+            color: #4ade80;
+            margin-right: 7px;
+        }
+
+        .yoga-btn-group {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .yoga-detail-btn {
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            background: rgba(74, 222, 128, 0.1);
+            color: #4ade80;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .yoga-detail-btn:hover {
+            background: rgba(74, 222, 128, 0.22);
+        }
+
+        /* Hot Yoga Special Spotlight */
+        .hot-yoga-spotlight {
+            margin-top: 3rem;
+            padding: 2.2rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(234, 88, 12, 0.16), rgba(251, 191, 36, 0.08));
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hot-yoga-spotlight img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid rgba(251, 146, 60, 0.4);
+        }
+
+        /* Booking Form Box */
+        .yoga-booking-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            border-radius: 22px;
+            padding: 2.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .yoga-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .yoga-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(14, 20, 18, 0.9);
+            color: #fff;
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        /* Modal */
+        .yoga-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 12, 9, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            padding: 1.5rem;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .yoga-modal.open {
+            display: flex;
+        }
+
+        .yoga-modal-card {
+            width: 100%;
+            max-width: 660px;
+            background: #101b16;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            border-radius: 22px;
+            padding: 2rem;
+            color: #fff;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .yoga-modal-close {
+            float: right;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -17,82 +277,416 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="gallery.html"><i class="fas fa-images"></i> गैलरी</a></li>
+                <li><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> पूजा टूल्स</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section" style="padding-top: 150px; padding-bottom: 50px;">
+    <!-- HERO SECTION -->
+    <section class="section" style="padding-top: 145px; padding-bottom: 40px;">
         <div class="container">
             <div class="section-header">
-                <h1 class="section-title">पर्सनल <span style="color: #4ade80;">योग</span> ट्रेनर</h1>
-                <p class="section-subtitle">शारीरिक स्वास्थ्य और मानसिक शांति के लिए प्रमाणित योगाचार्यों द्वारा घर पर या ऑनलाइन (Live) पर्सनल योग और ध्यान सत्र।</p>
+                <h1 class="section-title">पर्सनल <span style="color: #4ade80;">योग एवं ध्यान</span> केंद्र</h1>
+                <p class="section-subtitle">शास्त्रीय हठ योग, हॉट योग (Hot Yoga), प्राणायाम, योग निद्रा और चिकित्सा योग — प्रमाणित योगाचार्यों के मार्गदर्शन में घर पर या ऑनलाइन लाइव सत्र।</p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1.5rem;">
+                    <a href="#yogaBookingSection" class="book-btn shimmer" style="text-decoration: none; padding: 0.95rem 2rem; background: linear-gradient(135deg, #16a34a, #4ade80); color: #06140c;">
+                        <i class="fas fa-calendar-check"></i> निःशुल्क ट्रायल क्लास बुक करें
+                    </a>
+                    <a href="#yogaProgramsSection" class="yoga-detail-btn" style="text-decoration: none; padding: 0.95rem 1.8rem;">
+                        <i class="fas fa-spa"></i> सभी योग प्रकार देखें
+                    </a>
+                </div>
+            </div>
+
+            <div class="yoga-stats-bar">
+                <div class="yoga-stat-card">
+                    <h3>8+ विधाएँ</h3>
+                    <p>हठ, हॉट योग, अष्टांग, चिकित्सा व योग निद्रा</p>
+                </div>
+                <div class="yoga-stat-card">
+                    <h3>1-on-1 ध्यान</h3>
+                    <p>आपके शरीर और स्वास्थ्य के अनुसार अभ्यास</p>
+                </div>
+                <div class="yoga-stat-card">
+                    <h3>घर / ऑनलाइन</h3>
+                    <p>सुबह 5:30 से रात 9:00 तक लचीला समय</p>
+                </div>
+                <div class="yoga-stat-card">
+                    <h3>YCB प्रमाणित</h3>
+                    <p>अनुभवी एवं शास्त्रीय योग प्रशिक्षक</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="padding-top: 0;">
+    <!-- ALL YOGA STYLES SECTION -->
+    <section id="yogaProgramsSection" class="section" style="padding-top: 15px;">
         <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
-                
-                <div class="pandit-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
-                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80" alt="Yoga Asanas" style="width: 100%; height: 220px; object-fit: cover;">
-                    <div style="padding: 2rem;">
-                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #4ade80;">पारंपरिक हठ योग</h3>
-                        <p style="color: #94a3b8; margin-bottom: 20px; line-height: 1.6;">शारीरिक लचीलापन, वजन कम करने और इम्युनिटी बढ़ाने के लिए व्यक्तिगत आसन और सूर्य नमस्कार अभ्यास।</p>
-                        <button class="book-btn shimmer" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #16a34a, #4ade80);" onclick="window.open('https://wa.me/919413678955?text=नमस्ते! मुझे हठ योग की पर्सनल क्लास बुक करनी है।', '_blank')">
-                            <i class="fab fa-whatsapp"></i> डेमो क्लास बुक करें
-                        </button>
-                    </div>
-                </div>
+            <h2 style="color: white; margin-bottom: 1.2rem; font-size: 2rem; border-left: 4px solid #4ade80; padding-left: 15px;">विभिन्न योग विधाएँ एवं अभ्यास</h2>
 
-                <div class="pandit-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
-                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Meditation" style="width: 100%; height: 220px; object-fit: cover;">
-                    <div style="padding: 2rem;">
-                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #4ade80;">ध्यान एवं प्राणायाम</h3>
-                        <p style="color: #94a3b8; margin-bottom: 20px; line-height: 1.6;">तनाव, एंग्जायटी (Anxiety) और डिप्रेशन दूर करने के लिए वैदिक मंत्रोच्चार के साथ नाड़ी शोधन और डीप मेडिटेशन।</p>
-                        <button class="book-btn shimmer" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #16a34a, #4ade80);" onclick="window.open('https://wa.me/919413678955?text=नमस्ते! मुझे ध्यान एवं प्राणायाम की क्लास बुक करनी है।', '_blank')">
-                            <i class="fab fa-whatsapp"></i> डेमो क्लास बुक करें
-                        </button>
-                    </div>
-                </div>
+            <div class="yoga-filter-bar">
+                <button type="button" class="yoga-filter-btn active" onclick="filterYoga('all', this)">सभी योग प्रकार</button>
+                <button type="button" class="yoga-filter-btn" onclick="filterYoga('fitness', this)">हॉट योग, अष्टांग व फिटनेस</button>
+                <button type="button" class="yoga-filter-btn" onclick="filterYoga('traditional', this)">हठ योग व सूर्य नमस्कार</button>
+                <button type="button" class="yoga-filter-btn" onclick="filterYoga('healing', this)">चिकित्सा, ध्यान व योग निद्रा</button>
+            </div>
 
-                <div class="pandit-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
-                    <img src="https://images.unsplash.com/photo-1599901860904-17e08c3d4e0e?w=800&q=80" alt="Therapeutic Yoga" style="width: 100%; height: 220px; object-fit: cover;">
-                    <div style="padding: 2rem;">
-                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #4ade80;">थेरेप्यूटिक (चिकित्सा) योग</h3>
-                        <p style="color: #94a3b8; margin-bottom: 20px; line-height: 1.6;">बैक पेन, सर्वाइकल, थायराइड, डायबिटीज और पीसीओडी (PCOD) जैसी समस्याओं के लिए विशेष चिकित्सा योग।</p>
-                        <button class="book-btn shimmer" style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #16a34a, #4ade80);" onclick="window.open('https://wa.me/919413678955?text=नमस्ते! मुझे थेरेप्यूटिक (चिकित्सा) योग की क्लास बुक करनी है।', '_blank')">
-                            <i class="fab fa-whatsapp"></i> डेमो क्लास बुक करें
-                        </button>
-                    </div>
-                </div>
+            <div class="yoga-cards-grid" id="yogaCardsGrid"></div>
 
+            <!-- HOT YOGA SPECIAL FEATURE SPOTLIGHT -->
+            <div class="hot-yoga-spotlight">
+                <div>
+                    <img data-img="yoga_hot" alt="Hot Yoga Practice">
+                </div>
+                <div>
+                    <span style="display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(251, 146, 60, 0.2); color: #fb923c; font-weight: 800; font-size: 0.82rem; margin-bottom: 10px;">
+                        <i class="fas fa-fire"></i> विशेष आकर्षण • HOT YOGA
+                    </span>
+                    <h2 style="color: #fb923c; font-size: 1.9rem; margin-bottom: 12px;">हॉट योग (Hot Yoga) — गहन डिटॉक्स व लचीलापन</h2>
+                    <p style="color: #e2e8f0; line-height: 1.75; margin-bottom: 14px;">
+                        नियंत्रित गर्म वातावरण में किए जाने वाले विशेष आसनों का क्रम, जो मांसपेशियों की जकड़न को तेज़ी से खोलता है, पसीने के माध्यम से शरीर का प्राकृतिक डिटॉक्स करता है और कैलोरी बर्न व सहनशक्ति (Stamina) को बढ़ाता है।
+                    </p>
+                    <ul class="yoga-benefits-list">
+                        <li><i class="fas fa-fire-alt" style="color:#fb923c;"></i> मांसपेशियों का गहरा लचीलापन और जोड़ों की जकड़न में राहत</li>
+                        <li><i class="fas fa-fire-alt" style="color:#fb923c;"></i> तेज़ मेटाबॉलिज़्म, वजन नियंत्रण और हृदय-श्वसन क्षमता में सुधार</li>
+                        <li><i class="fas fa-fire-alt" style="color:#fb923c;"></i> प्रशिक्षित योगाचार्य की निगरानी में सुरक्षित श्वास व हाइड्रेशन गाइड</li>
+                    </ul>
+                    <button type="button" class="book-btn shimmer" style="padding: 0.95rem 1.8rem; background: linear-gradient(135deg, #ea580c, #fb923c);" onclick="bookYogaWhatsApp('हॉट योग (Hot Yoga)')">
+                        <i class="fab fa-whatsapp"></i> हॉट योग सत्र बुक करें
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- INSTRUCTORS SECTION -->
     <section class="section" style="background: rgba(255,255,255,0.02);">
         <div class="container">
-            <h2 style="color: white; margin-bottom: 3rem; text-align: center; font-size: 2.5rem;">हमारे प्रमाणित <span style="color: #4ade80;">योगाचार्य</span></h2>
-            
+            <h2 style="color: white; margin-bottom: 2.5rem; text-align: center; font-size: 2.3rem;">हमारे प्रमाणित <span style="color: #4ade80;">योगाचार्य</span></h2>
+
             <div class="pandits-grid">
                 <div class="pandit-card">
                     <div class="pandit-avatar" style="background: linear-gradient(135deg, #16a34a, #4ade80);">🧘‍♂️</div>
                     <h3>आचार्य पतंजलि</h3>
                     <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>5.0</span></div>
-                    <p>15+ वर्ष का अनुभव। हठ योग और अष्टांग योग विशेषज्ञ। आयुष मंत्रालय (YCB) से प्रमाणित।</p>
+                    <p>15+ वर्ष का अनुभव। पारंपरिक हठ योग, हॉट योग और अष्टांग योग विशेषज्ञ। आयुष मंत्रालय (YCB) से प्रमाणित।</p>
                 </div>
                 <div class="pandit-card">
                     <div class="pandit-avatar" style="background: linear-gradient(135deg, #16a34a, #4ade80);">🧘‍♀️</div>
                     <h3>योगिनी सौम्या</h3>
                     <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span></div>
-                    <p>गर्भावस्था (Prenatal) योग और तनाव प्रबंधन (Stress Management) में विशेष योग्यता।</p>
+                    <p>चिकित्सा योग, योग निद्रा, गर्भावस्था (Prenatal) योग और तनाव प्रबंधन में विशेष योग्यता।</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- CUSTOM PERSONAL YOGA BOOKING FORM -->
+    <section id="yogaBookingSection" class="section" style="padding-top: 30px;">
+        <div class="container">
+            <div class="yoga-booking-panel">
+                <h2 style="color: #4ade80; font-size: 1.85rem; margin-bottom: 8px;"><i class="fas fa-leaf"></i> अपनी पर्सनल योग क्लास शेड्यूल करें</h2>
+                <p style="color: #cbd5e1;">अपना लक्ष्य और पसंदीदा समय चुनें — हमारे योगाचार्य आपसे संपर्क कर निःशुल्क डेमो सत्र तय करेंगे।</p>
+
+                <div class="yoga-form-grid">
+                    <div>
+                        <label style="color:#4ade80; font-weight:600;">आपका नाम</label>
+                        <input type="text" id="yogaUserName" class="yoga-input" placeholder="अपना नाम लिखें">
+                    </div>
+                    <div>
+                        <label style="color:#4ade80; font-weight:600;">योग विधा चुनें</label>
+                        <select id="yogaStyleSelect" class="yoga-input">
+                            <option value="हॉट योग (Hot Yoga)">हॉट योग (Hot Yoga)</option>
+                            <option value="पारंपरिक हठ योग">पारंपरिक हठ योग</option>
+                            <option value="ध्यान एवं प्राणायाम">ध्यान एवं प्राणायाम</option>
+                            <option value="थेरेप्यूटिक (चिकित्सा) योग">थेरेप्यूटिक (चिकित्सा) योग</option>
+                            <option value="योग निद्रा (Deep Relaxation)">योग निद्रा (Deep Relaxation)</option>
+                            <option value="अष्टांग एवं पावर योग">अष्टांग एवं पावर योग</option>
+                            <option value="सूर्य नमस्कार एवं प्रातः साधना">सूर्य नमस्कार एवं प्रातः साधना</option>
+                            <option value="गर्भावस्था (Prenatal) एवं महिला योग">गर्भावस्था (Prenatal) एवं महिला योग</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color:#4ade80; font-weight:600;">कक्षा का माध्यम</label>
+                        <select id="yogaModeSelect" class="yoga-input">
+                            <option value="ऑनलाइन लाइव (1-on-1)">ऑनलाइन लाइव (1-on-1)</option>
+                            <option value="घर पर विज़िट (Home Visit)">घर पर विज़िट (Home Visit)</option>
+                            <option value="ग्रुप बैच">ग्रुप बैच</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color:#4ade80; font-weight:600;">पसंदीदा समय</label>
+                        <select id="yogaTimeSelect" class="yoga-input">
+                            <option value="सुबह 06:00 - 08:00 AM">सुबह 06:00 - 08:00 AM</option>
+                            <option value="सुबह 08:00 - 10:00 AM">सुबह 08:00 - 10:00 AM</option>
+                            <option value="शाम 05:00 - 07:00 PM">शाम 05:00 - 07:00 PM</option>
+                            <option value="रात्रि 07:00 - 09:00 PM">रात्रि 07:00 - 09:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <button type="button" class="book-btn shimmer" style="padding: 1.05rem 2.4rem; background: linear-gradient(135deg, #16a34a, #4ade80); color: #06140c;" onclick="submitYogaBookingForm()">
+                        <i class="fab fa-whatsapp"></i> WhatsApp पर डेमो बुक करें
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAIL MODAL -->
+    <div id="yogaDetailModal" class="yoga-modal" onclick="closeYogaModal()">
+        <div class="yoga-modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="yoga-modal-close" onclick="closeYogaModal()" aria-label="बंद करें">&times;</button>
+            <div id="yogaModalBody"></div>
+        </div>
+    </div>
+
+    <script src="gallery-data.js"></script>
     <script src="script.js"></script>
+    <script>
+        const YOGA_PROGRAMS = [
+            {
+                id: "hot_yoga",
+                cat: "fitness",
+                imgKey: "yoga_hot",
+                fallbackUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80",
+                badge: "🔥 हॉट योग (Hot Yoga)",
+                isHot: true,
+                title: "हॉट योग (Hot Yoga)",
+                desc: "नियंत्रित गर्म वातावरण में गतिशील व स्थिर आसनों का क्रम, जिससे शरीर की जकड़न खुलती है, पसीने से डिटॉक्स होता है और सहनशक्ति बढ़ती है।",
+                benefits: [
+                    "गहरा लचीलापन व मांसपेशियों की जकड़न में राहत",
+                    "तेज़ कैलोरी बर्न, डिटॉक्स और स्टैमिना वृद्धि",
+                    "श्वास नियंत्रण व मानसिक एकाग्रता"
+                ],
+                asanas: "ताड़ासन, उत्कटासन, गरुड़ासन, त्रिकोणासन, भुजंगासन, धनुरासन एवं शवासन"
+            },
+            {
+                id: "hatha_yoga",
+                cat: "traditional",
+                imgKey: "yoga_hatha",
+                fallbackUrl: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80",
+                badge: "पारंपरिक आधार",
+                isHot: false,
+                title: "पारंपरिक हठ योग",
+                desc: "शरीर और मन के संतुलन के लिए शास्त्रीय आसन, षट्कर्म और बंध-मुद्राओं का क्रमबद्ध अभ्यास। शुरुआती साधकों के लिए सर्वोत्तम।",
+                benefits: [
+                    "रीढ़ की हड्डी और जोड़ों की मजबूती",
+                    "पाचन तंत्र व रोग प्रतिरोधक क्षमता में सुधार",
+                    "सही बॉडी पोस्चर और ऊर्जा संतुलन"
+                ],
+                asanas: "वृक्षासन, पश्चिमोत्तानासन, अर्धमत्स्येन्द्रासन, सेतुबंधासन, सर्वांगासन"
+            },
+            {
+                id: "meditation_pranayama",
+                cat: "healing",
+                imgKey: "yoga_meditation",
+                fallbackUrl: "https://images.unsplash.com/photo-1506126613408-eca07ce868773?w=800&q=80",
+                badge: "मानसिक शांति",
+                isHot: false,
+                title: "ध्यान एवं प्राणायाम",
+                desc: "तनाव, बेचैनी और अनिद्रा दूर करने के लिए अनुलोम-विलोम, भ्रामरी, नाड़ी शोधन और वैदिक मंत्र-ध्यान।",
+                benefits: [
+                    "तनाव, एंग्जायटी और क्रोध पर नियंत्रण",
+                    "फेफड़ों की क्षमता और ऑक्सीजन स्तर में वृद्धि",
+                    "गहरी एकाग्रता व भावनात्मक स्थिरता"
+                ],
+                asanas: "नाड़ी शोधन, भ्रामरी, कपालभाति, उज्जायी प्राणायाम एवं सोऽहम् ध्यान"
+            },
+            {
+                id: "therapeutic_yoga",
+                cat: "healing",
+                imgKey: "yoga_therapy",
+                fallbackUrl: "https://images.unsplash.com/photo-1599901860904-17e08c3d4e0e?w=800&q=80",
+                badge: "चिकित्सा योग",
+                isHot: false,
+                title: "थेरेप्यूटिक (चिकित्सा) योग",
+                desc: "कमर दर्द, सर्वाइकल, थायराइड, मधुमेह, उच्च रक्तचाप और PCOD के लिए सुरक्षित व लक्षित योग अभ्यास।",
+                benefits: [
+                    "कमर व गर्दन दर्द में बिना झटके के आराम",
+                    "हार्मोनल संतुलन और मेटाबॉलिज़्म सुधार",
+                    "व्यक्तिगत स्वास्थ्य रिपोर्ट के अनुसार कस्टम रूटीन"
+                ],
+                asanas: "मार्जरीआसन, मकरासन, भुजंगासन, बद्धकोणासन, विपरीतकराणी"
+            },
+            {
+                id: "yoga_nidra",
+                cat: "healing",
+                imgKey: "yoga_nidra",
+                fallbackUrl: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80",
+                badge: "डीप रिलैक्सेशन",
+                isHot: false,
+                title: "योग निद्रा (Yogic Sleep)",
+                desc: "जाग्रत और निद्रा के मध्य की चेतन विश्राम अवस्था — 30 मिनट का अभ्यास कई घंटों की गहरी नींद जैसा विश्राम देता है।",
+                benefits: [
+                    "अनिद्रा (Insomnia) और मानसिक थकान से मुक्ति",
+                    "अवचेतन मन की शांति और स्मरण शक्ति में वृद्धि",
+                    "ब्लड प्रेशर और हृदय गति का संतुलन"
+                ],
+                asanas: "शवासन में संकल्प, अंग-न्यास, श्वास-सजगता एवं मानस दर्शन"
+            },
+            {
+                id: "ashtanga_power",
+                cat: "fitness",
+                imgKey: "yoga_ashtanga",
+                fallbackUrl: "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=800&q=80",
+                badge: "शक्ति व प्रवाह",
+                isHot: false,
+                title: "अष्टांग एवं पावर योग",
+                desc: "श्वास और गति के तालमेल (विन्यास प्रवाह) के साथ शरीर की ताकत, कोर स्ट्रेंथ और सहनशक्ति बढ़ाने वाला अभ्यास।",
+                benefits: [
+                    "कोर मसल्स और बाजुओं-पैरों की मजबूती",
+                    "शरीर का सुगठित आकार और उच्च ऊर्जा",
+                    "संतुलन व शारीरिक फुर्ती"
+                ],
+                asanas: "सूर्य नमस्कार A & B, वीरभद्रासन I-II, चतुरंग दण्डासन, नावासन"
+            },
+            {
+                id: "surya_namaskar",
+                cat: "traditional",
+                imgKey: "yoga_surya",
+                fallbackUrl: "https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=800&q=80",
+                badge: "प्रातः साधना",
+                isHot: false,
+                title: "सूर्य नमस्कार एवं प्रातः साधना",
+                desc: "12 मंत्रों और 12 आसनों के साथ संपूर्ण शरीर का व्यायाम — सुबह की शुरुआत ऊर्जा और सकारात्मकता के साथ।",
+                benefits: [
+                    "सिर्फ 20 मिनट में पूरे शरीर का व्यायाम",
+                    "रक्त संचार और रीढ़ की लचक में सुधार",
+                    "दिनभर ताज़गी और स्फूर्ति"
+                ],
+                asanas: "प्रणामासन से ताड़ासन तक 12 मंत्रयुक्त सूर्य नमस्कार चक्र"
+            },
+            {
+                id: "prenatal_yoga",
+                cat: "healing",
+                imgKey: "yoga_prenatal",
+                fallbackUrl: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=800&q=80",
+                badge: "महिला स्वास्थ्य",
+                isHot: false,
+                title: "गर्भावस्था (Prenatal) एवं महिला योग",
+                desc: "गर्भवती माताओं और महिलाओं के लिए सौम्य आसन, श्रोणि (Pelvic) मजबूती और शांत श्वास अभ्यास।",
+                benefits: [
+                    "कमर दर्द व पैरों की सूजन में राहत",
+                    "माँ और शिशु के लिए शांत व सकारात्मक वातावरण",
+                    "तिमाही (Trimester) के अनुसार सुरक्षित अभ्यास"
+                ],
+                asanas: "सुखासन, तितली आसन, ताड़ासन, अनुलोम-विलोम एवं भ्रामरी"
+            }
+        ];
+
+        let activeYogaFilter = "all";
+
+        function resolveYogaImageSrc(item) {
+            if (typeof SITE_IMAGES !== "undefined" && SITE_IMAGES[item.imgKey]) {
+                return SITE_IMAGES[item.imgKey];
+            }
+            return "gallery/yoga-" + item.id.replace("_yoga", "") + ".jpg";
+        }
+
+        function filterYoga(catKey, btnEl) {
+            activeYogaFilter = catKey;
+            document.querySelectorAll(".yoga-filter-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            renderYogaCards();
+        }
+
+        function renderYogaCards() {
+            const grid = document.getElementById("yogaCardsGrid");
+            const filtered = YOGA_PROGRAMS.filter(item => activeYogaFilter === "all" || item.cat === activeYogaFilter);
+
+            grid.innerHTML = filtered.map((item) => {
+                const imgSrc = resolveYogaImageSrc(item);
+                return `
+                    <div class="yoga-program-card ${item.isHot ? "hot-yoga-highlight" : ""}">
+                        <div class="yoga-img-wrap">
+                            <img src="${imgSrc}"
+                                 data-img="${item.imgKey}"
+                                 alt="${item.title}"
+                                 onerror="this.onerror=null; this.src='${item.fallbackUrl}';">
+                            <span class="yoga-badge ${item.isHot ? "hot-badge" : ""}">${item.badge}</span>
+                        </div>
+                        <div class="yoga-card-body">
+                            <h3 style="font-size: 1.42rem; margin-bottom: 10px; color: ${item.isHot ? "#fb923c" : "#4ade80"};">${item.title}</h3>
+                            <p style="color: #cbd5e1; margin-bottom: 14px; line-height: 1.65;">${item.desc}</p>
+                            <ul class="yoga-benefits-list">
+                                ${item.benefits.map(b => `<li><i class="fas fa-check-circle"></i>${b}</li>`).join("")}
+                            </ul>
+                            <div class="yoga-btn-group">
+                                <button type="button" class="book-btn shimmer" style="flex: 1; padding: 0.85rem 1rem; font-size: 0.92rem; background: ${item.isHot ? "linear-gradient(135deg, #ea580c, #fb923c)" : "linear-gradient(135deg, #16a34a, #4ade80)"}; color: #07140d;" onclick="bookYogaWhatsApp('${item.title}')">
+                                    <i class="fab fa-whatsapp"></i> डेमो बुक करें
+                                </button>
+                                <button type="button" class="yoga-detail-btn" onclick="openYogaModal('${item.id}')">
+                                    <i class="fas fa-info-circle"></i> विवरण
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Hot Yoga spotlight इमेज पर भी फ़ॉलबैक लगाएं ताकि gallery/yoga-hot.jpg डालते ही दिखे
+            const spotlightImg = document.querySelector(".hot-yoga-spotlight img[data-img='yoga_hot']");
+            if (spotlightImg) {
+                const hotItem = YOGA_PROGRAMS.find(x => x.id === "hot_yoga");
+                spotlightImg.src = resolveYogaImageSrc(hotItem);
+                spotlightImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = hotItem.fallbackUrl;
+                };
+            }
+        }
+
+        function openYogaModal(id) {
+            const item = YOGA_PROGRAMS.find(x => x.id === id);
+            if (!item) return;
+
+            document.getElementById("yogaModalBody").innerHTML = `
+                <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(74,222,128,0.15); color:#4ade80; font-weight:700; font-size:0.82rem; margin-bottom:10px;">${item.badge}</span>
+                <h2 style="color: #4ade80; font-size: 1.65rem; margin-bottom: 10px;">${item.title}</h2>
+                <p style="color: #e2e8f0; line-height: 1.75; margin-bottom: 1rem;">${item.desc}</p>
+                <h4 style="color: #4ade80; margin-bottom: 6px;"><i class="fas fa-heart"></i> प्रमुख लाभ:</h4>
+                <ul style="color: #cbd5e1; line-height: 1.85; padding-left: 20px; margin-bottom: 1rem;">
+                    ${item.benefits.map(b => `<li>${b}</li>`).join("")}
+                </ul>
+                <p style="padding: 12px 14px; border-radius: 12px; background: rgba(74, 222, 128, 0.1); border-left: 4px solid #4ade80; margin-bottom: 1.4rem;">
+                    <strong style="color:#4ade80;">प्रमुख आसन एवं अभ्यास:</strong> ${item.asanas}
+                </p>
+                <button type="button" class="book-btn shimmer" style="width:100%; padding:0.95rem; background: linear-gradient(135deg, #16a34a, #4ade80); color:#06140c;" onclick="bookYogaWhatsApp('${item.title}')">
+                    <i class="fab fa-whatsapp"></i> इस योग सत्र के लिए डेमो बुक करें
+                </button>
+            `;
+            document.getElementById("yogaDetailModal").classList.add("open");
+        }
+
+        function closeYogaModal() {
+            document.getElementById("yogaDetailModal").classList.remove("open");
+        }
+
+        function bookYogaWhatsApp(styleTitle) {
+            const msg = `नमस्ते! मुझे *${styleTitle}* की पर्सनल डेमो क्लास बुक करनी है।`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function submitYogaBookingForm() {
+            const name = document.getElementById("yogaUserName").value.trim() || "योग साधक";
+            const style = document.getElementById("yogaStyleSelect").value;
+            const mode = document.getElementById("yogaModeSelect").value;
+            const time = document.getElementById("yogaTimeSelect").value;
+
+            const msg = `नमस्ते! मुझे पर्सनल योग क्लास बुक करनी है:\n• नाम: ${name}\n• योग विधा: ${style}\n• माध्यम: ${mode}\n• पसंदीदा समय: ${time}`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeYogaModal();
+        });
+
+        document.addEventListener("DOMContentLoaded", renderYogaCards);
+    </script>
 </body>
 </html>
