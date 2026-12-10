@@ -228,18 +228,27 @@
                 </div>
 
                 <div id="horoscope2027QuartersBox" class="horoscope-pillar-box" style="margin-top: 1.1rem; border-color: rgba(74, 222, 128, 0.35);">
-    <button type="button"
-            onclick="toggle2027QuartersExpand()"
-            style="width: 100%; background: none; border: none; color: #4ade80; font-size: 1.05rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 0; text-align: left;">
-        <span><i class="fas fa-calendar-alt"></i> वर्ष 2027 तिमाही झलक (Q1 – Q4) — क्लिक करके देखें</span>
-        <i id="q2027Chevron" class="fas fa-chevron-down"></i>
-    </button>
+                    <button type="button"
+                            onclick="toggle2027QuartersExpand()"
+                            style="width: 100%; background: none; border: none; color: #4ade80; font-size: 1.05rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 0; text-align: left;">
+                        <span><i class="fas fa-calendar-alt"></i> वर्ष 2027 तिमाही झलक (Q1 – Q4) — क्लिक करके देखें</span>
+                        <i id="q2027Chevron" class="fas fa-chevron-down"></i>
+                    </button>
 
-    <div id="q2027ExpandArea" style="display: none; margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid rgba(255,255,255,0.12);">
-        <p id="q2027Text"></p>
-        <div id="q2027BreakdownList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin-top: 0.9rem;"></div>
-    </div>
+                    <div id="q2027ExpandArea" style="display: none; margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid rgba(255,255,255,0.12);">
+                        <p id="q2027Text"></p>
+                        <div id="q2027BreakdownList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin-top: 0.9rem;"></div>
+                    </div>
+                </div>
 
+                <div class="horoscope-footer-actions">
+                    <button type="button" class="book-btn shimmer" style="width: auto; padding: 0.95rem 2rem;" onclick="consultAstroWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> विस्तृत कुंडली / 2027 परामर्श लें
+                    </button>
+                    <button type="button" onclick="closeHoroscope()" class="book-btn" style="width: auto; padding: 0.95rem 2rem; background: rgba(255,255,255,0.12);">
+                        <i class="fas fa-arrow-left"></i> सभी राशियों पर वापस जाएं
+                    </button>
+                </div>
             </div>
 
             <!-- 12 Zodiac Cards Grid -->
@@ -249,64 +258,6 @@
 
     <script src="script.js"></script>
     <script>
-        function toggle2027QuartersExpand() {
-    const area = document.getElementById("q2027ExpandArea");
-    const chevron = document.getElementById("q2027Chevron");
-    if (!area) return;
-
-    const isOpen = area.style.display === "block";
-    area.style.display = isOpen ? "none" : "block";
-    if (chevron) {
-        chevron.className = isOpen ? "fas fa-chevron-down" : "fas fa-chevron-up";
-    }
-}
-
-function render2027QuarterCards(signKey) {
-    const raw = QUARTERS_2027_NOTES[signKey] || "";
-    const listEl = document.getElementById("q2027BreakdownList");
-    if (!listEl) return;
-
-    const parts = raw.split(/(?=Q[1-4]\s*\()/g).map(s => s.trim()).filter(Boolean);
-    if (!parts.length) {
-        listEl.innerHTML = "";
-        return;
-    }
-
-    listEl.innerHTML = parts.map((chunk) => `
-        <div style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.25); border-radius: 12px; padding: 0.8rem; font-size: 0.88rem; line-height: 1.55;">
-            ${chunk}
-        </div>
-    `).join("");
-}
-
-function populateDetailCard(signKey, mode) {
-    const z = ZODIAC_DATA[signKey];
-    if (!z) return;
-    const periodObj = mode === "2027" ? z.y2027 : z.today;
-    const periodLabel = mode === "2027" ? "वर्ष 2027 वार्षिक राशिफल" : "आज का दैनिक राशिफल";
-
-    document.getElementById("horoscopeTitle").textContent = `${z.symbol} ${z.name} — ${periodLabel}`;
-    document.getElementById("horoscopeMetaLine").textContent = `राशि स्वामी: ${z.lord} | तत्व: ${z.element}`;
-    document.getElementById("horoscopeSummaryText").textContent = periodObj.summary;
-    document.getElementById("horoscopeCareer").textContent = periodObj.career;
-    document.getElementById("horoscopeFinance").textContent = periodObj.finance;
-    document.getElementById("horoscopeFamily").textContent = periodObj.family;
-    document.getElementById("horoscopeHealth").textContent = periodObj.health;
-    document.getElementById("horoscopeRemedy").textContent = periodObj.remedy;
-
-    const qEl = document.getElementById("q2027Text");
-    if (qEl) {
-        qEl.textContent = QUARTERS_2027_NOTES[signKey] || "";
-    }
-    render2027QuarterCards(signKey);
-
-    document.getElementById("horoscopeColor").textContent = z.color;
-    document.getElementById("horoscopeNumber").textContent = z.number;
-    document.getElementById("horoscopeDay").textContent = z.day;
-
-    document.getElementById("modalToggleToday").classList.toggle("active", mode === "today");
-    document.getElementById("modalToggle2027").classList.toggle("active", mode === "2027");
-}
         const ZODIAC_DATA = {
             aries: {
                 symbol: "♈",
@@ -637,6 +588,36 @@ function populateDetailCard(signKey, mode) {
         let activeMode = "today";
         let selectedSignKey = null;
 
+        function toggle2027QuartersExpand() {
+            const area = document.getElementById("q2027ExpandArea");
+            const chevron = document.getElementById("q2027Chevron");
+            if (!area) return;
+
+            const isOpen = area.style.display === "block";
+            area.style.display = isOpen ? "none" : "block";
+            if (chevron) {
+                chevron.className = isOpen ? "fas fa-chevron-down" : "fas fa-chevron-up";
+            }
+        }
+
+        function render2027QuarterCards(signKey) {
+            const raw = QUARTERS_2027_NOTES[signKey] || "";
+            const listEl = document.getElementById("q2027BreakdownList");
+            if (!listEl) return;
+
+            const parts = raw.split(/(?=Q[1-4]\s*\()/g).map((s) => s.trim()).filter(Boolean);
+            if (!parts.length) {
+                listEl.innerHTML = "";
+                return;
+            }
+
+            listEl.innerHTML = parts.map((chunk) => `
+                <div style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.25); border-radius: 12px; padding: 0.8rem; font-size: 0.88rem; line-height: 1.55;">
+                    ${chunk}
+                </div>
+            `).join("");
+        }
+
         function getZodiacKeyByDate(month, day) {
             if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "aries";
             if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "taurus";
@@ -733,6 +714,7 @@ function populateDetailCard(signKey, mode) {
             if (qEl) {
                 qEl.textContent = QUARTERS_2027_NOTES[signKey] || "";
             }
+            render2027QuarterCards(signKey);
 
             document.getElementById("horoscopeColor").textContent = z.color;
             document.getElementById("horoscopeNumber").textContent = z.number;
