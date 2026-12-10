@@ -7,6 +7,207 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .academy-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2.2rem;
+        }
+
+        .highlight-pill-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(253, 203, 110, 0.3);
+            border-radius: 16px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .highlight-pill-card h3 {
+            color: var(--gold, #FDCB6E);
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .highlight-pill-card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .course-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .course-filter-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .course-filter-btn.active,
+        .course-filter-btn:hover {
+            background: var(--accent, #ff6b35);
+            border-color: var(--accent, #ff6b35);
+            color: #fff;
+        }
+
+        .course-meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .course-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(253, 203, 110, 0.14);
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            color: var(--gold, #FDCB6E);
+        }
+
+        .course-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .syllabus-outline-btn {
+            padding: 0.75rem 1.1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(253, 203, 110, 0.45);
+            background: rgba(253, 203, 110, 0.1);
+            color: var(--gold, #FDCB6E);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .syllabus-outline-btn:hover {
+            background: rgba(253, 203, 110, 0.22);
+        }
+
+        /* Sutra & Mantra Practice Box */
+        .sutra-showcase {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.12), rgba(253, 203, 110, 0.08));
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            border-radius: 22px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .sutra-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+
+        .sutra-tab-btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sutra-tab-btn.active {
+            background: var(--gold, #FDCB6E);
+            color: #140d1f;
+            border-color: var(--gold, #FDCB6E);
+        }
+
+        .sutra-display-box {
+            background: rgba(12, 8, 22, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 1.4rem;
+            line-height: 1.85;
+        }
+
+        /* Demo Admission Form */
+        .demo-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .demo-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(16, 11, 28, 0.9);
+            color: #fff;
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        /* Syllabus Modal */
+        .syllabus-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 5, 16, 0.86);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            padding: 1.5rem;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .syllabus-modal.open {
+            display: flex;
+        }
+
+        .syllabus-modal-card {
+            width: 100%;
+            max-width: 680px;
+            background: #181126;
+            border: 1px solid rgba(253, 203, 110, 0.45);
+            border-radius: 22px;
+            padding: 2rem;
+            color: #fff;
+            position: relative;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .syllabus-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -17,92 +218,365 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="books.html"><i class="fas fa-book-open"></i> धर्म ग्रंथ</a></li>
+                <li><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> पूजा टूल्स</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section" style="padding-top: 150px; padding-bottom: 50px;">
+    <!-- HERO SECTION -->
+    <section class="section" style="padding-top: 145px; padding-bottom: 45px;">
         <div class="container">
             <div class="section-header">
-                <h1 class="section-title">संस्कृत एवं शास्त्र <span style="color: var(--accent);">प्रशिक्षण</span></h1>
-                <p class="section-subtitle">देवभाषा संस्कृत सीखें और प्राचीन भारतीय शास्त्रों के गूढ़ ज्ञान को हमारे विद्वान आचार्यों के साथ समझें। ऑनलाइन लाइव कक्षाएं और ऑफलाइन मार्गदर्शन।</p>
-            </div>
-        </div>
-    </section>
+                <h1 class="section-title">संस्कृत एवं शास्त्र <span style="color: var(--accent);">प्रशिक्षण पीठ</span></h1>
+                <p class="section-subtitle">देवभाषा संस्कृत, पाणिनीय व्याकरण, वैदिक कर्मकांड, ज्योतिष और भारतीय दर्शन का प्रामाणिक शिक्षण — ऑनलाइन लाइव कक्षाओं एवं आवासीय गुरुकुल मार्गदर्शन के साथ।</p>
 
-    <section class="section" style="padding-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 2rem; font-size: 2rem; border-left: 4px solid var(--gold); padding-left: 15px;">संस्कृत भाषा पाठ्यक्रम</h2>
-            
-            <div class="services-grid">
-                <div class="service-card" style="text-align: left; padding: 2rem;">
-                    <div class="service-icon" style="margin: 0 0 1.5rem 0;"><i class="fas fa-comments"></i></div>
-                    <h3 style="color: var(--gold); font-size: 1.5rem; margin-bottom: 10px;">संस्कृत संभाषण (Spoken Sanskrit)</h3>
-                    <p style="color: #94a3b8; line-height: 1.6; margin-bottom: 20px;">शुरुआती स्तर के छात्रों के लिए। दैनिक जीवन में संस्कृत बोलना, समझना और श्लोक उच्चारण का शुद्ध अभ्यास।</p>
-                    <button class="book-btn" style="padding: 0.8rem 1.5rem; font-size: 1rem;" onclick="window.open('https://wa.me/919876543210?text=नमस्ते! मुझे संस्कृत संभाषण कोर्स में प्रवेश लेना है।', '_blank')">प्रवेश लें</button>
-                </div>
-
-                <div class="service-card" style="text-align: left; padding: 2rem; border-color: var(--accent);">
-                    <div class="service-icon" style="margin: 0 0 1.5rem 0; background: linear-gradient(135deg, var(--gold), var(--primary));"><i class="fas fa-pen-nib"></i></div>
-                    <h3 style="color: var(--gold); font-size: 1.5rem; margin-bottom: 10px;">पाणिनीय व्याकरण</h3>
-                    <p style="color: #94a3b8; line-height: 1.6; margin-bottom: 20px;">महर्षि पाणिनी के सूत्रों का गहन अध्ययन। कृदंत प्रत्यय (Kṛdanta pratyayas), शब्द निर्माण और वाक्य संरचना की वैज्ञानिक विधि सीखें।</p>
-                    <button class="book-btn" style="padding: 0.8rem 1.5rem; font-size: 1rem;" onclick="window.open('https://wa.me/919876543210?text=नमस्ते! मुझे पाणिनीय व्याकरण कोर्स में प्रवेश लेना है।', '_blank')">प्रवेश लें</button>
-                </div>
-
-                <div class="service-card" style="text-align: left; padding: 2rem;">
-                    <div class="service-icon" style="margin: 0 0 1.5rem 0;"><i class="fas fa-scroll"></i></div>
-                    <h3 style="color: var(--gold); font-size: 1.5rem; margin-bottom: 10px;">साहित्य एवं काव्य</h3>
-                    <p style="color: #94a3b8; line-height: 1.6; margin-bottom: 20px;">कालिदास, भास और भवभूति के महाकाव्यों का रसास्वादन। संस्कृत साहित्य के सौंदर्य और छंदों का अध्ययन।</p>
-                    <button class="book-btn" style="padding: 0.8rem 1.5rem; font-size: 1rem;" onclick="window.open('https://wa.me/919876543210?text=नमस्ते! मुझे संस्कृत साहित्य कोर्स में प्रवेश लेना है।', '_blank')">प्रवेश लें</button>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1.6rem;">
+                    <a href="#demoAdmissionSection" class="book-btn shimmer" style="text-decoration: none; padding: 0.95rem 2rem;">
+                        <i class="fas fa-graduation-cap"></i> निःशुल्क डेमो कक्षा बुक करें
+                    </a>
+                    <a href="#coursesSection" class="syllabus-outline-btn" style="text-decoration: none; padding: 0.95rem 1.8rem;">
+                        <i class="fas fa-layer-group"></i> सभी पाठ्यक्रम देखें
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section class="section" style="background: rgba(255,255,255,0.02);">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 2rem; font-size: 2rem; border-left: 4px solid var(--gold); padding-left: 15px;">शास्त्र एवं दर्शन अध्ययन</h2>
-            
-            <div class="pandits-grid">
-                <div class="pandit-card" style="padding: 2.5rem 2rem;">
-                    <h3 style="font-size: 1.8rem; margin-bottom: 15px;">कर्मकांड एवं पौरोहित्य</h3>
-                    <p style="color: #94a3b8; margin-bottom: 20px;">16 संस्कार, विवाह पद्धति, हवन, यज्ञ और रुद्राभिषेक संपन्न कराने का शास्त्रीय एवं प्रायोगिक प्रशिक्षण। एक कुशल पुरोहित बनें।</p>
-                    <ul style="text-align: left; color: #cbd5e1; line-height: 1.8; margin-bottom: 20px; padding-left: 20px;">
-                        <li>मंत्रों का सस्वर उच्चारण</li>
-                        <li>यज्ञ वेदी निर्माण</li>
-                        <li>पूजा विधि का क्रम</li>
-                    </ul>
+            <div class="academy-highlights">
+                <div class="highlight-pill-card">
+                    <h3>100% लाइव</h3>
+                    <p>आचार्यों के साथ सीधा संवाद व शंका समाधान</p>
                 </div>
-
-                <div class="pandit-card" style="padding: 2.5rem 2rem;">
-                    <h3 style="font-size: 1.8rem; margin-bottom: 15px;">वेदांत एवं उपनिषद</h3>
-                    <p style="color: #94a3b8; margin-bottom: 20px;">आदि शंकराचार्य के अद्वैत दर्शन, भगवद्गीता और प्रमुख उपनिषदों का जीवनोपयोगी और दार्शनिक अध्ययन।</p>
-                    <ul style="text-align: left; color: #cbd5e1; line-height: 1.8; margin-bottom: 20px; padding-left: 20px;">
-                        <li>ब्रह्म सूत्र विश्लेषण</li>
-                        <li>आत्म-ज्ञान की खोज</li>
-                        <li>शंका समाधान सत्र</li>
-                    </ul>
+                <div class="highlight-pill-card">
+                    <h3>शून्य से शिखर</h3>
+                    <p>बिना पूर्व ज्ञान के भी सरल क्रमबद्ध शिक्षण</p>
+                </div>
+                <div class="highlight-pill-card">
+                    <h3>शास्त्र-प्रमाणित</h3>
+                    <p>पाणिनीय व गुरुकुल परंपरा पर आधारित पाठ्यक्रम</p>
+                </div>
+                <div class="highlight-pill-card">
+                    <h3>प्रमाण-पत्र</h3>
+                    <p>पाठ्यक्रम पूर्ण होने पर संस्थागत प्रमाण-पत्र</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="padding-top: 50px;">
+    <!-- COURSES SECTION -->
+    <section id="coursesSection" class="section" style="padding-top: 10px;">
         <div class="container">
-            <div class="booking-card" style="text-align: center; border-color: var(--gold); background: linear-gradient(135deg, rgba(253, 203, 110, 0.05), rgba(164, 22, 26, 0.05));">
-                <i class="fas fa-university" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
-                <h2 style="font-size: 2rem; color: white; margin-bottom: 1rem;">हमारा विद्या परिसर (Offline Campus)</h2>
-                <p style="color: #cbd5e1; font-size: 1.2rem; line-height: 1.8; max-width: 800px; margin: 0 auto 2rem;">
-                    जो छात्र गुरुकुल पद्धति से सीधे आचार्यों के सानिध्य में रहकर गहन अध्ययन करना चाहते हैं, वे हमारे आवासीय परिसर में प्रवेश ले सकते हैं।
+            <h2 style="color: white; margin-bottom: 1.2rem; font-size: 2rem; border-left: 4px solid var(--gold); padding-left: 15px;">प्रमुख पाठ्यक्रम (Courses)</h2>
+
+            <div class="course-filter-bar">
+                <button type="button" class="course-filter-btn active" onclick="filterCourses('all', this)">सभी पाठ्यक्रम</button>
+                <button type="button" class="course-filter-btn" onclick="filterCourses('language', this)">भाषा एवं व्याकरण</button>
+                <button type="button" class="course-filter-btn" onclick="filterCourses('ritual', this)">कर्मकांड एवं ज्योतिष</button>
+                <button type="button" class="course-filter-btn" onclick="filterCourses('philosophy', this)">दर्शन एवं साहित्य</button>
+            </div>
+
+            <div class="services-grid" id="coursesGrid"></div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SUTRA & MANTRA CORNER -->
+    <section class="section" style="background: rgba(255,255,255,0.02); padding-top: 40px; padding-bottom: 40px;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 0.8rem; font-size: 1.9rem; border-left: 4px solid var(--gold); padding-left: 15px;">कक्षा की एक झलक: सूत्र एवं मंत्र स्वाध्याय</h2>
+            <p style="color: #cbd5e1; margin-bottom: 1rem;">देखें कि हमारी कक्षाओं में व्याकरण सूत्रों और वैदिक मंत्रों को किस प्रकार सरल और वैज्ञानिक ढंग से पढ़ाया जाता है:</p>
+
+            <div class="sutra-showcase">
+                <div class="sutra-tabs">
+                    <button type="button" class="sutra-tab-btn active" onclick="showSutraSample('maheshwara', this)">माहेश्वर सूत्र (वर्ण-समाम्नाय)</button>
+                    <button type="button" class="sutra-tab-btn" onclick="showSutraSample('panini', this)">पाणिनीय सूत्र पद्धति</button>
+                    <button type="button" class="sutra-tab-btn" onclick="showSutraSample('mantra', this)">वैदिक सस्वर उच्चारण</button>
+                </div>
+                <div id="sutraDisplayBox" class="sutra-display-box"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFLINE CAMPUS + FREE DEMO ADMISSION FORM -->
+    <section id="demoAdmissionSection" class="section" style="padding-top: 50px;">
+        <div class="container">
+            <div class="booking-card" style="text-align: center; border-color: var(--gold); background: linear-gradient(135deg, rgba(253, 203, 110, 0.06), rgba(164, 22, 26, 0.06));">
+                <i class="fas fa-university" style="font-size: 3rem; color: var(--gold); margin-bottom: 0.8rem;"></i>
+                <h2 style="font-size: 2rem; color: white; margin-bottom: 0.8rem;">निःशुल्क डेमो कक्षा एवं परिसर प्रवेश</h2>
+                <p style="color: #cbd5e1; font-size: 1.08rem; line-height: 1.75; max-width: 780px; margin: 0 auto;">
+                    ऑनलाइन लाइव बैच या आवासीय गुरुकुल परिसर (Offline Campus) में प्रवेश लेने से पहले अपनी रुचि का विषय चुनें और हमारे आचार्यों से सीधा मार्गदर्शन प्राप्त करें।
                 </p>
-                <button class="book-btn shimmer" style="width: auto; padding: 1.2rem 3rem;" onclick="window.open('https://wa.me/919876543210?text=नमस्ते! मुझे परिसर के बारे में जानकारी चाहिए।', '_blank')">
-                    परिसर की जानकारी लें
-                </button>
+
+                <div class="demo-form-grid">
+                    <div>
+                        <label style="color: #FDCB6E; font-weight: 600;">छात्र / जिज्ञासु का नाम</label>
+                        <input type="text" id="studentName" class="demo-input" placeholder="अपना पूरा नाम लिखें">
+                    </div>
+                    <div>
+                        <label style="color: #FDCB6E; font-weight: 600;">आपका शहर / राज्य</label>
+                        <input type="text" id="studentCity" class="demo-input" placeholder="जैसे: हैदराबाद / वाराणसी">
+                    </div>
+                    <div>
+                        <label style="color: #FDCB6E; font-weight: 600;">इच्छित पाठ्यक्रम</label>
+                        <select id="studentCourse" class="demo-input">
+                            <option value="संस्कृत संभाषण (Spoken Sanskrit)">संस्कृत संभाषण (Spoken Sanskrit)</option>
+                            <option value="पाणिनीय व्याकरण (अष्टाध्यायी)">पाणिनीय व्याकरण (अष्टाध्यायी)</option>
+                            <option value="कर्मकांड एवं पौरोहित्य">कर्मकांड एवं पौरोहित्य</option>
+                            <option value="फलित एवं सिद्धांत ज्योतिष">फलित एवं सिद्धांत ज्योतिष</option>
+                            <option value="वेदांत, गीता एवं उपनिषद">वेदांत, गीता एवं उपनिषद</option>
+                            <option value="संस्कृत साहित्य एवं काव्य">संस्कृत साहित्य एवं काव्य</option>
+                            <option value="आवासीय गुरुकुल परिसर (Offline Campus)">आवासीय गुरुकुल परिसर (Offline Campus)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color: #FDCB6E; font-weight: 600;">शिक्षण माध्यम</label>
+                        <select id="studentMode" class="demo-input">
+                            <option value="ऑनलाइन लाइव कक्षा">ऑनलाइन लाइव कक्षा</option>
+                            <option value="ऑफलाइन आवासीय परिसर">ऑफलाइन आवासीय परिसर</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.8rem;">
+                    <button type="button" class="book-btn shimmer" style="width: auto; padding: 1.1rem 2.6rem;" onclick="submitAdmissionWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> निःशुल्क डेमो / प्रवेश के लिए भेजें
+                    </button>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- SYLLABUS MODAL -->
+    <div id="syllabusModal" class="syllabus-modal" onclick="closeSyllabusModal()">
+        <div class="syllabus-modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="syllabus-close" onclick="closeSyllabusModal()" aria-label="बंद करें">&times;</button>
+            <div id="syllabusModalBody"></div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
+    <script>
+        const COURSES_DATA = [
+            {
+                id: "sambhashan",
+                cat: "language",
+                icon: "fa-comments",
+                title: "संस्कृत संभाषण (Spoken Sanskrit)",
+                duration: "3 माह",
+                level: "शुरुआती स्तर",
+                mode: "ऑनलाइन लाइव",
+                desc: "बिना व्याकरण के बोझ के दैनिक जीवन में सरल और धाराप्रवाह संस्कृत बोलना, समझना और श्लोक उच्चारण का शुद्ध अभ्यास।",
+                modules: [
+                    "दैनिक व्यवहार के वाक्य, परिचय एवं प्रश्नोत्तर अभ्यास",
+                    "लट्, लृट्, लङ् और लोट् लकारों का व्यावहारिक प्रयोग",
+                    "विभक्तियों का सहज प्रयोग एवं संभाषण संवाद",
+                    "सुभाषित, कथा-वाचन और शुद्ध उच्चारण अभ्यास"
+                ]
+            },
+            {
+                id: "panini_vyakaran",
+                cat: "language",
+                icon: "fa-pen-nib",
+                title: "पाणिनीय व्याकरण (अष्टाध्यायी पद्धति)",
+                duration: "6 माह",
+                level: "मध्यम से उच्च",
+                mode: "ऑनलाइन / परिसर",
+                desc: "महर्षि पाणिनी के सूत्रों का वैज्ञानिक अध्ययन। प्रत्याहार, संधि, समास, तिङन्त, कृदन्त और तद्धित प्रक्रिया की स्पष्ट समझ।",
+                modules: [
+                    "माहेश्वर सूत्र, प्रत्याहार निर्माण और संज्ञा प्रकरण",
+                    "अच्, हल् और विसर्ग संधि के सूत्र-आधारित नियम",
+                    "सुबन्त, तिङन्त (धातुरूप) और कारक-विभक्ति विधान",
+                    "कृदन्त एवं तद्धित प्रत्ययों से शब्द-व्युत्पत्ति प्रक्रिया"
+                ]
+            },
+            {
+                id: "karmakanda",
+                cat: "ritual",
+                icon: "fa-fire",
+                title: "कर्मकांड एवं पौरोहित्य प्रशिक्षण",
+                duration: "6 माह",
+                level: "प्रायोगिक व शास्त्रीय",
+                mode: "ऑनलाइन / परिसर",
+                desc: "षोडश संस्कार, गृह प्रवेश, रुद्राभिषेक, नवग्रह शांति और हवन-यज्ञ विधि का सस्वर मंत्रोच्चार सहित प्रायोगिक प्रशिक्षण।",
+                modules: [
+                    "स्वस्तिवाचन, पुण्याहवाचन, संकल्प और कलश स्थापना",
+                    "गणेश, गौरी, नवग्रह और षोडशमातृका पूजन क्रम",
+                    "हवन कुंड/वेदी निर्माण, समिधा और आहुति विधि",
+                    "सत्यनारायण कथा, रुद्राभिषेक और प्रमुख संस्कार प्रयोग"
+                ]
+            },
+            {
+                id: "jyotish",
+                cat: "ritual",
+                icon: "fa-star-and-crescent",
+                title: "वैदिक ज्योतिष एवं पंचांग गणना",
+                duration: "4 माह",
+                level: "शुरुआती से मध्यम",
+                mode: "ऑनलाइन लाइव",
+                desc: "पंचांग के पाँच अंग, मुहूर्त विचार, ग्रह-राशि-नक्षत्र स्वभाव और बिना भय दिखाए शास्त्र-सम्मत कुंडली अध्ययन।",
+                modules: [
+                    "तिथि, वार, नक्षत्र, योग, करण और पंचांग वाचन",
+                    "12 भाव, 12 राशियाँ और नवग्रहों के कारकत्व",
+                    "शुभ मुहूर्त चयन एवं प्रमुख दोष-परिहार नियम",
+                    "व्यावहारिक कुंडली विश्लेषण एवं आचार-आधारित उपाय"
+                ]
+            },
+            {
+                id: "vedanta_gita",
+                cat: "philosophy",
+                icon: "fa-om",
+                title: "वेदांत, भगवद्गीता एवं उपनिषद",
+                duration: "4 माह",
+                level: "सभी जिज्ञासुओं हेतु",
+                mode: "ऑनलाइन लाइव",
+                desc: "श्रीमद्भगवद्गीता और प्रमुख उपनिषदों (ईश, केन, कठ, मुण्डक, माण्डूक्य) का जीवनोपयोगी और दार्शनिक अध्ययन।",
+                modules: [
+                    "श्रीमद्भगवद्गीता के प्रमुख अध्यायों का श्लोकशः अर्थ",
+                    "ईशावास्य, केन और कठोपनिषद का तत्व-चिंतन",
+                    "षड्दर्शन (सांख्य, योग, न्याय, वैशेषिक, मीमांसा, वेदान्त) परिचय",
+                    "साप्ताहिक प्रश्नोत्तरी एवं जीवन-प्रबंधन संवाद"
+                ]
+            },
+            {
+                id: "sahitya_kavya",
+                cat: "philosophy",
+                icon: "fa-scroll",
+                title: "संस्कृत साहित्य, छन्द एवं काव्य",
+                duration: "3 माह",
+                level: "मध्यम स्तर",
+                mode: "ऑनलाइन लाइव",
+                desc: "कालिदास, भास, भर्तृहरि और विष्णु शर्मा (पंचतंत्र) की कृतियों के माध्यम से रस, अलंकार और छन्द-शास्त्र का रसास्वादन।",
+                modules: [
+                    "रघुवंश, मेघदूत और अभिज्ञानशाकुन्तलम् के चुनिंदा अंश",
+                    "नीतिशतक और पंचतंत्र की नीति-कथाओं का वाचन",
+                    "अनुष्टुप्, इन्द्रवज्रा, वसन्ततिलका, मन्दाक्रान्ता आदि छन्द",
+                    "प्रमुख शब्दालंकार एवं अर्थालंकार का परिचय"
+                ]
+            }
+        ];
+
+        const SUTRA_SAMPLES = {
+            maheshwara: `
+                <h3 style="color:#FDCB6E; margin-bottom:8px;">14 माहेश्वर सूत्र (पाणिनीय वर्णमाला की कुंजी)</h3>
+                <p style="font-size:1.08rem; color:#fff;">
+                    १. अइउण् । २. ऋऌक् । ३. एओङ् । ४. ऐऔच् । ५. हयवरट् । ६. लण् । ७. ञमङणनम् । ८. झभञ् । ९. घढधष् । १०. जबगडदश् । ११. खफछठथचटतव् । १२. कपय् । १३. शषसर् । १४. हल् ॥
+                </p>
+                <p style="margin-top:10px; color:#cbd5e1; font-size:0.95rem;">
+                    <strong>कक्षा में कैसे सीखते हैं:</strong> इन्हीं 14 सूत्रों से 42 प्रत्याहार (जैसे <em>अच्</em> = सभी स्वर, <em>हल्</em> = सभी व्यंजन, <em>यण्</em> = य् व् र् ल्) बनते हैं, जिससे हज़ारों शब्दों की संधि कुछ ही नियमों में समझ आ जाती है।
+                </p>
+            `,
+            panini: `
+                <h3 style="color:#FDCB6E; margin-bottom:8px;">सूत्र-व्याख्या उदाहरण: “इको यणचि” (अष्टाध्यायी ६.१.७७)</h3>
+                <p style="color:#fff;">
+                    <strong>पदच्छेद:</strong> इकः (षष्ठी) + यण् (प्रथमा) + अचि (सप्तमी)
+                </p>
+                <p style="margin-top:8px; color:#cbd5e1; font-size:0.95rem;">
+                    <strong>सरल अर्थ:</strong> यदि <em>इक्</em> (इ, उ, ऋ, ऌ) के बाद कोई असवर्ण स्वर (<em>अच्</em>) आए, तो <em>इक्</em> के स्थान पर क्रमशः <em>यण्</em> (य्, व्, र्, ल्) हो जाता है।<br>
+                    <strong>उदाहरण:</strong> प्रति + एकम् = प्रत्येकम् | सु + आगतम् = स्वागतम्।
+                </p>
+            `,
+            mantra: `
+                <h3 style="color:#FDCB6E; margin-bottom:8px;">वैदिक उच्चारण नियम (स्वर एवं स्पष्टता)</h3>
+                <p style="font-size:1.08rem; color:#fff;">
+                    ॐ भद्रं कर्णेभिः शृणुयाम देवा भद्रं पश्येमाक्षभिर्यजत्राः ।<br>
+                    स्थिरैरङ्गैस्तुष्टुवांसस्तनूभिर्व्यशेम देवहितं यदायुः ॥
+                </p>
+                <p style="margin-top:10px; color:#cbd5e1; font-size:0.95rem;">
+                    <strong>प्रशिक्षण विधि:</strong> ह्रस्व-दीर्घ-प्लुत मात्रा, अनुस्वार-विसर्ग के सही उच्चारण-स्थान और सस्वर पाठ का व्यक्तिगत अभ्यास कराया जाता है।
+                </p>
+            `
+        };
+
+        let activeCourseFilter = "all";
+
+        function filterCourses(cat, btnEl) {
+            activeCourseFilter = cat;
+            document.querySelectorAll(".course-filter-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            renderCourses();
+        }
+
+        function renderCourses() {
+            const list = COURSES_DATA.filter(c => activeCourseFilter === "all" || c.cat === activeCourseFilter);
+            const grid = document.getElementById("coursesGrid");
+
+            grid.innerHTML = list.map(course => `
+                <div class="service-card" style="text-align: left; padding: 2rem; display: flex; flex-direction: column;">
+                    <div class="course-meta-tags">
+                        <span class="course-tag"><i class="far fa-clock"></i> ${course.duration}</span>
+                        <span class="course-tag">${course.level}</span>
+                        <span class="course-tag">${course.mode}</span>
+                    </div>
+                    <div class="service-icon" style="margin: 0 0 1.2rem 0;"><i class="fas ${course.icon}"></i></div>
+                    <h3 style="color: var(--gold); font-size: 1.42rem; margin-bottom: 10px;">${course.title}</h3>
+                    <p style="color: #cbd5e1; line-height: 1.65; margin-bottom: 20px;">${course.desc}</p>
+                    <div class="course-btn-row">
+                        <button type="button" class="book-btn" style="padding: 0.75rem 1.3rem; font-size: 0.92rem;" onclick="enrollCourseWhatsApp('${course.title}')">
+                            <i class="fab fa-whatsapp"></i> प्रवेश लें
+                        </button>
+                        <button type="button" class="syllabus-outline-btn" onclick="openSyllabusModal('${course.id}')">
+                            <i class="fas fa-list-check"></i> पाठ्यक्रम देखें
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openSyllabusModal(courseId) {
+            const course = COURSES_DATA.find(c => c.id === courseId);
+            if (!course) return;
+
+            document.getElementById("syllabusModalBody").innerHTML = `
+                <div class="course-meta-tags">
+                    <span class="course-tag">${course.duration}</span>
+                    <span class="course-tag">${course.level}</span>
+                    <span class="course-tag">${course.mode}</span>
+                </div>
+                <h2 style="color: var(--gold); font-size: 1.65rem; margin-bottom: 10px;">${course.title}</h2>
+                <p style="color: #e2e8f0; line-height: 1.75; margin-bottom: 1.2rem;">${course.desc}</p>
+                <h4 style="color: var(--gold); margin-bottom: 8px;"><i class="fas fa-book-reader"></i> मुख्य पाठ्यक्रम रूपरेखा:</h4>
+                <ul style="color: #cbd5e1; line-height: 1.9; padding-left: 20px; margin-bottom: 1.5rem;">
+                    ${course.modules.map(m => `<li>${m}</li>`).join("")}
+                </ul>
+                <button type="button" class="book-btn shimmer" style="width: 100%; padding: 0.95rem;" onclick="enrollCourseWhatsApp('${course.title}')">
+                    <i class="fab fa-whatsapp"></i> इस पाठ्यक्रम में प्रवेश / डेमो लें
+                </button>
+            `;
+            document.getElementById("syllabusModal").classList.add("open");
+        }
+
+        function closeSyllabusModal() {
+            document.getElementById("syllabusModal").classList.remove("open");
+        }
+
+        function showSutraSample(key, btnEl) {
+            document.querySelectorAll(".sutra-tab-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            document.getElementById("sutraDisplayBox").innerHTML = SUTRA_SAMPLES[key];
+        }
+
+        function enrollCourseWhatsApp(courseTitle) {
+            const msg = `नमस्ते! मुझे *${courseTitle}* पाठ्यक्रम में प्रवेश / निःशुल्क डेमो कक्षा की जानकारी चाहिए।`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function submitAdmissionWhatsApp() {
+            const name = document.getElementById("studentName").value.trim() || "जिज्ञासु छात्र";
+            const city = document.getElementById("studentCity").value.trim() || "उल्लिखित नहीं";
+            const course = document.getElementById("studentCourse").value;
+            const mode = document.getElementById("studentMode").value;
+
+            const msg = `नमस्ते! मुझे संस्कृत एवं शास्त्र प्रशिक्षण के लिए आवेदन करना है:\n• नाम: ${name}\n• शहर: ${city}\n• पाठ्यक्रम: ${course}\n• माध्यम: ${mode}`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeSyllabusModal();
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCourses();
+            document.getElementById("sutraDisplayBox").innerHTML = SUTRA_SAMPLES.maheshwara;
+        });
+    </script>
 </body>
 </html>
