@@ -3,10 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>आज का राशिफल | Panditji Seva</title>
+    <title>आज का राशिफल एवं 2027 वार्षिक राशिफल | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .horoscope-mode-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1.8rem;
+        }
+
+        .horoscope-mode-btn {
+            padding: 11px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .horoscope-mode-btn.active,
+        .horoscope-mode-btn:hover {
+            background: linear-gradient(135deg, #ff6b35, #FDCB6E);
+            color: #140d1f;
+            border-color: #FDCB6E;
+            box-shadow: 0 8px 24px rgba(253, 203, 110, 0.28);
+        }
+
+        .horoscope-today-strip {
+            margin-top: 1.2rem;
+            font-size: 0.98rem;
+            color: #FDCB6E;
+            font-weight: 600;
+        }
+
+        .zodiac-meta-sub {
+            display: block;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .zodiac-year-pill {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(253, 203, 110, 0.14);
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            color: #FDCB6E;
+        }
+
+        .horoscope-detail-card {
+            max-width: 920px;
+            margin: 0 auto 3rem auto;
+            padding: 2.4rem 2rem;
+            border-radius: 24px;
+            background: rgba(22, 16, 36, 0.88);
+            border: 1px solid rgba(253, 203, 110, 0.45);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+            animation: fadeIn 0.35s ease;
+        }
+
+        .horoscope-detail-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .horoscope-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .horoscope-pillar-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 1.15rem;
+            text-align: left;
+        }
+
+        .horoscope-pillar-box h4 {
+            color: #FDCB6E;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .horoscope-pillar-box p {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .horoscope-lucky-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+            padding: 1.1rem;
+            border-radius: 16px;
+            background: rgba(253, 203, 110, 0.09);
+            border: 1px solid rgba(253, 203, 110, 0.3);
+        }
+
+        .horoscope-footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -17,73 +143,521 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="panchang.html"><i class="fas fa-calendar-alt"></i> पंचांग</a></li>
+                <li><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> पूजा टूल्स</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section" style="padding-top: 150px; min-height: 100vh;">
+    <section class="section" style="padding-top: 145px; min-height: 100vh;">
         <div class="container">
             <div class="section-header">
-                <h1 class="section-title">आज का राशिफल</h1>
-                <p class="section-subtitle">अपनी राशि चुनें और जानें आज आपके सितारे क्या कहते हैं।</p>
+                <h1 class="section-title" id="horoscopePageTitle">राशिफल एवं <span style="color: var(--accent, #ff6b35);">2027 वार्षिक फल</span></h1>
+                <p class="section-subtitle" id="horoscopePageSubtitle">अपनी राशि चुनें और देखें दैनिक मार्गदर्शन के साथ वर्ष 2027 का विस्तृत राशिफल।</p>
+                <div class="horoscope-today-strip" id="horoscopeDateBanner"></div>
+
+                <div class="horoscope-mode-bar">
+                    <button type="button" class="horoscope-mode-btn active" id="btnModeToday" onclick="setHoroscopeMode('today')">
+                        <i class="fas fa-sun"></i> आज का राशिफल
+                    </button>
+                    <button type="button" class="horoscope-mode-btn" id="btnMode2027" onclick="setHoroscopeMode('2027')">
+                        <i class="fas fa-sparkles"></i> 2027 वार्षिक राशिफल
+                    </button>
+                </div>
             </div>
 
-            <div id="horoscopeResult" class="booking-card" style="display: none; margin-bottom: 3rem; text-align: center; animation: fadeIn 0.5s ease;">
-                <h2 id="horoscopeTitle" style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2.5rem;"></h2>
-                <p id="horoscopeText" style="font-size: 1.2rem; line-height: 1.8; color: #cbd5e1; margin-bottom: 2.5rem;"></p>
-                <button onclick="closeHoroscope()" class="book-btn" style="width: auto; padding: 1rem 2.5rem;">
-                    <i class="fas fa-arrow-left"></i> वापस जाएं
-                </button>
+            <!-- Detailed Horoscope View -->
+            <div id="horoscopeResult" class="horoscope-detail-card" style="display: none;">
+                <div class="horoscope-detail-header">
+                    <div>
+                        <h2 id="horoscopeTitle" style="color: var(--gold, #FDCB6E); font-size: 2rem; margin-bottom: 4px;"></h2>
+                        <span id="horoscopeMetaLine" style="font-size: 0.9rem; color: #cbd5e1;"></span>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="horoscope-mode-btn" id="modalToggleToday" onclick="switchDetailPeriod('today')">आज</button>
+                        <button type="button" class="horoscope-mode-btn" id="modalToggle2027" onclick="switchDetailPeriod('2027')">2027</button>
+                    </div>
+                </div>
+
+                <p id="horoscopeSummaryText" style="font-size: 1.08rem; line-height: 1.85; color: #f8fafc; margin-bottom: 1.5rem; text-align: left;"></p>
+
+                <div class="horoscope-pillars-grid">
+                    <div class="horoscope-pillar-box">
+                        <h4><i class="fas fa-briefcase"></i> करियर एवं व्यवसाय</h4>
+                        <p id="horoscopeCareer"></p>
+                    </div>
+                    <div class="horoscope-pillar-box">
+                        <h4><i class="fas fa-coins"></i> अर्थ एवं संपत्ति</h4>
+                        <p id="horoscopeFinance"></p>
+                    </div>
+                    <div class="horoscope-pillar-box">
+                        <h4><i class="fas fa-people-roof"></i> परिवार एवं संबंध</h4>
+                        <p id="horoscopeFamily"></p>
+                    </div>
+                    <div class="horoscope-pillar-box">
+                        <h4><i class="fas fa-heart-pulse"></i> स्वास्थ्य एवं ऊर्जा</h4>
+                        <p id="horoscopeHealth"></p>
+                    </div>
+                </div>
+
+                <div class="horoscope-pillar-box" style="margin-bottom: 1.2rem; border-color: rgba(253, 203, 110, 0.35);">
+                    <h4><i class="fas fa-om"></i> आध्यात्मिक व सात्विक सुझाव</h4>
+                    <p id="horoscopeRemedy"></p>
+                </div>
+
+                <div class="horoscope-lucky-strip">
+                    <div>
+                        <strong style="color: #FDCB6E;">शुभ रंग:</strong>
+                        <div id="horoscopeColor" style="margin-top: 4px;"></div>
+                    </div>
+                    <div>
+                        <strong style="color: #FDCB6E;">शुभ अंक:</strong>
+                        <div id="horoscopeNumber" style="margin-top: 4px;"></div>
+                    </div>
+                    <div>
+                        <strong style="color: #FDCB6E;">अनुकूल दिन:</strong>
+                        <div id="horoscopeDay" style="margin-top: 4px;"></div>
+                    </div>
+                </div>
+
+                <div class="horoscope-footer-actions">
+                    <button type="button" class="book-btn shimmer" style="width: auto; padding: 0.95rem 2rem;" onclick="consultAstroWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> विस्तृत कुंडली / 2027 परामर्श लें
+                    </button>
+                    <button type="button" onclick="closeHoroscope()" class="book-btn" style="width: auto; padding: 0.95rem 2rem; background: rgba(255,255,255,0.12);">
+                        <i class="fas fa-arrow-left"></i> सभी राशियों पर वापस जाएं
+                    </button>
+                </div>
             </div>
 
-            <div class="services-grid sanskaar-grid" id="zodiacGrid">
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('aries', '♈ मेष (Aries)')"><h3>♈ मेष</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('taurus', '♉ वृषभ (Taurus)')"><h3>♉ वृषभ</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('gemini', '♊ मिथुन (Gemini)')"><h3>♊ मिथुन</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('cancer', '♋ कर्क (Cancer)')"><h3>♋ कर्क</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('leo', '♌ सिंह (Leo)')"><h3>♌ सिंह</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('virgo', '♍ कन्या (Virgo)')"><h3>♍ कन्या</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('libra', '♎ तुला (Libra)')"><h3>♎ तुला</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('scorpio', '♏ वृश्चिक (Scorpio)')"><h3>♏ वृश्चिक</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('sagittarius', '♐ धनु (Sagittarius)')"><h3>♐ धनु</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('capricorn', '♑ मकर (Capricorn)')"><h3>♑ मकर</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('aquarius', '♒ कुंभ (Aquarius)')"><h3>♒ कुंभ</h3></div>
-                <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('pisces', '♓ मीन (Pisces)')"><h3>♓ मीन</h3></div>
-            </div>
+            <!-- 12 Zodiac Cards Grid -->
+            <div class="services-grid sanskaar-grid" id="zodiacGrid"></div>
         </div>
     </section>
 
     <script src="script.js"></script>
-
     <script>
-        const dailyHoroscopes = {
-            'aries': 'आज का दिन आपके लिए ऊर्जा और उत्साह से भरा रहेगा। रुके हुए कार्य पूर्ण होंगे और आर्थिक लाभ के योग हैं। शिव जी की आराधना करें।',
-            'taurus': 'परिवार के साथ अच्छा समय व्यतीत करेंगे। बेवजह की बहस से बचें। करियर में नए अवसर प्राप्त हो सकते हैं।',
-            'gemini': 'आज आपको कोई शुभ समाचार मिल सकता है। स्वास्थ्य का ध्यान रखें और लेन-देन में सावधानी बरतें।',
-            'cancer': 'मानसिक शांति मिलेगी। कार्यक्षेत्र में आपके काम की सराहना होगी। माता-पिता का आशीर्वाद लेकर घर से निकलें।',
-            'leo': 'नेतृत्व क्षमता में वृद्धि होगी। व्यापार में निवेश करने के लिए आज का दिन शुभ है। सूर्य देव को जल अर्पित करें।',
-            'virgo': 'मेहनत का फल मिलेगा। विद्यार्थियों के लिए आज का दिन उत्तम है। अपनी वाणी पर संयम रखें।',
-            'libra': 'दांपत्य जीवन में मधुरता आएगी। किसी पुराने मित्र से मुलाकात हो सकती है। विष्णु सहस्रनाम का पाठ करें।',
-            'scorpio': 'आज थोड़ा सतर्क रहने की आवश्यकता है। वाहन सावधानी से चलाएं। शाम तक स्थिति आपके अनुकूल हो जाएगी।',
-            'sagittarius': 'धार्मिक कार्यों में रुचि बढ़ेगी। यात्रा के योग बन रहे हैं। रुके हुए धन की प्राप्ति हो सकती है।',
-            'capricorn': 'काम का दबाव अधिक रह सकता है, लेकिन आप उसे सफलतापूर्वक पूरा कर लेंगे। शनि चालीसा का पाठ करें।',
-            'aquarius': 'रचनात्मक कार्यों में मन लगेगा। अचानक धन लाभ हो सकता है। किसी ज़रूरतमंद की मदद करें।',
-            'pisces': 'आज का दिन मिला-जुला रहेगा। महत्वपूर्ण निर्णय लेते समय बड़ों की सलाह अवश्य लें। ॐ नमः शिवाय का जाप करें।'
+        const ZODIAC_DATA = {
+            aries: {
+                symbol: "♈",
+                name: "मेष (Aries)",
+                lord: "मंगल",
+                element: "अग्नि तत्व",
+                color: "लाल / केसरिया",
+                number: "9, 1",
+                day: "मंगलवार व रविवार",
+                today: {
+                    summary: "आज का दिन आपके लिए ऊर्जा, पहल और निर्णायक कदमों से भरा रहेगा। रुके हुए कार्यों में गति आएगी और आत्मविश्वास बढ़ेगा।",
+                    career: "कार्यक्षेत्र में नई जिम्मेदारी मिल सकती है; जल्दबाज़ी के बजाय योजनाबद्ध ढंग से आगे बढ़ें।",
+                    finance: "अटके हुए धन या लंबित भुगतान से जुड़ी सकारात्मक स्थिति बन सकती है।",
+                    family: "परिवार में उत्साह रहेगा, पर बातचीत में संयम और धैर्य बनाए रखें।",
+                    health: "ऊर्जा अच्छी रहेगी; सिरदर्द या थकान से बचने के लिए पर्याप्त जल व विश्राम लें।",
+                    remedy: "प्रातः सूर्य को अर्घ्य दें और शिव जी या हनुमान जी का सात्विक स्मरण करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 मेष राशि वालों के लिए आत्म-विकास, नए दायित्वों और दीर्घकालिक योजनाओं को ठोस रूप देने का वर्ष है। अनुशासन और धैर्य से बड़े लाभ संभव हैं।",
+                    career: "नौकरी में पदोन्नति या नए प्रोजेक्ट्स का नेतृत्व मिल सकता है; वर्ष के मध्य में बदलाव या विस्तार के अवसर आएंगे।",
+                    finance: "आय के स्रोतों में सुधार के संकेत हैं; निवेश से पूर्व दस्तावेज़ और जोखिम की पूरी जांच करें।",
+                    family: "घर-परिवार में मांगलिक या शुभ कार्यों की चर्चा हो सकती है; बड़ों की सलाह से निर्णय आसान होंगे।",
+                    health: "नियमित व्यायाम और नींद का संतुलन बनाए रखें; तनाव को काम पर हावी न होने दें।",
+                    remedy: "नियमित प्राणायाम, सात्विक आहार और सामर्थ्यानुसार दान-पुण्य को दिनचर्या का हिस्सा बनाएं।"
+                }
+            },
+            taurus: {
+                symbol: "♉",
+                name: "वृषभ (Taurus)",
+                lord: "शुक्र",
+                element: "पृथ्वी तत्व",
+                color: "सफ़ेद / हल्का गुलाबी",
+                number: "6, 2",
+                day: "शुक्रवार व बुधवार",
+                today: {
+                    summary: "आज स्थिरता, व्यावहारिकता और पारिवारिक सुख पर ध्यान रहेगा। किसी भी विवाद को शांति से सुलझाना आपके पक्ष में रहेगा।",
+                    career: "स्थायी कार्यों, वित्त, कला या प्रबंधन से जुड़े लोगों के लिए दिन अनुकूल है।",
+                    finance: "बचत और बजट संतुलन पर ध्यान दें; अनावश्यक विलासिता के खर्च से बचें।",
+                    family: "परिवार के साथ सुखद समय बीतेगा और जीवनसाथी या अपनों का सहयोग मिलेगा।",
+                    health: "गले, खान-पान और पाचन का ध्यान रखें; ताज़ा व हल्का भोजन करें।",
+                    remedy: "शुक्रवार/देवी आराधना या श्रीसूक्त/लक्ष्मी स्मरण के साथ घर में शांति बनाए रखें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 वृषभ राशि के लिए आर्थिक सुदृढ़ीकरण, संपत्ति/संसाधन संचय और रिश्तों में परिपक्वता लाने वाला रहेगा।",
+                    career: "निरंतर मेहनत का फल मिलेगा; रचनात्मक, व्यावसायिक या प्रशासनिक क्षेत्र में विश्वसनीयता बढ़ेगी।",
+                    finance: "संपत्ति, बचत या दीर्घकालिक निवेश के अवसर बन सकते हैं, परंतु समझदारी और सलाह के साथ आगे बढ़ें।",
+                    family: "पारिवारिक संबंधों में सामंजस्य और सुख-सुविधाओं में वृद्धि के योग हैं।",
+                    health: "जीवनशैली को नियमित रखें, टहलना और हल्का योग लाभकारी रहेगा।",
+                    remedy: "नियमित ध्यान, कृतज्ञता अभ्यास और ज़रूरतमंदों को अन्न या वस्त्र सहायता दें।"
+                }
+            },
+            gemini: {
+                symbol: "♊",
+                name: "मिथुन (Gemini)",
+                lord: "बुध",
+                element: "वायु तत्व",
+                color: "हरा / पीला",
+                number: "5, 3",
+                day: "बुधवार",
+                today: {
+                    summary: "आज संवाद, सीखने और नए संपर्कों का दिन है। कोई उपयोगी सूचना या शुभ समाचार मिल सकता है।",
+                    career: "लेखन, मीडिया, व्यापार, शिक्षण और संवाद से जुड़े कार्यों में तेज़ी और स्पष्टता आएगी।",
+                    finance: "लेन-देन में स्पष्टता रखें; लिखित शर्तों के बिना बड़ा वादा न करें।",
+                    family: "मित्रों और भाई-बहनों से बातचीत होगी; विचारों का आदान-प्रदान लाभ देगा।",
+                    health: "मानसिक सक्रियता अधिक रहेगी; स्क्रीन टाइम घटाएं और पर्याप्त नींद लें।",
+                    remedy: "बुधवार को विष्णु सहस्रनाम या गाय को हरा चारा/सात्विक भोजन देने का संकल्प लें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 मिथुन राशि के लिए ज्ञान-विस्तार, नए कौशल, यात्रा और व्यावसायिक नेटवर्किंग के अवसर लेकर आएगा।",
+                    career: "नए कौशल सीखने, कंसल्टिंग, डिजिटल/शैक्षणिक कार्य या नई साझेदारियों में प्रगति के संकेत हैं।",
+                    finance: "आय में उतार-चढ़ाव के बीच बुद्धिमानी से किए गए निर्णय आर्थिक स्थिति को मजबूत करेंगे।",
+                    family: "सामाजिक मेलजोल बढ़ेगा; परिवार के सदस्यों के साथ यात्रा या महत्वपूर्ण चर्चा संभव है।",
+                    health: "तंत्रिका तंत्र व श्वास को शांत रखने के लिए प्राणायाम और नियमित दिनचर्या अपनाएं।",
+                    remedy: "अध्ययन, सत्य-भाषण और नियमित ध्यान को प्राथमिकता दें।"
+                }
+            },
+            cancer: {
+                symbol: "♋",
+                name: "कर्क (Cancer)",
+                lord: "चंद्र",
+                element: "जल तत्व",
+                color: "सफ़ेद / क्रीम",
+                number: "2, 7",
+                day: "सोमवार",
+                today: {
+                    summary: "आज भावनात्मक संतुलन और आंतरिक शांति का अनुभव होगा। माता या घर के बड़ों का आशीर्वाद मार्गदर्शन देगा।",
+                    career: "टीमवर्क और संवेदनशीलता से किए गए कार्य सफल होंगे; अफ़वाहों से दूर रहें।",
+                    finance: "घरेलू ज़रूरतों और परिवार से जुड़े खर्च सामने आ सकते हैं; बजट बनाकर चलें।",
+                    family: "घर का वातावरण स्नेहपूर्ण रहेगा; अपनों के साथ समय बिताने से मन हल्का होगा।",
+                    health: "भावनात्मक तनाव से बचें; जल-सेवन और शांत वातावरण से लाभ मिलेगा।",
+                    remedy: "सोमवार को शिवलिंग पर जल अर्पित करें और 'ॐ नमः शिवाय' का शांत जप करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 कर्क राशि के लिए भावनात्मक परिपक्वता, गृह-सुख और अपने भीतर की शक्ति को पहचानने का वर्ष है।",
+                    career: "कार्यक्षेत्र में अपनी विश्वसनीयता स्थापित करेंगे; सृजनात्मक व सेवा-आधारित कार्यों में उन्नति संभव है।",
+                    finance: "पारिवारिक बचत व घर-मकान से जुड़े निर्णयों में व्यावहारिक सोच अपनाना हितकर रहेगा।",
+                    family: "पारिवारिक संबंधों को गहराई मिलेगी; किसी पुराने मतभेद के सुलझने के अवसर बन सकते हैं।",
+                    health: "नींद, मानसिक शांति और जल-तत्व संतुलन पर विशेष ध्यान दें।",
+                    remedy: "नियमित ध्यान, चंद्र/शिव उपासना और परिवार के साथ समय बिताने का अभ्यास करें।"
+                }
+            },
+            leo: {
+                symbol: "♌",
+                name: "सिंह (Leo)",
+                lord: "सूर्य",
+                element: "अग्नि तत्व",
+                color: "सुनहरा / नारंगी",
+                number: "1, 4",
+                day: "रविवार",
+                today: {
+                    summary: "आज आत्म-सम्मान, नेतृत्व और रचनात्मकता में वृद्धि होगी। आपके विचारों को महत्व मिल सकता है।",
+                    career: "प्रबंधन, नेतृत्व या सार्वजनिक कार्यों में पहचान बन सकती है; अहंकार से बचें।",
+                    finance: "सोच-समझकर किया गया निवेश या व्यावसायिक निर्णय अनुकूल परिणाम दे सकता है।",
+                    family: "परिवार में प्रतिष्ठा और सहयोग का भाव रहेगा; बड़ों के सम्मान से वातावरण मधुर होगा।",
+                    health: "हृदय, नेत्र और शारीरिक ऊर्जा का ध्यान रखें; अति-परिश्रम से बचें।",
+                    remedy: "प्रातः सूर्य देव को जल अर्पित करें और आदित्य हृदय स्तोत्र या गायत्री मंत्र का स्मरण करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 सिंह राशि के लिए नेतृत्व क्षमता निखारने, नए मंच पाने और बड़े लक्ष्यों की दिशा में ठोस कदम बढ़ाने का वर्ष है।",
+                    career: "करियर में नई पहचान, अधिकार या स्वतंत्र कार्य की दिशा में महत्वपूर्ण अवसर मिल सकते हैं।",
+                    finance: "आय बढ़ने के अच्छे योग हैं; बड़े वित्तीय फैसलों में विशेषज्ञ या अनुभवी की सलाह अवश्य लें।",
+                    family: "पारिवारिक जिम्मेदारियाँ बढ़ेंगी, जिन्हें आप गरिमा और सद्भाव के साथ निभा पाएंगे।",
+                    health: "नियमित धूप/प्रकृति के संपर्क, योग और संतुलित दिनचर्या से ऊर्जा बनी रहेगी।",
+                    remedy: "सेवा-भाव, विनम्रता और सूर्य/इष्ट आराधना से आत्म-बल सुदृढ़ करें।"
+                }
+            },
+            virgo: {
+                symbol: "♍",
+                name: "कन्या (Virgo)",
+                lord: "बुध",
+                element: "पृथ्वी तत्व",
+                color: "हरा / हल्का नीला",
+                number: "5, 6",
+                day: "बुधवार",
+                today: {
+                    summary: "आज व्यवस्थित योजना, बारीकी से काम करने और अध्ययन के लिए उत्तम दिन है। वाणी में मधुरता रखें।",
+                    career: "विश्लेषण, लेखा, योजना और तकनीकी/शैक्षणिक कार्यों में आपकी सटीकता सराही जाएगी।",
+                    finance: "हिसाब-किताब दुरुस्त रखें; अनावश्यक जोखिम वाले सौदों से दूरी बनाए रखें।",
+                    family: "छोटी बातों को लेकर अधिक आलोचना करने से बचें; सहयोग की भावना रखें।",
+                    health: "पेट और पाचन का ध्यान रखें; समय पर भोजन व विश्राम करें।",
+                    remedy: "नियमित दिनचर्या, सरल प्राणायाम और सात्विक भोजन को अपनाएं।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 कन्या राशि के लिए कौशल-विकास, कार्य-प्रणाली को सुदृढ़ करने और व्यावहारिक सफलताओं का वर्ष है।",
+                    career: "नौकरी या व्यवसाय में आपकी मेहनत और व्यवस्थित कार्यशैली का सकारात्मक परिणाम दिखेगा।",
+                    finance: "बचत और वित्तीय अनुशासन से स्थिरता आएगी; अनावश्यक खर्चों पर नियंत्रण रखें।",
+                    family: "परिवार में व्यावहारिक सहायता और सहयोग से स्थितियाँ संतुलित रहेंगी।",
+                    health: "चिंता और ओवरथिंकिंग से बचें; योग व पर्याप्त नींद स्वास्थ्य को मजबूत रखेंगे।",
+                    remedy: "नित्य स्वाध्याय, ध्यान और जरूरतमंदों की व्यावहारिक मदद करें।"
+                }
+            },
+            libra: {
+                symbol: "♎",
+                name: "तुला (Libra)",
+                lord: "शुक्र",
+                element: "वायु तत्व",
+                color: "सफ़ेद / आसमानी",
+                number: "6, 7",
+                day: "शुक्रवार",
+                today: {
+                    summary: "आज संतुलन, सौहार्द और संबंधों में मधुरता का दिन है। किसी पुराने परिचित से भेंट या संवाद हो सकता है।",
+                    career: "साझेदारी, परामर्श, कला और टीम के साथ मिलकर किए गए कार्यों में सफलता मिलेगी।",
+                    finance: "संतुलित व्यय रखें; किसी भी समझौते या खरीद में जल्दबाज़ी न करें।",
+                    family: "जीवनसाथी और परिवार के साथ सामंजस्य बढ़ेगा; घर में सौहार्दपूर्ण माहौल रहेगा।",
+                    health: "मानसिक शांति और संतुलित दिनचर्या लाभ देगी; थकान होने पर विश्राम करें।",
+                    remedy: "शुक्रवार को सात्विक उपासना, कला/संगीत या शांत ध्यान का अभ्यास करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 तुला राशि के लिए संबंधों में स्पष्टता, नई साझेदारियों और जीवन के विभिन्न क्षेत्रों में संतुलन साधने का वर्ष है।",
+                    career: "सहयोग और सामूहिक प्रयासों से आगे बढ़ने के अवसर मिलेंगे; नए प्रस्तावों पर विचार संभव है।",
+                    finance: "आय और व्यय में तालमेल बिठाने से आर्थिक स्थिति सधेगी; साझेदारी के नियमों को स्पष्ट रखें।",
+                    family: "परिवार और रिश्तों में आपसी समझ बढ़ेगी; सामूहिक निर्णयों से लाभ होगा।",
+                    health: "संतुलित आहार, हल्का व्यायाम और मानसिक शांति को बनाए रखें।",
+                    remedy: "सत्य, समता और नियमित आध्यात्मिक अभ्यास को जीवन में स्थान दें।"
+                }
+            },
+            scorpio: {
+                symbol: "♏",
+                name: "वृश्चिक (Scorpio)",
+                lord: "मंगल",
+                element: "जल तत्व",
+                color: "मरून / गहरा लाल",
+                number: "9, 8",
+                day: "मंगलवार",
+                today: {
+                    summary: "आज धैर्य, गोपनीयता और भीतर की एकाग्रता बनाए रखने का दिन है। शाम तक स्थिति अधिक अनुकूल हो सकती है।",
+                    career: "गहन शोध, गुप्त/रणनीतिक कार्यों या लंबित मामलों को सुलझाने के लिए उपयुक्त समय है।",
+                    finance: "उधार या जोखिम भरे निवेश से बचें; संचित संसाधनों की सुरक्षा करें।",
+                    family: "संवेदनशील विषयों पर शांत होकर बात करें; अनावश्यक संदेह से बचें।",
+                    health: "वाहन सावधानी से चलाएं और तनाव से बचें; पर्याप्त विश्राम करें।",
+                    remedy: "भगवान शिव या हनुमान जी की सात्विक आराधना और शांत प्राणायाम करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 वृश्चिक राशि के लिए आंतरिक रूपांतरण, धैर्यपूर्ण रणनीति और गहरे लक्ष्यों की प्राप्ति का वर्ष है।",
+                    career: "परदे के पीछे या विशेष कौशल वाले क्षेत्रों में मजबूत पकड़ बनेगी; धैर्य से परिणाम पक्ष में आएंगे।",
+                    finance: "आर्थिक मामलों में गोपनीयता और सावधानी रखें; दीर्घकालिक सुरक्षा पर ध्यान दें।",
+                    family: "रिश्तों में गहराई आएगी, बशर्ते संवाद खुला और सम्मानपूर्ण रखा जाए।",
+                    health: "मानसिक तनाव कम करने के लिए ध्यान, योग निद्रा और नियमित व्यायाम करें।",
+                    remedy: "क्षमा, संयम और नियमित आध्यात्मिक साधना से आंतरिक बल बढ़ाएं।"
+                }
+            },
+            sagittarius: {
+                symbol: "♐",
+                name: "धनु (Sagittarius)",
+                lord: "गुरु (बृहस्पति)",
+                element: "अग्नि तत्व",
+                color: "पीला / केसरिया",
+                number: "3, 9",
+                day: "गुरुवार",
+                today: {
+                    summary: "आज ज्ञान, धर्म, यात्रा और आशावाद का दिन है। रुके हुए कार्य या धन से जुड़े विषय आगे बढ़ सकते हैं।",
+                    career: "शिक्षा, मार्गदर्शन, कानून, यात्रा या नए विज़न से जुड़े कार्यों में अनुकूल अवसर मिल सकते हैं।",
+                    finance: "आर्थिक स्थिति संतोषजनक रह सकती है; गुरु या अनुभवी जन की सलाह लाभकारी होगी।",
+                    family: "परिवार के साथ धार्मिक या सांस्कृतिक चर्चा हो सकती है; माहौल सकारात्मक रहेगा।",
+                    health: "सात्विक आहार और नियमित गतिविधि से शरीर व मन दोनों में स्फूर्ति रहेगी।",
+                    remedy: "गुरुवार को गुरु/विष्णु स्मरण करें और अध्ययन व सत्संग के लिए समय निकालें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 धनु राशि के लिए उच्च अध्ययन, यात्रा, नए अनुभव और जीवन-दृष्टि के विस्तार का वर्ष है।",
+                    career: "नए अवसर, मार्गदर्शन की भूमिका या नई दिशा में कदम बढ़ाने के योग बन सकते हैं।",
+                    finance: "अवसरों के साथ-साथ व्यय और योजनाओं का संतुलन बनाए रखना आवश्यक होगा।",
+                    family: "परिवार में सुख-शांति और शुभ प्रसंगों के योग हैं; बड़ों का मार्गदर्शन सहायक होगा।",
+                    health: "अति-उत्साह में खान-पान या नींद न बिगाड़ें; संतुलन बनाए रखें।",
+                    remedy: "सत्य, धर्म, स्वाध्याय और दान-पुण्य के कार्यों से जीवन में स्पष्टता लाएं।"
+                }
+            },
+            capricorn: {
+                symbol: "♑",
+                name: "मकर (Capricorn)",
+                lord: "शनि",
+                element: "पृथ्वी तत्व",
+                color: "नीला / स्लेटी / काला",
+                number: "8, 4",
+                day: "शनिवार",
+                today: {
+                    summary: "आज परिश्रम, जिम्मेदारी और व्यावहारिकता का दिन है। काम का दबाव रह सकता है, पर आप उसे संभाल लेंगे।",
+                    career: "कठिन या समय लेने वाले कार्यों को पूरा करने के लिए दिन अच्छा है; अनुशासन से सफलता मिलेगी।",
+                    finance: "खर्चों को नियंत्रित रखें और दीर्घकालिक बचत व व्यावहारिक योजनाओं पर ध्यान दें।",
+                    family: "काम के बीच परिवार के लिए भी समय निकालें; धैर्य से रिश्तों को संभालें।",
+                    health: "घुटनों, जोड़ों या थकान का ध्यान रखें; हल्का स्ट्रेचिंग और पर्याप्त आराम करें।",
+                    remedy: "शनिवार को सात्विक आचरण, जरूरतमंदों की सेवा और शनि चालीसा या महामृत्युंजय स्मरण करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 मकर राशि के लिए ठोस नींव रखने, जिम्मेदारियों को निभाने और धैर्यपूर्ण परिश्रम का फल पाने का वर्ष है।",
+                    career: "करियर में निरंतरता और विश्वसनीयता से प्रगति होगी; दीर्घकालिक लक्ष्यों की ओर स्पष्ट कदम बढ़ेंगे।",
+                    finance: "आर्थिक अनुशासन और समय पर लिए गए व्यावहारिक निर्णयों से स्थिरता मजबूत होगी।",
+                    family: "परिवार की जिम्मेदारियों में संतुलन साधें; अपनों की भावनाओं को भी महत्व दें।",
+                    health: "शारीरिक थकान और तनाव से बचने के लिए नियमित योग व विश्राम आवश्यक है।",
+                    remedy: "परिश्रम, ईमानदारी और सेवा-भाव को अपनी सबसे बड़ी शक्ति बनाएं।"
+                }
+            },
+            aquarius: {
+                symbol: "♒",
+                name: "कुंभ (Aquarius)",
+                lord: "शनि",
+                element: "वायु तत्व",
+                color: "नीला / फ़िरोज़ी",
+                number: "8, 7",
+                day: "शनिवार व बुधवार",
+                today: {
+                    summary: "आज रचनात्मकता, नए विचारों और समाज/मित्रों से जुड़ने का दिन है। अचानक कोई लाभकारी अवसर मिल सकता है।",
+                    career: "नवाचार, तकनीक, समूह-कार्य और स्वतंत्र विचारों से जुड़े कार्यों में सकारात्मक परिणाम मिल सकते हैं।",
+                    finance: "अचानक धन लाभ या नए स्रोत से जुड़ी संभावना बन सकती है; सोच-समझकर व्यय करें।",
+                    family: "मित्रों व परिवार के साथ विचारों का आदान-प्रदान होगा; किसी की सहायता से संतोष मिलेगा।",
+                    health: "मानसिक बेचैनी या नींद की कमी से बचें; ध्यान और प्रकृति में समय बिताएं।",
+                    remedy: "किसी ज़रूरतमंद की मदद करें और शांत मन से ध्यान व प्राणायाम करें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 कुंभ राशि के लिए नए विचारों को व्यवहार में उतारने, सामाजिक जुड़ाव और आधुनिक/रचनात्मक प्रगति का वर्ष है।",
+                    career: "नए प्रोजेक्ट्स, तकनीक, शोध या नेटवर्क-आधारित कार्यों में आगे बढ़ने के अवसर मिल सकते हैं।",
+                    finance: "आय के नए मार्ग खुल सकते हैं; योजनाओं को व्यावहारिक रूप देकर निवेश करें।",
+                    family: "मित्रों और परिवार के साथ संबंधों में नयापन व सहयोग देखने को मिल सकता है।",
+                    health: "मानसिक संतुलन और नियमित नींद पर ध्यान दें; अति-व्यस्तता से बचें।",
+                    remedy: "लोक-कल्याण, सात्विक जीवनशैली और नियमित ध्यान को अपनाएं।"
+                }
+            },
+            pisces: {
+                symbol: "♓",
+                name: "मीन (Pisces)",
+                lord: "गुरु (बृहस्पति)",
+                element: "जल तत्व",
+                color: "पीला / हल्का सुनहरा",
+                number: "3, 7",
+                day: "गुरुवार व सोमवार",
+                today: {
+                    summary: "आज का दिन मिला-जुला व अंतर्ज्ञान से भरपूर रहेगा। महत्वपूर्ण निर्णय लेते समय बड़ों या अनुभवी जन की सलाह लें।",
+                    career: "कल्पनाशीलता, कला, परामर्श और आध्यात्मिक/सेवा कार्यों में मन लगेगा; काम टालने से बचें।",
+                    finance: "भावुक होकर खर्च या उधार देने से बचें; स्पष्टता के साथ आर्थिक निर्णय लें।",
+                    family: "परिवार में संवेदनशीलता और सहयोग का भाव रखें; शांत संवाद से बात बनेगी।",
+                    health: "विश्राम, ध्यान और पर्याप्त पानी का सेवन करें; मन को शांत रखने का अभ्यास करें।",
+                    remedy: "'ॐ नमः शिवाय' या गुरु मंत्र का शांत जप करें और सकारात्मक दिनचर्या रखें।"
+                },
+                y2027: {
+                    summary: "वर्ष 2027 मीन राशि के लिए आत्म-चिंतन, रचनात्मक अभिव्यक्ति, आध्यात्मिक शांति और स्पष्ट दिशा चुनने का वर्ष है।",
+                    career: "रचनात्मक, परामर्श, सेवा या आध्यात्मिक-सांस्कृतिक क्षेत्रों में अपनी अलग पहचान बना सकते हैं।",
+                    finance: "धीरे-धीरे आर्थिक स्पष्टता आएगी; किसी भी बड़े निवेश से पूर्व पूरी जानकारी अवश्य लें।",
+                    family: "परिवार के साथ भावनात्मक जुड़ाव बढ़ेगा; धैर्य और समझदारी से स्थितियाँ संवरेंगी।",
+                    health: "ध्यान, प्राणायाम और पर्याप्त विश्राम से मानसिक स्पष्टता व शारीरिक संतुलन मिलेगा।",
+                    remedy: "नियमित ध्यान, सात्विक भोजन और गुरु/इष्ट के प्रति कृतज्ञता का भाव रखें।"
+                }
+            }
         };
 
-        function showHoroscope(sign, title) {
-            document.getElementById('zodiacGrid').style.display = 'none';
-            document.getElementById('horoscopeResult').style.display = 'block';
-            document.getElementById('horoscopeTitle').innerText = title;
-            document.getElementById('horoscopeText').innerText = dailyHoroscopes[sign];
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        const ZODIAC_ORDER = [
+            "aries", "taurus", "gemini", "cancer",
+            "leo", "virgo", "libra", "scorpio",
+            "sagittarius", "capricorn", "aquarius", "pisces"
+        ];
+
+        const HINDI_DAYS = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
+        const HINDI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+
+        let activeMode = "today";
+        let selectedSignKey = null;
+
+        function formatTodayBanner() {
+            const now = new Date();
+            const d = String(now.getDate()).padStart(2, "0");
+            const m = HINDI_MONTHS[now.getMonth()];
+            const y = now.getFullYear();
+            const day = HINDI_DAYS[now.getDay()];
+            document.getElementById("horoscopeDateBanner").innerHTML =
+                `<i class="fas fa-calendar-check"></i> आज: ${d} ${m} ${y}, ${day} &nbsp;|&nbsp; <i class="fas fa-star"></i> विशेष: वर्ष 2027 वार्षिक राशिफल उपलब्ध`;
+        }
+
+        function renderZodiacCards() {
+            const grid = document.getElementById("zodiacGrid");
+            grid.innerHTML = ZODIAC_ORDER.map((key) => {
+                const z = ZODIAC_DATA[key];
+                return `
+                    <div class="service-card sanskaar-card" style="cursor: pointer;" onclick="showHoroscope('${key}')">
+                        <h3>${z.symbol} ${z.name}</h3>
+                        <span class="zodiac-meta-sub">स्वामी: ${z.lord} • ${z.element}</span>
+                        <span class="zodiac-year-pill">${activeMode === "2027" ? "2027 वार्षिक फल देखें" : "आज व 2027 फल देखें"}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function setHoroscopeMode(mode) {
+            activeMode = mode;
+            document.getElementById("btnModeToday").classList.toggle("active", mode === "today");
+            document.getElementById("btnMode2027").classList.toggle("active", mode === "2027");
+
+            if (mode === "2027") {
+                document.getElementById("horoscopePageTitle").innerHTML =
+                    `वर्ष <span style="color: var(--accent, #ff6b35);">2027</span> वार्षिक राशिफल`;
+                document.getElementById("horoscopePageSubtitle").textContent =
+                    "सभी 12 राशियों के लिए वर्ष 2027 का करियर, अर्थ, परिवार, स्वास्थ्य और आध्यात्मिक मार्गदर्शन।";
+            } else {
+                document.getElementById("horoscopePageTitle").innerHTML =
+                    `राशिफल एवं <span style="color: var(--accent, #ff6b35);">2027 वार्षिक फल</span>`;
+                document.getElementById("horoscopePageSubtitle").textContent =
+                    "अपनी राशि चुनें और देखें दैनिक मार्गदर्शन के साथ वर्ष 2027 का विस्तृत राशिफल।";
+            }
+
+            renderZodiacCards();
+
+            if (selectedSignKey) {
+                populateDetailCard(selectedSignKey, mode);
+            }
+        }
+
+        function populateDetailCard(signKey, mode) {
+            const z = ZODIAC_DATA[signKey];
+            if (!z) return;
+            const periodObj = mode === "2027" ? z.y2027 : z.today;
+            const periodLabel = mode === "2027" ? "वर्ष 2027 वार्षिक राशिफल" : "आज का दैनिक राशिफल";
+
+            document.getElementById("horoscopeTitle").textContent = `${z.symbol} ${z.name} — ${periodLabel}`;
+            document.getElementById("horoscopeMetaLine").textContent = `राशि स्वामी: ${z.lord} | तत्व: ${z.element}`;
+            document.getElementById("horoscopeSummaryText").textContent = periodObj.summary;
+            document.getElementById("horoscopeCareer").textContent = periodObj.career;
+            document.getElementById("horoscopeFinance").textContent = periodObj.finance;
+            document.getElementById("horoscopeFamily").textContent = periodObj.family;
+            document.getElementById("horoscopeHealth").textContent = periodObj.health;
+            document.getElementById("horoscopeRemedy").textContent = periodObj.remedy;
+
+            document.getElementById("horoscopeColor").textContent = z.color;
+            document.getElementById("horoscopeNumber").textContent = z.number;
+            document.getElementById("horoscopeDay").textContent = z.day;
+
+            document.getElementById("modalToggleToday").classList.toggle("active", mode === "today");
+            document.getElementById("modalToggle2027").classList.toggle("active", mode === "2027");
+        }
+
+        function showHoroscope(signKey) {
+            selectedSignKey = signKey;
+            populateDetailCard(signKey, activeMode);
+            document.getElementById("zodiacGrid").style.display = "none";
+            document.getElementById("horoscopeResult").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function switchDetailPeriod(mode) {
+            if (!selectedSignKey) return;
+            activeMode = mode;
+            document.getElementById("btnModeToday").classList.toggle("active", mode === "today");
+            document.getElementById("btnMode2027").classList.toggle("active", mode === "2027");
+            populateDetailCard(selectedSignKey, mode);
         }
 
         function closeHoroscope() {
-            document.getElementById('horoscopeResult').style.display = 'none';
-            document.getElementById('zodiacGrid').style.display = 'grid';
+            selectedSignKey = null;
+            document.getElementById("horoscopeResult").style.display = "none";
+            document.getElementById("zodiacGrid").style.display = "grid";
         }
+
+        function consultAstroWhatsApp() {
+            if (!selectedSignKey) return;
+            const z = ZODIAC_DATA[selectedSignKey];
+            const periodText = activeMode === "2027" ? "2027 वार्षिक राशिफल" : "आज का राशिफल";
+            const msg = `नमस्ते! मुझे *${z.name}* के लिए *${periodText}* और जन्मकुंडली परामर्श के बारे में जानकारी चाहिए।`;
+            window.open(`https://wa.me/919413678955?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            formatTodayBanner();
+            renderZodiacCards();
+        });
     </script>
 </body>
 </html>
