@@ -166,7 +166,11 @@
                     </button>
                 </div>
             </div>
-
+<div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;">
+    <label for="dobZodiacInput" style="font-size: 0.92rem; color: #cbd5e1;">अपनी जन्मतिथि से राशि जानें:</label>
+    <input type="date" id="dobZodiacInput" class="panchang-date-input" onchange="findZodiacByDob()">
+    <span id="dobZodiacResult" style="font-size: 0.92rem; color: #4ade80; font-weight: 700;"></span>
+</div>                 
             <!-- Detailed Horoscope View -->
             <div id="horoscopeResult" class="horoscope-detail-card" style="display: none;">
                 <div class="horoscope-detail-header">
@@ -211,6 +215,10 @@
                         <strong style="color: #FDCB6E;">शुभ रंग:</strong>
                         <div id="horoscopeColor" style="margin-top: 4px;"></div>
                     </div>
+                    <div id="horoscope2027QuartersBox" class="horoscope-pillar-box" style="margin-top: 1.1rem; border-color: rgba(74, 222, 128, 0.35);">
+    <h4 style="color: #4ade80;"><i class="fas fa-calendar-alt"></i> वर्ष 2027 तिमाही झलक (Q1 – Q4)</h4>
+    <p id="q2027Text"></p>
+</div>
                     <div>
                         <strong style="color: #FDCB6E;">शुभ अंक:</strong>
                         <div id="horoscopeNumber" style="margin-top: 4px;"></div>
