@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वैदिक अनुभव एवं शास्त्र स्पष्टता केंद्र | Panditji Seva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .exp-nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 1.8rem 0 2.2rem;
+        }
+
+        .exp-pill-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .exp-pill-btn.active,
+        .exp-pill-btn:hover {
+            background: linear-gradient(135deg, #ff6b35, #FDCB6E);
+            color: #140d1f;
+            border-color: #FDCB6E;
+        }
+
+        .exp-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .exp-panel.active {
+            display: block;
+        }
+
+        .exp-card-box {
+            background: rgba(22, 16, 36, 0.85);
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            border-radius: 22px;
+            padding: 2rem;
+            margin-bottom: 1.8rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .exp-select, .exp-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(14, 10, 24, 0.92);
+            color: #fff;
+            font-size: 0.96rem;
+            margin-top: 6px;
+        }
+
+        /* 1. Timeline Cards */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.1rem;
+            margin-top: 1.3rem;
+        }
+
+        .timeline-step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-left: 4px solid var(--gold, #FDCB6E);
+            border-radius: 16px;
+            padding: 1.2rem;
+            line-height: 1.7;
+        }
+
+        /* 2. Myth vs Shastra */
+        .myth-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 1.3rem;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .myth-side {
+            background: rgba(248, 113, 113, 0.08);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .shastra-side {
+            background: rgba(74, 222, 128, 0.08);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        /* 3. Sanskrit Root Explorer */
+        .root-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0.9rem 0 1.2rem;
+        }
+
+        .root-chip {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            background: rgba(253, 203, 110, 0.12);
+            color: #FDCB6E;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .root-result-box {
+            background: rgba(253, 203, 110, 0.09);
+            border: 1px solid rgba(253, 203, 110, 0.38);
+            border-radius: 16px;
+            padding: 1.4rem;
+            line-height: 1.8;
+        }
+
+        /* 4. Family Sanskaar Story Cards */
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 1.4rem;
+            line-height: 1.7;
+        }
+
+        .kid-tip-pill {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(74, 222, 128, 0.1);
+            border-left: 3px solid #4ade80;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        /* 5. Post-Puja Reset Combo */
+        .reset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.1rem;
+            margin-top: 1.2rem;
+        }
+
+        .reset-box {
+            background: rgba(74, 222, 128, 0.07);
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            border-radius: 16px;
+            padding: 1.2rem;
+            line-height: 1.75;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> पूजा टूल्स</a></li>
+                <li><a class="nav-link" href="yoga.html"><i class="fas fa-spa"></i> योग</a></li>
+                <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 145px; min-height: 100vh;">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">वैदिक <span style="color: var(--accent, #ff6b35);">अनुभव एवं शास्त्र स्पष्टता</span></h1>
+                <p class="section-subtitle">केवल बुकिंग नहीं—अनुष्ठान का वास्तविक भाव, भय-मुक्त शास्त्र ज्ञान, संस्कृत शब्द-मूल, परिवार के लिए संस्कार संवाद और पूजा के बाद की सात्विक दिनचर्या।</p>
+
+                <div class="exp-nav-pills">
+                    <button type="button" class="exp-pill-btn active" onclick="openExpTab('timeline', this)">
+                        <i class="fas fa-route"></i> 1. संकल्प से पूर्णाहुति तक
+                    </button>
+                    <button type="button" class="exp-pill-btn" onclick="openExpTab('myth', this)">
+                        <i class="fas fa-shield-heart"></i> 2. भ्रम बनाम शास्त्र
+                    </button>
+                    <button type="button" class="exp-pill-btn" onclick="openExpTab('sanskrit', this)">
+                        <i class="fas fa-language"></i> 3. संस्कृत शब्द-मूल खोज
+                    </button>
+                    <button type="button" class="exp-pill-btn" onclick="openExpTab('family', this)">
+                        <i class="fas fa-children"></i> 4. परिवार व बच्चों के संस्कार
+                    </button>
+                    <button type="button" class="exp-pill-btn" onclick="openExpTab('postpuja', this)">
+                        <i class="fas fa-leaf"></i> 5. अनुष्ठान के बाद की दिनचर्या
+                    </button>
+                </div>
+            </div>
+
+            <!-- FEATURE 1: SANKALP SE PURNAHUTI TAK -->
+            <div id="exp-timeline" class="exp-panel active">
+                <div class="exp-card-box">
+                    <h2 style="color: var(--gold, #FDCB6E); margin-bottom: 6px;"><i class="fas fa-route"></i> संकल्प से पूर्णाहुति तक — अनुष्ठान भाव व भूमिका गाइड</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">पूजा चुनें और जानें कि किस चरण में परिवार के सदस्यों की क्या भूमिका रहे और मन का भाव कैसा हो:</p>
+
+                    <div style="max-width: 420px;">
+                        <select id="timelinePujaSelect" class="exp-select" onchange="renderTimelineGuide()">
+                            <option value="grihapravesh">गृह प्रवेश पूजा</option>
+                            <option value="satyanarayan">श्री सत्यनारायण कथा</option>
+                            <option value="rudrabhishek">रुद्राभिषेक अनुष्ठान</option>
+                            <option value="hawan">संपूर्ण हवन / नवग्रह शांति</option>
+                        </select>
+                    </div>
+
+                    <div id="timelineOutput" class="timeline-grid"></div>
+                </div>
+            </div>
+
+            <!-- FEATURE 2: MYTH VS SHASTRA -->
+            <div id="exp-myth" class="exp-panel">
+                <div class="exp-card-box">
+                    <h2 style="color: var(--gold, #FDCB6E); margin-bottom: 6px;"><i class="fas fa-shield-heart"></i> भय-मुक्त शास्त्र स्पष्टता (प्रचलित भ्रम बनाम शास्त्र)</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">अंधविश्वास और अनावश्यक डर से दूर, कर्मकांड और दैनिक धर्म के व्यावहारिक नियम:</p>
+
+                    <input type="text" id="mythSearchInput" class="exp-input" style="max-width: 460px; margin-bottom: 1.3rem;" placeholder="विषय खोजें (जैसे: खण्डित मूर्ति, गोत्र, राहुकाल, सूतक)..." oninput="renderMythList()">
+
+                    <div id="mythOutputList"></div>
+                </div>
+            </div>
+
+            <!-- FEATURE 3: SANSKRIT ROOT & NAME EXPLORER -->
+            <div id="exp-sanskrit" class="exp-panel">
+                <div class="exp-card-box">
+                    <h2 style="color: var(--gold, #FDCB6E); margin-bottom: 6px;"><i class="fas fa-language"></i> संस्कृत शब्द-मूल व नाम अर्थ एक्सप्लोरर</h2>
+                    <p style="color: #cbd5e1;">किसी नाम या वैदिक शब्द के पीछे छिपी संस्कृत धातु, व्युत्पत्ति-भाव और जीवन-प्रेरणा समझें:</p>
+
+                    <div class="root-chips">
+                        <button type="button" class="root-chip" onclick="selectSanskritWord('आर्यन / आर्य')">आर्य</button>
+                        <button type="button" class="root-chip" onclick="selectSanskritWord('अद्वैत')">अद्वैत</button>
+                        <button type="button" class="root-chip" onclick="selectSanskritWord('ईशान')">ईशान</button>
+                        <button type="button" class="root-chip" onclick="selectSanskritWord('अन्विता')">अन्विता</button>
+                        <button type="button" class="root-chip" onclick="selectSanskritWord('वेदांत')">वेदांत</button>
+                        <button type="button" class="root-chip" onclick="selectSanskritWord('संकल्प')">संकल्प</button>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1.2rem;">
+                        <input type="text" id="sanskritWordInput" class="exp-input" style="flex: 1 1 260px; margin-top: 0;" placeholder="शब्द या नाम लिखें (जैसे: अद्वैत, संकल्प, आर्य)..." oninput="exploreSanskritWord()">
+                        <a href="https://naamin.com" target="_blank" rel="noopener noreferrer" class="book-btn shimmer" style="text-decoration: none; width: auto; padding: 0.8rem 1.5rem;">
+                            <i class="fas fa-sparkles"></i> Naamin पर 1 लाख+ नाम खोजें
+                        </a>
+                    </div>
+
+                    <div id="sanskritRootResult" class="root-result-box"></div>
+                </div>
+            </div>
+
+            <!-- FEATURE 4: FAMILY & KIDS SANSKAAR STORIES -->
+            <div id="exp-family" class="exp-panel">
+                <div class="exp-card-box">
+                    <h2 style="color: var(--gold, #FDCB6E); margin-bottom: 6px;"><i class="fas fa-children"></i> परिवार-अनुकूल संस्कार व बच्चों के लिए सरल अर्थ</h2>
+                    <p style="color: #cbd5e1;">अनुष्ठान के दौरान घर के बच्चों और युवाओं को हर संस्कार का वास्तविक जीवन-मूल्य सरल भाषा में समझाएं:</p>
+
+                    <div id="familyStoryGrid" class="story-grid"></div>
+                </div>
+            </div>
+
+            <!-- FEATURE 5: POST-PUJA & YOGA RESET ROUTINE -->
+            <div id="exp-postpuja" class="exp-panel">
+                <div class="exp-card-box">
+                    <h2 style="color: var(--gold, #FDCB6E); margin-bottom: 6px;"><i class="fas fa-leaf"></i> अनुष्ठान के बाद की सात्विक दिनचर्या (Post-Puja & Yoga Reset)</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">अपनी वर्तमान स्थिति चुनें — पूजा, हवन या व्यस्त सप्ताह के बाद मन और शरीर को शांत रखने का सरल क्रम:</p>
+
+                    <div style="max-width: 440px;">
+                        <select id="resetSituationSelect" class="exp-select" onchange="renderPostPujaReset()">
+                            <option value="after_puja">बड़े अनुष्ठान / हवन के तुरंत बाद</option>
+                            <option value="mental_stress">मानसिक थकान, चिंता या अशांति के दिनों में</option>
+                            <option value="new_beginning">नए घर, व्यापार या शुभ शुरुआत के दिन</option>
+                        </select>
+                    </div>
+
+                    <div id="postPujaResetOutput" class="reset-grid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        function openExpTab(tabKey, btnEl) {
+            document.querySelectorAll(".exp-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".exp-pill-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById("exp-" + tabKey).classList.add("active");
+            btnEl.classList.add("active");
+        }
+
+        // --- 1. Timeline Guide Data ---
+        const TIMELINE_GUIDES = {
+            grihapravesh: [
+                { stage: "1. प्रवेश व द्वार-मंगल", bhava: "कृतज्ञता व स्वागत का भाव", role: "घर की महिलाएँ कलश व मंगल चिह्न संभालें; परिवार एक साथ मुख्य द्वार से प्रवेश करे।" },
+                { stage: "2. संकल्प व गणपति-वास्तु पूजन", bhava: "विनम्रता व शुभ संकल्प", role: "गृहस्वामी व गृहस्वामिनी आसन पर बैठकर स्थान, गोत्र और परिवार के कल्याण का संकल्प लें।" },
+                { stage: "3. दुग्ध उबालना व हवन आहुति", bhava: "समृद्धि व वातावरण शुद्धि", role: "बच्चों व बुजुर्गों को भी हवन में पुष्प/समिधा या 'स्वाहा' उच्चारण में शामिल करें।" },
+                { stage: "4. पूर्णाहुति व गृह-शांति", bhava: "सद्भाव व संयम", role: "पूजा के बाद घर में सात्विक भोजन बनें, व्यर्थ क्रोध या शोर से बचें और प्रसाद बाँटें।" }
+            ],
+            satyanarayan: [
+                { stage: "1. कलश स्थापना व संकल्प", bhava: "सत्य और सरलता का व्रत", role: "पूरा परिवार पास बैठकर संकल्प सुने ताकि सबका मन एक लक्ष्य से जुड़े।" },
+                { stage: "2. पंचामृत व तुलसी अर्पण", bhava: "समर्पण और शुचिता", role: "घर के युवा तुलसी दल, पुष्प और पंचामृत की थाली समय पर तैयार रखें।" },
+                { stage: "3. पाँच अध्यायों की कथा", bhava: "श्रवण व आत्म-मंथन", role: "मोबाइल साइलेंट रखें; कथा के संदेशों (वचन पालन, अहंकार त्याग) को परिवार में साझा करें।" },
+                { stage: "4. आरती व चरणामृत-प्रसाद", bhava: "समता व सहभोज", role: "सभी को आदरपूर्वक प्रसाद दें; अनावश्यक भागदौड़ के बजाय शांत बैठकर आरती करें।" }
+            ],
+            rudrabhishek: [
+                { stage: "1. न्यास व महासंकल्प", bhava: "भीतर की शांति व एकाग्रता", role: "यजमान शांत श्वास के साथ शिव-तत्व का ध्यान करें।" },
+                { stage: "2. धारा-अभिषेक (जल, दुग्ध, मधु)", bhava: "शीतलता व समर्पण", role: "अभिषेक की धारा टूटने न दें; मन में 'ॐ नमः शिवाय' का स्मरण रखें।" },
+                { stage: "3. बिल्वपत्र व भस्म-चंदन अर्पण", bhava: "वैराग्य व संतुलन", role: "तीन पत्तों वाले स्वच्छ बिल्वपत्र अर्पित करते हुए मन के विकार छोड़ने का भाव रखें।" },
+                { stage: "4. आरती व क्षमा-प्रार्थना", bhava: "कृतज्ञता", role: "अभिषेक जल का घर में शांत छिड़काव करें और सात्विक विश्राम लें।" }
+            ],
+            hawan: [
+                { stage: "1. अग्नि-स्थापना व प्रज्वलन", bhava: "तेज और पवित्रता", role: "हवन कुंड के चारों ओर स्वच्छ आसन बिछाकर परिवार बैठें।" },
+                { stage: "2. मुख्य आहुतियाँ (स्वाहा)", bhava: "त्याग और अर्पण ('इदं न मम')", role: "घी और जड़ी-बूटी सामग्री की आहुति मंत्र के अंत में 'स्वाहा' के साथ दें।" },
+                { stage: "3. स्विष्टकृत् व पूर्णाहुति", bhava: "पूर्णता व कृतज्ञता", role: "सभी सदस्य खड़े होकर पूर्णाहुति और वसोर्धारा के साक्षी बनें।" },
+                { stage: "4. भस्म धारण व शांति पाठ", bhava: "रक्षा व स्थिरता", role: "हवन की धूनी को पूरे घर में फैलने दें; कुछ देर मौन बैठें।" }
+            ]
+        };
+
+        function renderTimelineGuide() {
+            const key = document.getElementById("timelinePujaSelect").value;
+            const steps = TIMELINE_GUIDES[key] || [];
+            document.getElementById("timelineOutput").innerHTML = steps.map(s => `
+                <div class="timeline-step-card">
+                    <h4 style="color: var(--gold, #FDCB6E); margin-bottom: 6px;">${s.stage}</h4>
+                    <p style="font-size: 0.9rem; color: #4ade80; margin-bottom: 6px;"><strong>भाव:</strong> ${s.bhava}</p>
+                    <p style="font-size: 0.92rem; color: #e2e8f0;"><strong>परिवार की भूमिका:</strong> ${s.role}</p>
+                </div>
+            `).join("");
+        }
+
+        // --- 2. Myth vs Shastra Data ---
+        const MYTH_SHASTRA_DATA = [
+            {
+                myth: "भ्रम: यदि अपना गोत्र याद न हो, तो पूजा अधूरी या अमान्य हो जाती है।",
+                shastra: "शास्त्र नियम: गोत्र अज्ञात होने पर महर्षि कश्यप ('कश्यप गोत्र') का उच्चारण शास्त्रों में पूर्णतः मान्य और प्रशस्त बताया गया है।"
+            },
+            {
+                myth: "भ्रम: घर में कोई मूर्ति थोड़ी खण्डित हो जाए तो तुरंत अनिष्ट हो जाता है।",
+                shastra: "शास्त्र नियम: बिना किसी भय के, सम्मानपूर्वक उस मूर्ति को पवित्र जल में विसर्जित करें या किसी पवित्र वृक्ष के नीचे स्वच्छ स्थान पर रख दें।"
+            },
+            {
+                myth: "भ्रम: हर समस्या का समाधान केवल महंगे रत्न या बड़े अनुष्ठान से ही होता है।",
+                shastra: "शास्त्र नियम: शुद्ध आचरण, सत्य-भाषण, माता-पिता व गुरु का सम्मान, नियमित जप-ध्यान और सात्विक दान ही सर्वोच्च उपाय हैं।"
+            },
+            {
+                myth: "भ्रम: पूजा में किसी छोटे-से सामान की कमी रह जाए तो दोष लगता है।",
+                shastra: "शास्त्र नियम: कर्मकांड में किसी द्रव्य के अभाव में अक्षत (चावल) या पुष्प अर्पित कर भाव-समर्पण करने का स्पष्ट विधान है।"
+            },
+            {
+                myth: "भ्रम: राहुकाल में हर सामान्य काम रुक जाता है।",
+                shastra: "शास्त्र नियम: राहुकाल का विचार मुख्यतः नए मांगलिक/महत्वपूर्ण शुभारंभ के लिए है; नित्य संध्या, आवश्यक सेवा या पूर्व-निर्धारित कर्तव्य नहीं रुकते।"
+            }
+        ];
+
+        function renderMythList() {
+            const q = (document.getElementById("mythSearchInput").value || "").toLowerCase();
+            const filtered = MYTH_SHASTRA_DATA.filter(
+                item => item.myth.toLowerCase().includes(q) || item.shastra.toLowerCase().includes(q)
+            );
+            document.getElementById("mythOutputList").innerHTML = filtered.map(item => `
+                <div class="myth-card">
+                    <div class="myth-side">
+                        <strong style="color: #f87171; display:block; margin-bottom:5px;"><i class="fas fa-circle-exclamation"></i> प्रचलित भ्रम / डर</strong>
+                        <p style="color:#f1f5f9; line-height:1.65;">${item.myth.replace("भ्रम: ", "")}</p>
+                    </div>
+                    <div class="shastra-side">
+                        <strong style="color: #4ade80; display:block; margin-bottom:5px;"><i class="fas fa-check-circle"></i> शास्त्रीय स्पष्टता</strong>
+                        <p style="color:#f1f5f9; line-height:1.65;">${item.shastra.replace("शास्त्र नियम: ", "")}</p>
+                    </div>
+                </div>
+            `).join("") || `<p style="opacity:0.8;">कोई मिलता-जुलता विषय नहीं मिला।</p>`;
+        }
+
+        // --- 3. Sanskrit Root Explorer ---
+        const SANSKRIT_WORDS_DB = {
+            "आर्य": {
+                root: "ऋ (गति/प्राप्ति) + ण्यत् प्रत्यय",
+                meaning: "श्रेष्ठ आचरण वाला, सत्यनिष्ठ, उदार और कर्तव्यपरायण व्यक्ति।",
+                lifeValue: "नाम या संबोधन में 'आर्य' हमें गुण, चरित्र और मर्यादा की याद दिलाता है।"
+            },
+            "आर्यन / आर्य": {
+                root: "ऋ धातु से व्युत्पन्न ('आर्य')",
+                meaning: "उत्तम गुणों से युक्त, सुसंस्कृत एवं विवेकशील।",
+                lifeValue: "व्यक्तिगत जीवन में अनुशासन और करुणा के संतुलन का प्रतीक।"
+            },
+            "अद्वैत": {
+                root: "न + द्वैत (द्वि धातु से भाव)",
+                meaning: "जहाँ भेद या दोपन न हो—समस्त सृष्टि में एक ही चेतना का अनुभव।",
+                lifeValue: "दूसरों के प्रति समभाव और भीतर की अखंड शांति का बोध।"
+            },
+            "ईशान": {
+                root: "ईश् (ऐश्वर्य/शासन/सामर्थ्य) + शानच्/आन",
+                meaning: "ईश्वर, उत्तर-पूर्व दिशा (सबसे पवित्र वास्तु कोण) तथा कल्याणकारी नेतृत्व।",
+                lifeValue: "स्पष्ट दृष्टि, शुचिता और सकारात्मक दिशा का प्रतीक।"
+            },
+            "अन्विता": {
+                root: "अनु + इण् (गतौ) + क्त + टाप्",
+                meaning: "गुणों, ज्ञान और सौहार्द से युक्त; सबके साथ तालमेल रखने वाली।",
+                lifeValue: "परिवार और समाज को जोड़कर रखने वाली ऊर्जा।"
+            },
+            "वेदांत": {
+                root: "विद् (ज्ञान) + अन्त (निष्कर्ष/शिखर)",
+                meaning: "ज्ञान का अंतिम निष्कर्ष—उपनिषदों का आत्म-ज्ञान दर्शन।",
+                lifeValue: "जीवन के प्रश्नों को गहराई और विवेक से समझने की दृष्टि।"
+            },
+            "संकल्प": {
+                root: "सम् + क्लृप् (समर्थ होना/रचना) + घञ्",
+                meaning: "मन, बुद्धि और कर्म को एक शुभ उद्देश्य में दृढ़ता से जोड़ना।",
+                lifeValue: "हर पूजा और कार्य की शुरुआत स्पष्ट उद्देश्य और जिम्मेदारी से करना।"
+            }
+        };
+
+        function selectSanskritWord(word) {
+            document.getElementById("sanskritWordInput").value = word;
+            exploreSanskritWord();
+        }
+
+        function exploreSanskritWord() {
+            const raw = (document.getElementById("sanskritWordInput").value || "").trim();
+            const box = document.getElementById("sanskritRootResult");
+            if (!raw) {
+                const defaultEntry = SANSKRIT_WORDS_DB["संकल्प"];
+                box.innerHTML = `
+                    <h3 style="color:#FDCB6E; margin-bottom:6px;">उदाहरण: संकल्प</h3>
+                    <p><strong>धातु व व्युत्पत्ति:</strong> ${defaultEntry.root}</p>
+                    <p><strong>शास्त्रीय अर्थ:</strong> ${defaultEntry.meaning}</p>
+                    <p><strong>जीवन-प्रेरणा:</strong> ${defaultEntry.lifeValue}</p>
+                `;
+                return;
+            }
+
+            const matchedKey = Object.keys(SANSKRIT_WORDS_DB).find(
+                k => k.toLowerCase().includes(raw.toLowerCase()) || raw.toLowerCase().includes(k.toLowerCase())
+            );
+
+            if (matchedKey) {
+                const info = SANSKRIT_WORDS_DB[matchedKey];
+                box.innerHTML = `
+                    <h3 style="color:#FDCB6E; margin-bottom:6px;">शब्द: ${matchedKey}</h3>
+                    <p><strong>धातु व व्युत्पत्ति:</strong> ${info.root}</p>
+                    <p><strong>शास्त्रीय अर्थ:</strong> ${info.meaning}</p>
+                    <p><strong>जीवन-प्रेरणा:</strong> ${info.lifeValue}</p>
+                `;
+            } else {
+                box.innerHTML = `
+                    <h3 style="color:#FDCB6E; margin-bottom:6px;">शब्द: "${raw}"</h3>
+                    <p>यह शब्द हमारे स्थानीय संक्षिप्त कोष में अभी नहीं है। इस नाम या शब्द के विस्तृत संस्कृत अर्थ, धातु-मूल और नक्षत्र-राशि विकल्प देखने के लिए <strong>Naamin (naamin.com)</strong> पर खोजें।</p>
+                `;
+            }
+        }
+
+        // --- 4. Family & Kids Sanskaar Stories ---
+        const FAMILY_SANSKAAR_STORIES = [
+            {
+                title: "नामकरण संस्कार",
+                essence: "नाम केवल पहचान नहीं, जीवन भर पुकारा जाने वाला एक शुभ मंत्र है।",
+                kidExplain: "बच्चों को ऐसे समझाएँ: 'जब हम किसी को अच्छे अर्थ वाले नाम से बुलाते हैं, तो हर बार उसे वही अच्छा गुण याद दिलाते हैं।'"
+            },
+            {
+                title: "अन्नप्राशन संस्कार",
+                essence: "प्रथम बार ठोस अन्न ग्रहण करते समय अन्न और प्रकृति के प्रति कृतज्ञता व्यक्त करना।",
+                kidExplain: "बच्चों को ऐसे समझाएँ: 'भोजन हमारे शरीर की ऊर्जा है—इसलिए थाली का सम्मान करना और अन्न बर्बाद न करना सबसे बड़ा संस्कार है।'"
+            },
+            {
+                title: "यज्ञोपवीत / वेदारंभ",
+                essence: "विद्या, अनुशासन और आत्म-संयम के प्रति जिम्मेदारी स्वीकार करना।",
+                kidExplain: "बच्चों को ऐसे समझाएँ: 'यह धागा हमें तीन बातें याद दिलाता है—माता-पिता के प्रति कर्तव्य, गुरुजनों से सीखना और समाज की सेवा करना।'"
+            },
+            {
+                title: "गृह प्रवेश व वास्तु शांति",
+                essence: "नए घर को केवल ईंट-पत्थर का मकान नहीं, बल्कि प्रेम, शांति और अतिथि-सत्कार का मंदिर बनाना।",
+                kidExplain: "बच्चों को ऐसे समझाएँ: 'घर की सबसे बड़ी सकारात्मक ऊर्जा तब बनती है जब परिवार के सब लोग मिलकर हँसते और एक-दूसरे की मदद करते हैं।'"
+            }
+        ];
+
+        function renderFamilyStories() {
+            document.getElementById("familyStoryGrid").innerHTML = FAMILY_SANSKAAR_STORIES.map(item => `
+                <div class="story-card">
+                    <h3 style="color: var(--gold, #FDCB6E); margin-bottom: 8px;">${item.title}</h3>
+                    <p style="color: #e2e8f0;">${item.essence}</p>
+                    <div class="kid-tip-pill">${item.kidExplain}</div>
+                </div>
+            `).join("");
+        }
+
+        // --- 5. Post-Puja & Yoga Reset ---
+        const POST_PUJA_RESET_DATA = {
+            after_puja: [
+                { title: "सात्विक आहार व जल", desc: "हल्का, ताज़ा और सुपाच्य सात्विक भोजन लें; गुनगुना जल या तुलसी-अदरक का पेय शरीर को संतुलित रखता है।" },
+                { title: "15 मिनट योग निद्रा", desc: "हवन या लंबे अनुष्ठान के बाद शवासन में लेटकर 15 मिनट की योग निद्रा शारीरिक थकान और गर्मी को शांत करती है।" },
+                { title: "घर की ऊर्जा व मौन", desc: "पूजा के दिन शाम को दीपक जलाकर 10 मिनट परिवार के साथ शांत बैठें; तीखी बहस या भारी शोर से बचें।" }
+            ],
+            mental_stress: [
+                { title: "नाड़ी शोधन व भ्रामरी", desc: "सुबह या शाम 10 चक्र अनुलोम-विलोम और 5 बार भ्रामरी प्राणायाम मन की बेचैनी को तुरंत धीमा करता है।" },
+                { title: "सरल मंत्र-स्मरण", desc: "बिना किसी डर के, शांत श्वास के साथ 'ॐ नमः शिवाय' या 'ॐ शान्तिः' का 5 मिनट मौन जप करें।" },
+                { title: "रात्रि विश्राम नियम", desc: "सोने से 45 मिनट पहले मोबाइल अलग रखें और हल्की स्ट्रेचिंग या योग निद्रा का अभ्यास करें।" }
+            ],
+            new_beginning: [
+                { title: "प्रातः सूर्य नमस्कार", desc: "नए कार्य या नए घर की शुरुआत वाले दिन 5–7 चक्र सूर्य नमस्कार शरीर में स्फूर्ति और स्पष्टता लाता है।" },
+                { title: "संकल्प लेखन", desc: "एक कागज़ पर अगले 90 दिनों के 3 मुख्य लक्ष्य और नैतिक सिद्धांत लिखकर पूजा स्थान पर रखें।" },
+                { title: "प्रथम दान व कृतज्ञता", desc: "अन्न, जल या विद्या से जुड़ा छोटा-सा सात्विक दान नए कार्य में सद्भाव जोड़ता है।" }
+            ]
+        };
+
+        function renderPostPujaReset() {
+            const key = document.getElementById("resetSituationSelect").value;
+            const list = POST_PUJA_RESET_DATA[key] || [];
+            document.getElementById("postPujaResetOutput").innerHTML = list.map(item => `
+                <div class="reset-box">
+                    <h4 style="color: #4ade80; margin-bottom: 6px;"><i class="fas fa-spa"></i> ${item.title}</h4>
+                    <p style="color: #e2e8f0; font-size: 0.94rem;">${item.desc}</p>
+                </div>
+            `).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderTimelineGuide();
+            renderMythList();
+            exploreSanskritWord();
+            renderFamilyStories();
+            renderPostPujaReset();
+        });
+    </script>
+</body>
+</html>
