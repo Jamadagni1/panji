@@ -165,12 +165,14 @@
                         <i class="fas fa-sparkles"></i> 2027 वार्षिक राशिफल
                     </button>
                 </div>
+
+                <div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;">
+                    <label for="dobZodiacInput" style="font-size: 0.92rem; color: #cbd5e1;">अपनी जन्मतिथि से राशि जानें:</label>
+                    <input type="date" id="dobZodiacInput" class="panchang-date-input" onchange="findZodiacByDob()">
+                    <span id="dobZodiacResult" style="font-size: 0.92rem; color: #4ade80; font-weight: 700;"></span>
+                </div>
             </div>
-<div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;">
-    <label for="dobZodiacInput" style="font-size: 0.92rem; color: #cbd5e1;">अपनी जन्मतिथि से राशि जानें:</label>
-    <input type="date" id="dobZodiacInput" class="panchang-date-input" onchange="findZodiacByDob()">
-    <span id="dobZodiacResult" style="font-size: 0.92rem; color: #4ade80; font-weight: 700;"></span>
-</div>                 
+
             <!-- Detailed Horoscope View -->
             <div id="horoscopeResult" class="horoscope-detail-card" style="display: none;">
                 <div class="horoscope-detail-header">
@@ -215,10 +217,6 @@
                         <strong style="color: #FDCB6E;">शुभ रंग:</strong>
                         <div id="horoscopeColor" style="margin-top: 4px;"></div>
                     </div>
-                    <div id="horoscope2027QuartersBox" class="horoscope-pillar-box" style="margin-top: 1.1rem; border-color: rgba(74, 222, 128, 0.35);">
-    <h4 style="color: #4ade80;"><i class="fas fa-calendar-alt"></i> वर्ष 2027 तिमाही झलक (Q1 – Q4)</h4>
-    <p id="q2027Text"></p>
-</div>
                     <div>
                         <strong style="color: #FDCB6E;">शुभ अंक:</strong>
                         <div id="horoscopeNumber" style="margin-top: 4px;"></div>
@@ -227,6 +225,11 @@
                         <strong style="color: #FDCB6E;">अनुकूल दिन:</strong>
                         <div id="horoscopeDay" style="margin-top: 4px;"></div>
                     </div>
+                </div>
+
+                <div id="horoscope2027QuartersBox" class="horoscope-pillar-box" style="margin-top: 1.1rem; border-color: rgba(74, 222, 128, 0.35);">
+                    <h4 style="color: #4ade80;"><i class="fas fa-calendar-alt"></i> वर्ष 2027 तिमाही झलक (Q1 – Q4)</h4>
+                    <p id="q2027Text"></p>
                 </div>
 
                 <div class="horoscope-footer-actions">
@@ -549,6 +552,21 @@
             }
         };
 
+        const QUARTERS_2027_NOTES = {
+            aries: "Q1 (जन-मार्च): नई योजनाओं व संवाद पर ध्यान। Q2 (अप्रैल-जून): कार्यक्षेत्र में गति और अवसर। Q3 (जुलाई-सितंबर): बजट व स्वास्थ्य संतुलन रखें। Q4 (अक्टूबर-दिसंबर): निर्णय व संबंधों में स्पष्टता।",
+            taurus: "Q1 (जन-मार्च): बचत व स्थिरता पर बल। Q2 (अप्रैल-जून): नए संपर्कों व कौशल से लाभ। Q3 (जुलाई-सितंबर): घर-परिवार व सुख-सुविधाओं पर ध्यान। Q4 (अक्टूबर-दिसंबर): दीर्घकालिक लक्ष्यों की समीक्षा।",
+            gemini: "Q1 (जन-मार्च): सीखने व नेटवर्किंग का समय। Q2 (अप्रैल-जून): करियर व यात्रा के योग। Q3 (जुलाई-सितंबर): व्यय व संवाद में सावधानी। Q4 (अक्टूबर-दिसंबर): साझेदारी व आगामी योजनाओं की रूपरेखा।",
+            cancer: "Q1 (जन-मार्च): भावनात्मक संतुलन व पारिवारिक सहयोग। Q2 (अप्रैल-जून): कार्यक्षेत्र में पहचान व प्रगति। Q3 (जुलाई-सितंबर): आर्थिक योजना व आराम पर ध्यान। Q4 (अक्टूबर-दिसंबर): महत्वपूर्ण पारिवारिक निर्णय।",
+            leo: "Q1 (जन-मार्च): नेतृत्व व आत्मविश्वास में वृद्धि। Q2 (अप्रैल-जून): नए अवसर व रचनात्मक कार्य। Q3 (जुलाई-सितंबर): खर्च व अहंकार से संयम रखें। Q4 (अक्टूबर-दिसंबर): उपलब्धियों का मूल्यांकन व विस्तार।",
+            virgo: "Q1 (जन-मार्च): दिनचर्या व कार्य-प्रणाली सुधारें। Q2 (अप्रैल-जून): मेहनत का फल व नए दायित्व। Q3 (जुलाई-सितंबर): स्वास्थ्य व तनाव प्रबंधन पर ध्यान। Q4 (अक्टूबर-दिसंबर): बचत व अगले वर्ष की तैयारी।",
+            libra: "Q1 (जन-मार्च): संबंधों व संतुलन पर ध्यान। Q2 (अप्रैल-जून): साझेदारी व रचनात्मक अवसर। Q3 (जुलाई-सितंबर): अनावश्यक खर्च से बचें। Q4 (अक्टूबर-दिसंबर): यात्रा व पारिवारिक सामंजस्य।",
+            scorpio: "Q1 (जन-मार्च): धैर्य व गहन योजना का समय। Q2 (अप्रैल-जून): रुके कार्यों में सुधार। Q3 (जुलाई-सितंबर): सावधानी व गोपनीयता बनाए रखें। Q4 (अक्टूबर-दिसंबर): रूपांतरण व स्पष्ट दिशा।",
+            sagittarius: "Q1 (जन-मार्च): अध्ययन व नई दिशा का विचार। Q2 (अप्रैल-जून): यात्रा व विस्तार के अवसर। Q3 (जुलाई-सितंबर): संतुलन व व्यावहारिक निर्णय। Q4 (अक्टूबर-दिसंबर): गुरु/अनुभवी सलाह से लाभ।",
+            capricorn: "Q1 (जन-मार्च): अनुशासन व ठोस कार्य। Q2 (अप्रैल-जून): करियर में निरंतर प्रगति। Q3 (जुलाई-सितंबर): सेहत व विश्राम का ध्यान रखें। Q4 (अक्टूबर-दिसंबर): दीर्घकालिक स्थिरता व योजना।",
+            aquarius: "Q1 (जन-मार्च): नए विचार व नवाचार। Q2 (अप्रैल-जून): टीमवर्क व सामाजिक जुड़ाव। Q3 (जुलाई-सितंबर): बजट व नींद का संतुलन। Q4 (अक्टूबर-दिसंबर): नए लक्ष्यों की शुरुआत।",
+            pisces: "Q1 (जन-मार्च): आत्म-चिंतन व शांति। Q2 (अप्रैल-जून): रचनात्मक व सेवा कार्यों में प्रगति। Q3 (जुलाई-सितंबर): भावनात्मक संतुलन बनाए रखें। Q4 (अक्टूबर-दिसंबर): स्पष्टता व आध्यात्मिक स्थिरता।"
+        };
+
         const ZODIAC_ORDER = [
             "aries", "taurus", "gemini", "cancer",
             "leo", "virgo", "libra", "scorpio",
@@ -560,6 +578,35 @@
 
         let activeMode = "today";
         let selectedSignKey = null;
+
+        function getZodiacKeyByDate(month, day) {
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "aries";
+            if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "taurus";
+            if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "gemini";
+            if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "cancer";
+            if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "leo";
+            if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "virgo";
+            if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "libra";
+            if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "scorpio";
+            if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "sagittarius";
+            if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "capricorn";
+            if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "aquarius";
+            return "pisces";
+        }
+
+        function findZodiacByDob() {
+            const val = document.getElementById("dobZodiacInput")?.value;
+            if (!val) return;
+            const parts = val.split("-");
+            const month = Number(parts[1]);
+            const day = Number(parts[2]);
+            const key = getZodiacKeyByDate(month, day);
+            const z = ZODIAC_DATA[key];
+            const resEl = document.getElementById("dobZodiacResult");
+            if (resEl && z) {
+                resEl.innerHTML = `आपकी राशि: ${z.symbol} ${z.name} <button type="button" onclick="showHoroscope('${key}')" style="margin-left:8px; padding:4px 10px; border-radius:8px; border:none; background:#FDCB6E; color:#140d1f; font-weight:700; cursor:pointer;">राशिफल देखें</button>`;
+            }
+        }
 
         function formatTodayBanner() {
             const now = new Date();
@@ -623,6 +670,11 @@
             document.getElementById("horoscopeFamily").textContent = periodObj.family;
             document.getElementById("horoscopeHealth").textContent = periodObj.health;
             document.getElementById("horoscopeRemedy").textContent = periodObj.remedy;
+
+            const qEl = document.getElementById("q2027Text");
+            if (qEl) {
+                qEl.textContent = QUARTERS_2027_NOTES[signKey] || "";
+            }
 
             document.getElementById("horoscopeColor").textContent = z.color;
             document.getElementById("horoscopeNumber").textContent = z.number;
