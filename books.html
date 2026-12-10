@@ -3,10 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>धर्म ग्रंथ | Panditji Seva</title>
+    <title>धर्म ग्रंथ एवं शास्त्र संग्रह | Panditji Seva</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .shastra-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.8rem 0 1.4rem;
+            padding: 1.1rem 1.3rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .shastra-search-input {
+            flex: 1 1 260px;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(18, 12, 30, 0.9);
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .shastra-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .shastra-filter-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .shastra-filter-btn.active,
+        .shastra-filter-btn:hover {
+            background: var(--accent, #ff6b35);
+            border-color: var(--accent, #ff6b35);
+            color: #fff;
+        }
+
+        .shastra-cat-badge {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(253, 203, 110, 0.14);
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            color: var(--gold, #FDCB6E);
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .shastra-count-info {
+            margin-bottom: 1.2rem;
+            font-size: 0.92rem;
+            opacity: 0.85;
+        }
+
+        /* Reader Modal */
+        .shastra-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 5, 16, 0.86);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            padding: 1.5rem;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shastra-modal.open {
+            display: flex;
+        }
+
+        .shastra-modal-box {
+            width: 100%;
+            max-width: 720px;
+            background: #181126;
+            border: 1px solid rgba(253, 203, 110, 0.45);
+            border-radius: 22px;
+            padding: 2rem;
+            color: #fff;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            position: relative;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .shastra-modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .shastra-quote-box {
+            margin-top: 1.2rem;
+            padding: 1.1rem 1.2rem;
+            border-radius: 14px;
+            background: rgba(253, 203, 110, 0.1);
+            border-left: 4px solid var(--gold, #FDCB6E);
+            line-height: 1.8;
+        }
+    </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
@@ -17,41 +139,286 @@
                 <i class="fas fa-om"></i> <span class="brand-name">पंडितजी सेवा</span>
             </div>
             <ul class="nav-menu">
+                <li><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> पूजा टूल्स</a></li>
                 <li><a class="nav-link" href="index.html"><i class="fas fa-arrow-left"></i> होम वापस जाएं</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section" style="padding-top: 150px; min-height: 100vh;">
+    <section class="section" style="padding-top: 145px; min-height: 100vh;">
         <div class="container">
             <div class="section-header">
-                <h1 class="section-title">पवित्र धर्म ग्रंथ</h1>
-                <p class="section-subtitle">सनातन धर्म के प्राचीन ग्रंथों, वेदों और उपनिषदों का डिजिटल संग्रह। ज्ञान और शांति के लिए पढ़ें।</p>
+                <h1 class="section-title">पवित्र <span style="color: var(--accent, #ff6b35);">धर्म ग्रंथ एवं शास्त्र</span></h1>
+                <p class="section-subtitle">वेद, वेदांग, उपनिषद, रामायण, महाभारत, गीता, पुराण, दर्शन और संस्कृत साहित्य का सुव्यवस्थित संग्रह।</p>
             </div>
 
-            <div class="pandits-grid">
-                <div class="pandit-card" style="padding: 2rem;">
-                    <div class="service-icon" style="margin-bottom: 1rem;"><i class="fas fa-book-open"></i></div>
-                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">श्रीमद्भगवद्गीता</h3>
-                    <p style="color: #94a3b8; margin-bottom: 20px;">कर्म, ज्ञान और भक्ति का परम उपदेश। संस्कृत श्लोक और हिंदी अर्थ सहित।</p>
-                    <button class="book-btn" style="padding: 1rem;"><i class="fas fa-readme"></i> अभी पढ़ें</button>
-                </div>
-                <div class="pandit-card" style="padding: 2rem;">
-                    <div class="service-icon" style="margin-bottom: 1rem;"><i class="fas fa-vihara"></i></div>
-                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">श्रीरामचरितमानस</h3>
-                    <p style="color: #94a3b8; margin-bottom: 20px;">तुलसीदास जी द्वारा रचित मर्यादा पुरुषोत्तम राम की पावन कथा।</p>
-                    <button class="book-btn" style="padding: 1rem;"><i class="fas fa-readme"></i> अभी पढ़ें</button>
-                </div>
-                <div class="pandit-card" style="padding: 2rem;">
-                    <div class="service-icon" style="margin-bottom: 1rem;"><i class="fas fa-scroll"></i></div>
-                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">चार वेद</h3>
-                    <p style="color: #94a3b8; margin-bottom: 20px;">ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद का सार एवं संकलन।</p>
-                    <button class="book-btn" style="padding: 1rem;"><i class="fas fa-readme"></i> अभी पढ़ें</button>
+            <!-- Filter & Search -->
+            <div class="shastra-toolbar">
+                <input type="text" id="shastraSearch" class="shastra-search-input" placeholder="ग्रंथ, ऋषि, विषय या दर्शन खोजें (जैसे: उपनिषद, न्याय, पंचतंत्र, शिव पुराण)..." oninput="renderShastras()">
+                <div class="shastra-filters" id="shastraFilterBar">
+                    <button type="button" class="shastra-filter-btn active" data-cat="all" onclick="setShastraCat('all', this)">सभी</button>
+                    <button type="button" class="shastra-filter-btn" data-cat="vedas" onclick="setShastraCat('vedas', this)">वेद व वेदांग</button>
+                    <button type="button" class="shastra-filter-btn" data-cat="upanishads" onclick="setShastraCat('upanishads', this)">उपनिषद</button>
+                    <button type="button" class="shastra-filter-btn" data-cat="itihasa_gita" onclick="setShastraCat('itihasa_gita', this)">रामायण, महाभारत व गीता</button>
+                    <button type="button" class="shastra-filter-btn" data-cat="puranas" onclick="setShastraCat('puranas', this)">पुराण</button>
+                    <button type="button" class="shastra-filter-btn" data-cat="darshana" onclick="setShastraCat('darshana', this)">दर्शन शास्त्र</button>
+                    <button type="button" class="shastra-filter-btn" data-cat="sahitya" onclick="setShastraCat('sahitya', this)">संस्कृत साहित्य व नीति</button>
                 </div>
             </div>
+
+            <div class="shastra-count-info" id="shastraCountInfo"></div>
+
+            <div class="pandits-grid" id="shastraGrid"></div>
         </div>
     </section>
 
+    <!-- Reader Modal -->
+    <div id="shastraModal" class="shastra-modal" onclick="closeShastraModal()">
+        <div class="shastra-modal-box" onclick="event.stopPropagation()">
+            <button type="button" class="shastra-modal-close" onclick="closeShastraModal()" aria-label="बंद करें">&times;</button>
+            <div id="shastraModalContent"></div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script>
+        const SHASTRA_BOOKS = [
+            // --- वेद व वेदांग ---
+            {
+                id: "vedas_four",
+                cat: "vedas",
+                catLabel: "वेद संहिता",
+                icon: "fa-scroll",
+                title: "चतुर्वेद (ऋग्वेद, यजुर्वेद, सामवेद, अथर्ववेद)",
+                desc: "आदि वैदिक ज्ञान, सूक्त, यज्ञ-प्रयोग, साम-गान और जीवन-विद्या का मूल आधार।",
+                structure: "ऋग्वेद (सूक्त व देवस्तुति), शुक्ल/कृष्ण यजुर्वेद (यज्ञ-कर्म व मंत्र), सामवेद (संगीत व उपासना), अथर्ववेद (भैषज्य, गृह व लोकविद्या)।",
+                sample: "ॐ द्यौः शान्तिरन्तरिक्षं शान्तिः पृथिवी शान्तिरापः शान्तिरोषधयः शान्तिः।"
+            },
+            {
+                id: "vedangas_six",
+                cat: "vedas",
+                catLabel: "षड् वेदांग",
+                icon: "fa-compass-drafting",
+                title: "छह वेदांग (शिक्षा, कल्प, व्याकरण, निरुक्त, छन्द, ज्योतिष)",
+                desc: "वेदों के शुद्ध उच्चारण, कर्मकांड विधि, भाषा-व्याकरण, शब्द-व्युत्पत्ति, छन्द और काल-गणना के शास्त्र।",
+                structure: "1. शिक्षा (उच्चारण) • 2. कल्प (श्रौत/गृह्य/धर्म सूत्र) • 3. व्याकरण (पाणिनीय अष्टाध्यायी परंपरा) • 4. निरुक्त (यास्क) • 5. छन्द (पिंगल) • 6. ज्योतिष (काल व ग्रह गणना)।",
+                sample: "छन्दः पादौ तु वेदस्य हस्तौ कल्पोऽथ पठ्यते। ज्योतिषामयनं चक्षुर्निरुक्तं श्रोत्रमुच्यते॥"
+            },
+
+            // --- उपनिषद ---
+            {
+                id: "upanishads_dasha",
+                cat: "upanishads",
+                catLabel: "दश एवं प्रमुख उपनिषद",
+                icon: "fa-om",
+                title: "प्रमुख उपनिषद (ईश, केन, कठ, प्रश्न, मुण्डक, माण्डूक्य, तैत्तिरीय, ऐतरेय, छान्दोग्य, बृहदारण्यक)",
+                desc: "आत्म-ज्ञान, ब्रह्म-विचार, चेतना की अवस्थाएँ और जीवन के गूढ़ तत्वों का दार्शनिक सार।",
+                structure: "परंपरा में 108 उपनिषद माने जाते हैं, जिनमें 'दश उपनिषद' तथा 'श्वेताश्वतर' व 'कौषीतकि' विशेष रूप से अध्ययन किए जाते हैं।",
+                sample: "असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥"
+            },
+            {
+                id: "upanishads_108",
+                cat: "upanishads",
+                catLabel: "उपनिषद परंपरा",
+                icon: "fa-sun",
+                title: "अष्टोत्तरशत (108) उपनिषद कोष",
+                desc: "सामान्य, वैष्णव, शैव, शाक्त, योग और संन्यास से जुड़े 108 उपनिषदों का समग्र वर्गीकरण।",
+                structure: "मुक्तिकोपनिषद में 108 उपनिषदों की गणना मिलती है; इनमें ध्यान, योग, प्राणायाम और अद्वैत-विशिष्ट तत्व-मीमांसा के ग्रंथ सम्मिलित हैं।",
+                sample: "तत्त्वमसि • अहं ब्रह्मास्मि • अयं आत्मा ब्रह्म • प्रज्ञानं ब्रह्म।"
+            },
+
+            // --- रामायण, महाभारत व गीता ---
+            {
+                id: "valmiki_ramayana",
+                cat: "itihasa_gita",
+                catLabel: "आर्ष काव्य / रामायण",
+                icon: "fa-bow-arrow",
+                title: "वाल्मीकि रामायण",
+                desc: "आदिकवि महर्षि वाल्मीकि रचित मर्यादा, कर्तव्य, धर्म और आदर्श जीवन का महाकाव्य।",
+                structure: "सात काण्ड: बालकाण्ड, अयोध्याकाण्ड, अरण्यकाण्ड, किष्किन्धाकाण्ड, सुन्दरकाण्ड, युद्धकाण्ड और उत्तरकाण्ड।",
+                sample: "रामो विग्रहवान् धर्मः साधुः सत्यपराक्रमः।"
+            },
+            {
+                id: "ramcharitmanas",
+                cat: "itihasa_gita",
+                catLabel: "भक्ति काव्य / मानस",
+                icon: "fa-vihara",
+                title: "श्रीरामचरितमानस",
+                desc: "गोस्वामी तुलसीदास जी द्वारा अवधी में रचित भक्ति, मर्यादा और पारिवारिक-सामाजिक आदर्शों का ग्रंथ।",
+                structure: "सात सोपान: बालकाण्ड, अयोध्याकाण्ड, अरण्यकाण्ड, किष्किन्धाकाण्ड, सुन्दरकाण्ड, लंकाकाण्ड और उत्तरकाण्ड।",
+                sample: "परहित सरिस धर्म नहिं भाई। पर पीड़ा सम नहिं अधमाई॥"
+            },
+            {
+                id: "mahabharata",
+                cat: "itihasa_gita",
+                catLabel: "इतिहास महाकाव्य",
+                icon: "fa-landmark",
+                title: "महाभारत",
+                desc: "महर्षि वेदव्यास रचित धर्म, नीति, राजधर्म, मोक्ष और मानव-स्वभाव का विशाल विश्वकोश।",
+                structure: "अठारह पर्व (आदिपर्व से स्वर्गारोहणपर्व तक); भीष्मपर्व के अंतर्गत श्रीमद्भगवद्गीता तथा शान्तिपर्व में नीति व धर्म-उपदेश।",
+                sample: "धर्म एव हतो हन्ति धर्मो रक्षति रक्षितः।"
+            },
+            {
+                id: "bhagavad_gita",
+                cat: "itihasa_gita",
+                catLabel: "योग व कर्मशास्त्र",
+                icon: "fa-book-open",
+                title: "श्रीमद्भगवद्गीता",
+                desc: "कर्मयोग, ज्ञानयोग, भक्तियोग और मन के संतुलन का कालजयी उपदेश।",
+                structure: "18 अध्याय (अर्जुनविषादयोग से मोक्षसंन्यासयोग तक), प्रत्येक अध्याय में जीवन-संकट और आत्म-संयम का व्यावहारिक मार्ग।",
+                sample: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"
+            },
+
+            // --- अठारह महापुराण व उपपुराण ---
+            {
+                id: "mahapuranas_18",
+                cat: "puranas",
+                catLabel: "अठारह महापुराण",
+                icon: "fa-book-quran",
+                title: "अष्टादश (18) महापुराण संग्रह",
+                desc: "सृष्टि-कथा, राजवंश, तीर्थ, व्रत, नीति और भक्ति-आख्यानों का विस्तृत पुराण-भंडार।",
+                structure: "ब्रह्म, पद्म, विष्णु, वायु, भागवत, नारद, मार्कण्डेय, अग्नि, भविष्य, ब्रह्मवैवर्त, लिङ्ग, वराह, स्कन्द, वामन, कूर्म, मत्स्य, गरुड़ और ब्रह्माण्ड महापुराण।",
+                sample: "पुराणों में पंचलक्षण (सर्ग, प्रतिसर्ग, वंश, मन्वन्तर, वंशानुचरित) के माध्यम से लोक-शिक्षा दी गई है।"
+            },
+            {
+                id: "shrimad_bhagavatam",
+                cat: "puranas",
+                catLabel: "भक्ति पुराण",
+                icon: "fa-heart",
+                title: "श्रीमद्भागवत महापुराण",
+                desc: "पराभक्ति, ज्ञान, वैराग्य, प्रह्लाद-ध्रुव-कपिल आख्यान और श्रीकृष्ण लीलाओं का रसपूर्ण ग्रंथ।",
+                structure: "12 स्कन्ध, 335 अध्याय और 18,000 श्लोक; दशम स्कन्ध में श्रीकृष्ण चरित्र तथा एकादश स्कन्ध में उद्धव-गीता।",
+                sample: "स वै पुंसां परो धर्मो यतो भक्तिरधोक्षजे।"
+            },
+            {
+                id: "shiv_markandeya_garuda",
+                cat: "puranas",
+                catLabel: "विशेष पुराण अध्ययन",
+                icon: "fa-dharmachakra",
+                title: "शिव, मार्कण्डेय (दुर्गा सप्तशती) व गरुड़ पुराण",
+                desc: "शैव आख्यान, शक्ति-उपासना (मार्कण्डेय पुराण के अन्तर्गत सप्तशती), नीति और जीवन-दर्शन।",
+                structure: "शिव पुराण में ज्ञान व भक्ति संहिताएँ; मार्कण्डेय पुराण में देवी माहात्म्य; गरुड़ पुराण में नीतिसार व आचार-विचार।",
+                sample: "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥"
+            },
+
+            // --- दर्शन शास्त्र ---
+            {
+                id: "shad_darshana",
+                cat: "darshana",
+                catLabel: "षड्दर्शन (आस्तिक दर्शन)",
+                icon: "fa-brain",
+                title: "षड्दर्शन — न्याय, वैशेषिक, सांख्य, योग, मीमांसा, वेदान्त",
+                desc: "तर्क-प्रमाण, पदार्थ-विश्लेषण, प्रकृति-पुरुष तत्व, चित्त-वृत्ति निरोध, कर्म-मीमांसा और ब्रह्म-विचार की छह प्रमुख प्रणालियाँ।",
+                structure: "1. न्याय (गौतम) • 2. वैशेषिक (कणाद) • 3. सांख्य (कपिल) • 4. योग (पतंजलि) • 5. पूर्व मीमांसा (जैमिनी) • 6. वेदान्त (बादरायण / अद्वैत, विशिष्टाद्वैत, द्वैत आदि)।",
+                sample: "योगश्चित्तवृत्तिनिरोधः ॥ (योगसूत्र) • प्रमाणैरर्थपरीक्षणं न्यायः।"
+            },
+            {
+                id: "pratyabhijna_shaiva",
+                cat: "darshana",
+                catLabel: "काश्मीर शैव व अन्य दर्शन",
+                icon: "fa-spa",
+                title: "प्रत्यभिज्ञा दर्शन एवं अन्य भारतीय दार्शनिक धाराएँ",
+                desc: "शिवसूत्र, प्रत्यभिज्ञा (उत्पलदेव व अभिनवगुप्त) में स्वातंत्र्यवाद व आत्म-प्रत्यभिज्ञान सहित अन्य दार्शनिक परंपराओं का परिचय।",
+                structure: "चैतन्य-स्वातंत्र्य, आभासवाद, प्रत्यभिज्ञा (स्वयं के वास्तविक स्वरूप की पहचान) तथा बौद्ध/जैन/चार्वाक आदि पारंपरिक दार्शनिक संवाद।",
+                sample: "चैतन्यमात्मा ॥ / स्वातन्त्र्यं मुख्यमात्मनः।"
+            },
+
+            // --- संस्कृत साहित्य व नीति/कथा ---
+            {
+                id: "panchatantra_hitopadesha",
+                cat: "sahitya",
+                catLabel: "नीति व कथा साहित्य",
+                icon: "fa-fox",
+                title: "पंचतंत्र एवं हितोपदेश",
+                desc: "विष्णु शर्मा रचित पंचतंत्र (मित्रभेद, मित्रसंप्राप्ति, काकोलूकीयम्, लब्धप्रणाश, अपरीक्षितकारक) और नीति-कथाएँ।",
+                structure: "पशु-पक्षी कथाओं के माध्यम से व्यवहार-कुशलता, मित्र-परीक्षा, नेतृत्व-बुद्धि और संकट-प्रबंधन की व्यावहारिक शिक्षा।",
+                sample: "अधीते य इदं नित्यं नीतिशास्त्रं शृणोति च। नरो न स पराभवं याति न च दुःखेन युज्यते॥"
+            },
+            {
+                id: "kavya_nataka_sahitya",
+                cat: "sahitya",
+                catLabel: "संस्कृत काव्य, नाटक व सुभाषित",
+                icon: "fa-feather-pointed",
+                title: "संस्कृत काव्य, नाटक एवं सुभाषित साहित्य",
+                desc: "कालिदास (रघुवंश, कुमारसम्भव, मेघदूत, अभिज्ञानशाकुन्तलम्), भास, भवभूति, भर्तृहरि (नीतिशतक) व सुभाषित रत्न।",
+                structure: "महाकाव्य, खण्डकाव्य/दूतकाव्य, रूपक/नाटक और नीति-शतक/सुभाषित संग्रहों में अलंकार, रस और जीवन-विवेक।",
+                sample: "विद्या ददाति विनयं विनयाद्याति पात्रताम्। पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम्॥"
+            }
+        ];
+
+        let currentCat = "all";
+
+        function setShastraCat(catKey, btnEl) {
+            currentCat = catKey;
+            document.querySelectorAll(".shastra-filter-btn").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+            renderShastras();
+        }
+
+        function renderShastras() {
+            const query = (document.getElementById("shastraSearch").value || "").trim().toLowerCase();
+            const filtered = SHASTRA_BOOKS.filter((item) => {
+                const matchCat = currentCat === "all" || item.cat === currentCat;
+                const matchQuery =
+                    !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query) ||
+                    item.catLabel.toLowerCase().includes(query) ||
+                    item.structure.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            document.getElementById("shastraCountInfo").textContent =
+                `कुल प्रदर्शित ग्रंथ/संग्रह: ${filtered.length}`;
+
+            const grid = document.getElementById("shastraGrid");
+            if (!filtered.length) {
+                grid.innerHTML = `<p style="opacity:0.8; grid-column: 1 / -1; text-align:center;">कोई ग्रंथ नहीं मिला। कृपया खोज शब्द या श्रेणी बदलकर देखें।</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((book) => `
+                <div class="pandit-card" style="padding: 1.8rem; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span class="shastra-cat-badge">${book.catLabel}</span>
+                        <div class="service-icon" style="margin-bottom: 0.9rem;"><i class="fas ${book.icon}"></i></div>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 10px; line-height: 1.4;">${book.title}</h3>
+                        <p style="color: #cbd5e1; margin-bottom: 18px; line-height: 1.65;">${book.desc}</p>
+                    </div>
+                    <button type="button" class="book-btn" style="padding: 0.9rem; width: 100%;" onclick="openShastraModal('${book.id}')">
+                        <i class="fas fa-readme"></i> अभी पढ़ें
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function openShastraModal(bookId) {
+            const book = SHASTRA_BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+
+            document.getElementById("shastraModalContent").innerHTML = `
+                <span class="shastra-cat-badge">${book.catLabel}</span>
+                <h2 style="color: var(--gold, #FDCB6E); font-size: 1.65rem; margin-bottom: 10px;">${book.title}</h2>
+                <p style="line-height: 1.75; color: #e2e8f0; margin-bottom: 1rem;">${book.desc}</p>
+                <h4 style="color: #FDCB6E; margin-bottom: 6px;"><i class="fas fa-list-ul"></i> प्रमुख विभाजन व विषय-क्रम</h4>
+                <p style="line-height: 1.8; color: #cbd5e1;">${book.structure}</p>
+                <div class="shastra-quote-box">
+                    <strong style="color: var(--gold, #FDCB6E); display: block; margin-bottom: 4px;">प्रसिद्ध वचन / सूत्र / श्लोक:</strong>
+                    <span>${book.sample}</span>
+                </div>
+            `;
+            document.getElementById("shastraModal").classList.add("open");
+        }
+
+        function closeShastraModal() {
+            document.getElementById("shastraModal").classList.remove("open");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeShastraModal();
+        });
+
+        document.addEventListener("DOMContentLoaded", renderShastras);
+    </script>
 </body>
 </html>
