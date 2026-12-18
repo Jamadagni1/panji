@@ -1239,3 +1239,88 @@ table, th, td {
         width: 100% !important;
     }
 }
+/* =========================================================
+   UNIVERSAL FIX FOR SHASTRA TRAINING & VAIDIC ANUBHAV KENDRA
+========================================================= */
+
+/* 1. Page aur saare main wrappers ko pure white karna */
+html, body, main, section, article {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+}
+
+/* 2. Har tarah ke cards/boxes ko solid white + clean border dena */
+section div[class*="card"],
+section div[class*="box"],
+section div[class*="item"],
+section div[class*="panel"],
+section div[class*="course"],
+section div[class*="training"],
+section div[class*="kendra"],
+section div[class*="anubhav"],
+section div[class*="shastra"],
+section div[class*="module"],
+section div[class*="feature"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    color: #0F172A !important;
+}
+
+/* 3. Saare headings, text, lists, aur gradient-clipped text ko visible black banana */
+section h1, section h2, section h3, section h4, section h5, section h6 {
+    color: #0F172A !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: #0F172A !important;
+    text-shadow: none !important;
+}
+
+section p, section li, section span, section small, section label, section td, section th {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+}
+
+section strong, section b {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+/* 4. Icons aur badges ko maroon/saffron accent dena */
+section i, section .fa, section .fas, section .far {
+    color: #A4161A !important;
+    -webkit-text-fill-color: #A4161A !important;
+}
+
+/* 5. Saare buttons ko crisp maroon + white text rakhna */
+section button,
+section a.btn,
+section a[class*="btn"],
+section .book-btn,
+section .cta-primary {
+    background: #A4161A !important;
+    background-color: #A4161A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #A4161A !important;
+}
+
+section button *,
+section a[class*="btn"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Secondary / outline buttons */
+section .cta-secondary,
+section .tool-tab:not(.active) {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+}
