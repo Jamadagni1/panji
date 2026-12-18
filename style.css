@@ -1048,3 +1048,194 @@ body {
     .footer-links h3::after { left: 50%; transform: translateX(-50%); }
     .social-links, .footer-contact p { justify-content: center; }
 }
+/* =========================================================
+   FORCE FIX: MORE DROPDOWN + ALL HIDDEN/WHITE TEXT IN FEATURES
+========================================================= */
+
+/* 1. Navbar & "More" Dropdown ko clip hone aur gayab hone se bachana */
+.navbar,
+.nav-container,
+.nav-menu,
+.dropdown,
+.lang-item {
+    overflow: visible !important;
+}
+
+.dropdown-content,
+.lang-dropdown {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14) !important;
+    z-index: 99999 !important;
+    min-width: 240px !important;
+    right: 0;
+    left: auto;
+}
+
+.dropdown-content *,
+.lang-dropdown * {
+    color: #0F172A !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.dropdown-content a,
+.dropdown-content li,
+.dropdown-content button,
+.lang-dropdown li {
+    color: #0F172A !important;
+    background: transparent !important;
+    font-weight: 600 !important;
+}
+
+.dropdown-content a i,
+.dropdown-content li i {
+    color: #A4161A !important;
+}
+
+.dropdown-content a:hover,
+.dropdown-content li:hover,
+.dropdown-content button:hover,
+.lang-dropdown li:hover {
+    background: #FFF7ED !important;
+    color: #A4161A !important;
+}
+
+.dropdown-content a:hover *,
+.dropdown-content li:hover * {
+    color: #A4161A !important;
+}
+
+/* 2. "More" ke andar ke saare pages/features ka text dark karna */
+.section,
+.section h1, .section h2, .section h3, .section h4, .section h5, .section h6,
+.section p, .section span, .section li, .section label, .section small, .section strong,
+.tool-panel, .tool-panel *,
+.checklist-box, .checklist-box *,
+.audio-card, .audio-card *,
+.companion-item, .companion-item *,
+.qa-card, .qa-card *,
+.sankalp-card, .sankalp-card *,
+.budget-result-box, .budget-result-box *,
+.samagri-card, .samagri-card *,
+.gallery-card, .gallery-card *,
+.gallery-item, .gallery-item *,
+.pandit-card, .pandit-card *,
+.puja-card, .puja-card *,
+.sanskaar-card, .sanskaar-card *,
+.booking-card, .booking-card *,
+.location-card, .location-card *,
+.modal-content, .modal-content * {
+    color: #0F172A !important;
+    text-shadow: none !important;
+}
+
+/* Subtitles aur normal paragraphs ko halka dark slate rakhna */
+.section p,
+.section-subtitle,
+.samagri-body p,
+.puja-card p,
+.sanskaar-card p,
+.qa-card p,
+.companion-item p {
+    color: #334155 !important;
+}
+
+/* Headings aur important highlights ko maroon/black rakhna */
+.tool-heading,
+.companion-item h4,
+.qa-card h4,
+.budget-total,
+.samagri-price,
+.stat-number {
+    color: #A4161A !important;
+    -webkit-text-fill-color: #A4161A !important;
+}
+
+/* 3. HTML ke andar lage inline white-text aur glass backgrounds ko override karna */
+[style*="color: white"],
+[style*="color:white"],
+[style*="color: #fff"],
+[style*="color:#fff"],
+[style*="color: #FFF"],
+[style*="color:#FFF"],
+[style*="color: #e2e8f0"],
+[style*="color: #cbd5e1"],
+[style*="color: #94a3b8"],
+[style*="color: #FDCB6E"],
+[style*="color: #fdcb6e"],
+[style*="color: var(--gold)"] {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+[style*="backdrop-filter"],
+[style*="rgba(255, 255, 255, 0.0"],
+[style*="rgba(255,255,255,0.0"],
+[style*="rgba(255, 255, 255, 0.1"],
+[style*="rgba(0, 0, 0, 0."],
+[style*="rgba(10, 10, 15"],
+[style*="rgba(20, 15, 30"] {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+}
+
+/* 4. Inputs, Select, Textarea, Tables inside Tools & Modals */
+input, select, textarea,
+.tool-input {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748B !important;
+}
+
+select option,
+select optgroup {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+}
+
+table, th, td {
+    color: #0F172A !important;
+    border-color: #E2E8F0 !important;
+}
+
+/* 5. Buttons aur Lightbox ka white text safe rakhna (Sabse neeche rehna chahiye) */
+.cta-primary, .cta-primary *,
+.book-btn, .book-btn *,
+.nav-naamin-btn, .nav-naamin-btn *,
+.tool-tab.active, .tool-tab.active *,
+.tool-tab:hover, .tool-tab:hover *,
+.puja-book-btn:hover, .puja-book-btn:hover *,
+.locate-me-btn:hover, .locate-me-btn:hover *,
+.social-links a:hover, .social-links a:hover * {
+    background-color: #A4161A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.lightbox-modal,
+.lightbox-modal p,
+.lightbox-close {
+    background-color: rgba(15, 23, 42, 0.92) !important;
+    color: #FFFFFF !important;
+}
+
+/* 6. Mobile Menu mein More Dropdown fix */
+@media (max-width: 768px) {
+    .dropdown-content,
+    .lang-dropdown {
+        position: static !important;
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+        margin-top: 8px !important;
+        width: 100% !important;
+    }
+}
