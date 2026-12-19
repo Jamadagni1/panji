@@ -1,6 +1,9 @@
-/* 1. Root Variables & Reset (Solid White + Black Text - No Glass Cards) */
+/* =========================================================
+   1. ROOT VARIABLES & RESET (Solid White + Black Text)
+========================================================= */
 :root {
     --primary: #A4161A;
+    --primary-dark: #881216;
     --accent: #D9480F;
     --gold: #9A5B00;
     --bg: #FFFFFF;
@@ -27,24 +30,42 @@ html {
     scroll-behavior: smooth;
 }
 
+html,
+body,
+main,
+section,
+article {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
 body {
     font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
     overflow-x: hidden;
     position: relative;
     width: 100%;
     line-height: 1.6;
 }
 
-/* 2. Background Layer (Clean Light Surface - No Dark/Cosmic Particles) */
+/* Hide Dark/Cosmic/Video Overlays & Mute Button */
 #particles,
 .video-bg-container,
-.video-overlay {
+.video-overlay,
+.mute-btn {
     display: none !important;
 }
 
-/* 3. Navbar & Navigation */
+/* =========================================================
+   2. NAVBAR, DROPDOWNS (MORE & LANGUAGE) & CTA
+========================================================= */
+.navbar,
+.nav-container,
+.nav-menu,
+.dropdown,
+.lang-item {
+    overflow: visible !important;
+}
+
 .navbar {
     position: fixed;
     top: 0;
@@ -113,10 +134,15 @@ body {
     color: var(--text);
 }
 
-/* 4. Dropdowns (More & Language) */
 .dropdown,
-.lang-item {
+.lang-item,
+.lang-selector {
     position: relative;
+}
+
+.lang-selector {
+    cursor: pointer;
+    z-index: 10001;
 }
 
 .dropbtn,
@@ -129,18 +155,26 @@ body {
     font-weight: 600;
 }
 
+.lang-current {
+    padding: 0.55rem 1rem;
+    background-color: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
 .dropdown-content,
 .lang-dropdown {
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
-    background-color: var(--bg);
-    min-width: 230px;
-    border: 1px solid var(--border);
+    right: 0;
+    left: auto;
+    background-color: var(--bg) !important;
+    min-width: 240px !important;
+    border: 1px solid var(--border-strong) !important;
     border-radius: 12px;
-    box-shadow: var(--shadow-lg);
-    z-index: 1000;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14) !important;
+    z-index: 99999 !important;
     padding: 8px 0;
     margin-top: 10px;
 }
@@ -162,45 +196,76 @@ body {
     animation: fadeIn 0.2s ease;
 }
 
+.dropdown-content *,
+.lang-dropdown * {
+    color: var(--text) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
 .dropdown-content a,
+.dropdown-content li,
+.dropdown-content button,
 .lang-dropdown li {
-    color: var(--text);
+    color: var(--text) !important;
+    background: transparent !important;
     padding: 10px 18px;
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 0.94rem;
+    font-weight: 600 !important;
     transition: background-color 0.2s ease, color 0.2s ease;
     cursor: pointer;
 }
 
-.dropdown-content a i {
-    color: var(--primary);
+.dropdown-content a i,
+.dropdown-content li i {
+    color: var(--primary) !important;
     width: 18px;
 }
 
 .dropdown-content a:hover,
+.dropdown-content li:hover,
+.dropdown-content button:hover,
 .lang-dropdown li:hover {
-    background-color: var(--bg-soft);
-    color: var(--primary);
+    background-color: var(--bg-warm) !important;
+    color: var(--primary) !important;
 }
 
-.lang-selector {
+.dropdown-content a:hover *,
+.dropdown-content li:hover * {
+    color: var(--primary) !important;
+}
+
+.nav-naamin-wrap {
     position: relative;
-    cursor: pointer;
-    z-index: 10001;
+    display: inline-flex;
+    align-items: center;
 }
 
-.lang-current {
-    padding: 0.55rem 1rem;
-    background-color: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
+.nav-naamin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
 }
 
-/* 5. Hero Section */
+.nav-naamin-btn:hover {
+    background-color: var(--primary-dark) !important;
+}
+
+/* =========================================================
+   3. HERO & SECTIONS
+========================================================= */
 .hero {
     min-height: 88vh;
     display: flex;
@@ -210,10 +275,15 @@ body {
     padding: 120px 0 70px;
 }
 
-.hero-container {
+.hero-container,
+.container {
     max-width: 1440px;
     margin: 0 auto;
     padding: 0 2.5rem;
+    width: 100%;
+}
+
+.hero-container {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 4rem;
@@ -257,11 +327,46 @@ body {
     display: block;
 }
 
-/* 6. Grids & Solid Cards (Glass Card Removed Everywhere) */
+.section {
+    padding: 72px 0;
+    width: 100%;
+}
+
+.section:nth-of-type(even) {
+    background-color: var(--bg-soft) !important;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2.75rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.65rem;
+}
+
+.section-subtitle {
+    font-size: 1.08rem;
+    color: var(--text-muted) !important;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+   4. GRIDS & SOLID CARDS (No Glassmorphism)
+========================================================= */
 .stats-grid,
 .puja-grid,
 .sanskaar-grid,
-.pandits-grid {
+.pandits-grid,
+.samagri-grid,
+.gallery-grid,
+.checklist-grid,
+.tool-form-grid,
+.audio-grid {
     display: grid;
     gap: 1.35rem;
     width: 100%;
@@ -283,6 +388,60 @@ body {
     align-items: start;
 }
 
+.samagri-grid {
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 1.5rem !important;
+}
+
+.checklist-grid,
+.tool-form-grid,
+.audio-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.15rem;
+}
+
+/* Unified Solid White Cards */
+.stat-card,
+.service-card,
+.pandit-card,
+.sanskaar-card,
+.puja-card,
+.glass-card,
+.glasscard,
+.samagri-card,
+.gallery-item,
+.gallery-card,
+section div[class*="card"],
+section div[class*="box"],
+section div[class*="item"],
+section div[class*="panel"],
+section div[class*="course"],
+section div[class*="training"],
+section div[class*="kendra"],
+section div[class*="anubhav"],
+section div[class*="shastra"],
+section div[class*="module"],
+section div[class*="feature"] {
+    background: var(--bg) !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px;
+    color: var(--text) !important;
+    box-shadow: var(--shadow-sm) !important;
+    height: auto;
+    min-height: 0;
+    align-self: start;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
 .stat-card,
 .service-card,
 .pandit-card,
@@ -290,25 +449,7 @@ body {
 .puja-card,
 .glass-card,
 .glasscard {
-    background-color: var(--bg) !important;
-    background-image: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 16px;
     padding: 1.5rem;
-    color: var(--text) !important;
-    box-shadow: var(--shadow-sm);
-    height: auto;
-    min-height: 0;
-    align-self: start;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.stat-card {
-    text-align: center;
-    padding: 1.75rem 1.25rem;
-    border-top: 3px solid var(--primary) !important;
 }
 
 .stat-card:hover,
@@ -319,29 +460,30 @@ body {
 .glass-card:hover,
 .glasscard:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-md) !important;
     border-color: var(--border-strong) !important;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+    border-top: 3px solid var(--primary) !important;
 }
 
 .stat-number {
     font-size: 2.3rem;
     font-weight: 900;
-    color: var(--primary);
     display: block;
     margin-bottom: 0.35rem;
 }
 
 .stat-label {
     font-size: 0.98rem;
-    color: var(--text-muted);
     font-weight: 600;
 }
 
-/* Sanskaar & Puja Cards */
 .sanskaar-card,
 .puja-card {
-    height: auto !important;
-    min-height: 0 !important;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -351,7 +493,6 @@ body {
 .sanskaar-card h3,
 .puja-card h3 {
     font-size: 1.15rem;
-    color: var(--text);
     margin-bottom: 0.45rem;
     line-height: 1.35;
 }
@@ -359,7 +500,6 @@ body {
 .sanskaar-card p,
 .puja-card p {
     font-size: 0.92rem;
-    color: var(--text-muted);
     line-height: 1.5;
     margin: 0;
 }
@@ -377,7 +517,7 @@ body {
     border-radius: 999px;
     background-color: var(--bg-warm);
     border: 1px solid #FDBA74;
-    color: var(--primary);
+    color: var(--primary) !important;
     margin-bottom: 0.65rem;
 }
 
@@ -393,11 +533,6 @@ body {
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.puja-book-btn:hover {
-    background-color: var(--primary);
-    color: #FFFFFF;
 }
 
 .pandit-card {
@@ -428,104 +563,204 @@ body {
     gap: 5px;
 }
 
-/* 7. Sections & Buttons */
-.section {
-    padding: 72px 0;
-    background-color: var(--bg);
+/* =========================================================
+   5. SAMAGRI, GALLERY & LIGHTBOX
+========================================================= */
+.samagri-card,
+.gallery-item,
+.gallery-card {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.samagri-img {
     width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
 }
 
-.section:nth-of-type(even) {
-    background-color: var(--bg-soft);
-}
-
-.container {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 2.5rem;
-    width: 100%;
-}
-
-.section-header {
-    text-align: center;
-    margin-bottom: 2.75rem;
-}
-
-.section-title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 900;
-    color: var(--text);
-    margin-bottom: 0.65rem;
-}
-
-.section-subtitle {
-    font-size: 1.08rem;
-    color: var(--text-muted);
-    max-width: 720px;
-    margin: 0 auto;
-}
-
-.cta-buttons {
+.samagri-body {
+    padding: 1.25rem;
     display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.hero-cta,
-.book-btn {
-    padding: 1rem 2.1rem;
+.samagri-body h3 {
+    font-size: 1.15rem;
+}
+
+.samagri-body p {
+    font-size: 0.9rem;
+}
+
+.samagri-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.samagri-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+}
+
+.gallery-item img,
+.gallery-zoom-img {
+    width: 100% !important;
+    height: 215px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.gallery-caption,
+.gallery-card-caption {
+    padding: 0.9rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.92) !important;
+    z-index: 20000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox-modal img {
+    max-width: 90%;
+    max-height: 75vh;
     border-radius: 12px;
-    font-weight: 700;
-    font-size: 1.05rem;
-    text-decoration: none;
+    border: 2px solid #FFFFFF;
+}
+
+.lightbox-modal p {
+    color: #FFFFFF !important;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    color: #FFFFFF !important;
+    font-size: 2.3rem;
     cursor: pointer;
-    text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.cta-primary,
-.book-btn {
-    background-color: var(--primary);
-    color: #FFFFFF;
-    border: 1px solid var(--primary);
-    box-shadow: var(--shadow-sm);
+/* =========================================================
+   6. VEDIC PUJA TOOLS
+========================================================= */
+.tools-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 1.75rem;
 }
 
-.cta-secondary {
+.tool-tab {
     background-color: var(--bg);
     color: var(--text);
     border: 1px solid var(--border-strong);
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
 }
 
-.cta-secondary:hover {
-    background-color: var(--bg-soft);
-    border-color: var(--primary);
-    color: var(--primary);
+.tool-panel {
+    display: none;
+    padding: 2rem !important;
 }
 
-.cta-primary:hover,
-.book-btn:hover {
-    background-color: #881216;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+.tool-panel.active {
+    display: block;
 }
 
-/* 8. Booking Form */
+.tool-heading {
+    margin-bottom: 1.1rem;
+    font-size: 1.35rem;
+}
+
+.tool-control-row {
+    max-width: 360px;
+    margin-bottom: 1.25rem;
+}
+
+.checklist-box,
+.audio-card,
+.companion-item,
+.qa-card,
+.sankalp-card,
+.budget-result-box {
+    background-color: var(--bg-soft) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+    padding: 1.15rem !important;
+}
+
+.checklist-ul {
+    list-style: none;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.budget-result-box {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+.budget-total {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 4px 0;
+}
+
+.sankalp-card {
+    margin-top: 1.25rem;
+    line-height: 1.75;
+    border-color: var(--primary) !important;
+}
+
+.companion-list,
+.qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.companion-item h4,
+.qa-card h4 {
+    margin-bottom: 4px;
+}
+
+/* =========================================================
+   7. BOOKING FORM, INPUTS & GPS
+========================================================= */
 .booking-section {
-    background-color: var(--bg-soft);
+    background-color: var(--bg-soft) !important;
     padding: 84px 0;
     width: 100%;
 }
 
 .booking-card {
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 3rem;
+    padding: 3rem !important;
     max-width: 920px;
     margin: 0 auto;
     width: 100%;
-    box-shadow: var(--shadow-md);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md) !important;
 }
 
 .form-row {
@@ -554,36 +789,91 @@ body {
     z-index: 2;
 }
 
-.form-group input,
-.form-group select {
+input,
+select,
+textarea,
+.tool-input {
     width: 100%;
-    padding: 0.95rem 1rem 0.95rem 3rem;
-    background-color: var(--bg);
-    border: 1px solid var(--border-strong);
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
     border-radius: 10px;
-    color: var(--text);
     outline: none;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form-group input::placeholder {
-    color: #64748B;
+.form-group input,
+.form-group select {
+    padding: 0.95rem 1rem 0.95rem 3rem;
 }
 
-.form-group select option,
-.form-group select optgroup {
-    background-color: var(--bg);
-    color: var(--text);
+.tool-input {
+    padding: 10px 14px;
+    margin-top: 6px;
 }
 
-.form-group input:focus,
-.form-group select:focus {
-    border-color: var(--primary);
+input::placeholder,
+textarea::placeholder {
+    color: #64748B !important;
+}
+
+select option,
+select optgroup {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary) !important;
     box-shadow: 0 0 0 3px rgba(164, 22, 26, 0.12);
 }
 
-/* 9. Footer */
+table,
+th,
+td {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.address-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.address-container input {
+    padding-right: 52px !important;
+}
+
+.locate-me-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--bg-warm) !important;
+    border: 1px solid var(--primary) !important;
+    color: var(--primary) !important;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.locate-me-btn i {
+    position: static !important;
+    transform: none !important;
+}
+
+/* =========================================================
+   8. FOOTER
+========================================================= */
 .footer {
     background-color: var(--bg-soft);
     border-top: 1px solid var(--border);
@@ -628,12 +918,6 @@ body {
     color: var(--primary);
     text-decoration: none;
     transition: all 0.25s ease;
-}
-
-.social-links a:hover {
-    background-color: var(--primary);
-    color: #FFFFFF;
-    border-color: var(--primary);
 }
 
 .footer-links h3,
@@ -693,316 +977,138 @@ body {
     font-size: 0.9rem;
 }
 
-/* 10. GPS Input & Utility Controls */
-.address-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
+/* =========================================================
+   9. UNIVERSAL TEXT, INLINE-STYLE & BUTTON OVERRIDES
+========================================================= */
+section h1, section h2, section h3, section h4, section h5, section h6,
+section strong, section b {
+    color: var(--text) !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: var(--text) !important;
+    text-shadow: none !important;
 }
 
-.address-container input {
-    padding-right: 52px !important;
+section p, section li, section span, section small, section label, section td, section th {
+    color: var(--text-muted) !important;
+    -webkit-text-fill-color: var(--text-muted) !important;
+    opacity: 1 !important;
 }
 
-.locate-me-btn {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--bg-warm);
-    border: 1px solid var(--primary);
-    color: var(--primary);
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+section i, section .fa, section .fas, section .far,
+.tool-heading, .companion-item h4, .qa-card h4,
+.budget-total, .samagri-price, .stat-number {
+    color: var(--primary) !important;
+    -webkit-text-fill-color: var(--primary) !important;
 }
 
-.locate-me-btn:hover {
-    background-color: var(--primary);
-    color: #FFFFFF;
+/* Override any leftover inline dark/white styles */
+[style*="color: white"],
+[style*="color:white"],
+[style*="color: #fff"],
+[style*="color:#fff"],
+[style*="color: #FFF"],
+[style*="color:#FFF"],
+[style*="color: #e2e8f0"],
+[style*="color: #cbd5e1"],
+[style*="color: #94a3b8"],
+[style*="color: #FDCB6E"],
+[style*="color: #fdcb6e"],
+[style*="color: var(--gold)"] {
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text) !important;
 }
 
-.locate-me-btn i {
-    position: static !important;
-    transform: none !important;
-}
-
-.mute-btn {
-    display: none;
-}
-
-/* 11. Samagri & Gallery */
-.samagri-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.5rem;
-    align-items: start;
-}
-
-.samagri-card {
-    padding: 0 !important;
-    overflow: hidden;
-    background-color: var(--bg) !important;
+[style*="backdrop-filter"],
+[style*="rgba(255, 255, 255, 0.0"],
+[style*="rgba(255,255,255,0.0"],
+[style*="rgba(255, 255, 255, 0.1"],
+[style*="rgba(0, 0, 0, 0."],
+[style*="rgba(10, 10, 15"],
+[style*="rgba(20, 15, 30"] {
+    background: var(--bg) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border: 1px solid var(--border) !important;
-    border-radius: 16px;
+    color: var(--text) !important;
 }
 
-.samagri-img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    border-bottom: 1px solid var(--border);
-}
-
-.samagri-body {
-    padding: 1.25rem;
+/* Primary Buttons */
+.cta-buttons {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.samagri-body h3 {
-    font-size: 1.15rem;
-    color: var(--text);
-}
-
-.samagri-body p {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.samagri-price {
-    font-size: 1.35rem;
-    color: var(--primary);
-    font-weight: 800;
-}
-
-.samagri-btn {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    font-size: 0.95rem;
-}
-
-.gallery-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
-    gap: 1.5rem !important;
-    width: 100% !important;
-}
-
-.gallery-item,
-.gallery-card {
-    background-color: var(--bg) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-}
-
-.gallery-item img,
-.gallery-zoom-img {
-    width: 100% !important;
-    height: 215px !important;
-    object-fit: cover !important;
-    display: block !important;
-}
-
-.gallery-caption,
-.gallery-card-caption {
-    padding: 0.9rem 1rem;
-    color: var(--text);
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
-.lightbox-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(15, 23, 42, 0.92);
-    z-index: 20000;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.lightbox-modal img {
-    max-width: 90%;
-    max-height: 75vh;
-    border-radius: 12px;
-    border: 2px solid #FFFFFF;
-}
-
-.lightbox-modal p {
-    color: #FFFFFF;
-    margin-top: 12px;
-    font-weight: 600;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 24px;
-    right: 32px;
-    color: #FFFFFF;
-    font-size: 2.3rem;
-    cursor: pointer;
-}
-
-/* 12. Vedic Puja Tools */
-.tools-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 1.75rem;
-}
-
-.tool-tab {
-    background-color: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-    padding: 9px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 0.92rem;
-    font-weight: 600;
-}
-
-.tool-tab.active,
-.tool-tab:hover {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
-}
-
-.tool-panel {
-    display: none;
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 2rem;
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-}
-
-.tool-panel.active {
-    display: block;
-}
-
-.tool-heading {
-    color: var(--primary);
-    margin-bottom: 1.1rem;
-    font-size: 1.35rem;
-}
-
-.tool-input {
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg);
-    color: var(--text);
-    font-size: 0.95rem;
-    margin-top: 6px;
-}
-
-.tool-control-row {
-    max-width: 360px;
-    margin-bottom: 1.25rem;
-}
-
-.checklist-grid,
-.tool-form-grid,
-.audio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.15rem;
-}
-
-.checklist-box,
-.audio-card,
-.companion-item,
-.qa-card,
-.sankalp-card,
-.budget-result-box {
-    background-color: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.15rem;
-    color: var(--text);
-}
-
-.checklist-ul {
-    list-style: none;
-    margin-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.budget-result-box {
-    margin-top: 1.25rem;
-    text-align: center;
-}
-
-.budget-total {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--primary);
-    margin: 4px 0;
-}
-
-.sankalp-card {
-    margin-top: 1.25rem;
-    line-height: 1.75;
-    border-color: var(--primary);
-}
-
-.companion-list,
-.qa-list {
-    display: flex;
-    flex-direction: column;
     gap: 1rem;
+    flex-wrap: wrap;
 }
 
-.companion-item h4,
-.qa-card h4 {
-    color: var(--primary);
-    margin-bottom: 4px;
-}
-
-/* 13. Navbar CTA Button */
-.nav-naamin-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-}
-
-.nav-naamin-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background-color: var(--primary);
-    color: #FFFFFF !important;
+.hero-cta,
+.book-btn {
+    padding: 1rem 2.1rem;
+    border-radius: 12px;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 1.05rem;
     text-decoration: none;
-    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.nav-naamin-btn:hover {
-    background-color: #881216;
+section button,
+section a.btn,
+section a[class*="btn"],
+.cta-primary,
+.book-btn,
+.tool-tab.active,
+.tool-tab:hover,
+.puja-book-btn:hover,
+.locate-me-btn:hover,
+.social-links a:hover {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
 }
 
-/* 14. Animations & Responsive */
+section button *,
+section a[class*="btn"] *,
+.cta-primary *,
+.book-btn *,
+.nav-naamin-btn *,
+.tool-tab.active *,
+.tool-tab:hover *,
+.puja-book-btn:hover *,
+.locate-me-btn:hover *,
+.social-links a:hover * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.cta-primary:hover,
+.book-btn:hover {
+    background-color: var(--primary-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Secondary / Outline Buttons */
+section .cta-secondary,
+section .tool-tab:not(.active),
+section .puja-book-btn:not(:hover) {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
+}
+
+section .cta-secondary:hover {
+    background-color: var(--bg-soft) !important;
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+    -webkit-text-fill-color: var(--primary) !important;
+}
+
+/* =========================================================
+   10. ANIMATIONS & RESPONSIVE
+========================================================= */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
@@ -1014,8 +1120,17 @@ body {
 }
 
 @media (max-width: 768px) {
-    .nav-container, .container, .hero-container { padding: 0 1.25rem; }
-    .mobile-menu { display: block; font-size: 1.5rem; }
+    .nav-container,
+    .container,
+    .hero-container {
+        padding: 0 1.25rem;
+    }
+
+    .mobile-menu {
+        display: block;
+        font-size: 1.5rem;
+    }
+
     .nav-menu {
         position: fixed;
         top: 68px;
@@ -1031,296 +1146,56 @@ body {
         align-items: flex-start;
         border-top: 1px solid var(--border);
     }
-    .nav-menu.active { transform: translateY(0); }
-    .dropdown-content, .lang-dropdown {
-        position: static;
-        box-shadow: none;
-        border: none;
-        padding-left: 1rem;
-        display: block;
+
+    .nav-menu.active {
+        transform: translateY(0);
     }
-    .hero { min-height: auto; padding: 105px 0 48px; }
-    .hero-container { grid-template-columns: 1fr; text-align: center; }
-    .hero-content p { margin: 0 auto 1.75rem; }
-    .cta-buttons { justify-content: center; }
-    .booking-card { padding: 1.75rem 1.25rem; }
-    .footer-grid { grid-template-columns: 1fr; text-align: center; }
-    .footer-links h3::after { left: 50%; transform: translateX(-50%); }
-    .social-links, .footer-contact p { justify-content: center; }
-}
-/* =========================================================
-   FORCE FIX: MORE DROPDOWN + ALL HIDDEN/WHITE TEXT IN FEATURES
-========================================================= */
 
-/* 1. Navbar & "More" Dropdown ko clip hone aur gayab hone se bachana */
-.navbar,
-.nav-container,
-.nav-menu,
-.dropdown,
-.lang-item {
-    overflow: visible !important;
-}
-
-.dropdown-content,
-.lang-dropdown {
-    background: #FFFFFF !important;
-    border: 1px solid #CBD5E1 !important;
-    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14) !important;
-    z-index: 99999 !important;
-    min-width: 240px !important;
-    right: 0;
-    left: auto;
-}
-
-.dropdown-content *,
-.lang-dropdown * {
-    color: #0F172A !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-.dropdown-content a,
-.dropdown-content li,
-.dropdown-content button,
-.lang-dropdown li {
-    color: #0F172A !important;
-    background: transparent !important;
-    font-weight: 600 !important;
-}
-
-.dropdown-content a i,
-.dropdown-content li i {
-    color: #A4161A !important;
-}
-
-.dropdown-content a:hover,
-.dropdown-content li:hover,
-.dropdown-content button:hover,
-.lang-dropdown li:hover {
-    background: #FFF7ED !important;
-    color: #A4161A !important;
-}
-
-.dropdown-content a:hover *,
-.dropdown-content li:hover * {
-    color: #A4161A !important;
-}
-
-/* 2. "More" ke andar ke saare pages/features ka text dark karna */
-.section,
-.section h1, .section h2, .section h3, .section h4, .section h5, .section h6,
-.section p, .section span, .section li, .section label, .section small, .section strong,
-.tool-panel, .tool-panel *,
-.checklist-box, .checklist-box *,
-.audio-card, .audio-card *,
-.companion-item, .companion-item *,
-.qa-card, .qa-card *,
-.sankalp-card, .sankalp-card *,
-.budget-result-box, .budget-result-box *,
-.samagri-card, .samagri-card *,
-.gallery-card, .gallery-card *,
-.gallery-item, .gallery-item *,
-.pandit-card, .pandit-card *,
-.puja-card, .puja-card *,
-.sanskaar-card, .sanskaar-card *,
-.booking-card, .booking-card *,
-.location-card, .location-card *,
-.modal-content, .modal-content * {
-    color: #0F172A !important;
-    text-shadow: none !important;
-}
-
-/* Subtitles aur normal paragraphs ko halka dark slate rakhna */
-.section p,
-.section-subtitle,
-.samagri-body p,
-.puja-card p,
-.sanskaar-card p,
-.qa-card p,
-.companion-item p {
-    color: #334155 !important;
-}
-
-/* Headings aur important highlights ko maroon/black rakhna */
-.tool-heading,
-.companion-item h4,
-.qa-card h4,
-.budget-total,
-.samagri-price,
-.stat-number {
-    color: #A4161A !important;
-    -webkit-text-fill-color: #A4161A !important;
-}
-
-/* 3. HTML ke andar lage inline white-text aur glass backgrounds ko override karna */
-[style*="color: white"],
-[style*="color:white"],
-[style*="color: #fff"],
-[style*="color:#fff"],
-[style*="color: #FFF"],
-[style*="color:#FFF"],
-[style*="color: #e2e8f0"],
-[style*="color: #cbd5e1"],
-[style*="color: #94a3b8"],
-[style*="color: #FDCB6E"],
-[style*="color: #fdcb6e"],
-[style*="color: var(--gold)"] {
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
-}
-
-[style*="backdrop-filter"],
-[style*="rgba(255, 255, 255, 0.0"],
-[style*="rgba(255,255,255,0.0"],
-[style*="rgba(255, 255, 255, 0.1"],
-[style*="rgba(0, 0, 0, 0."],
-[style*="rgba(10, 10, 15"],
-[style*="rgba(20, 15, 30"] {
-    background: #FFFFFF !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid #E2E8F0 !important;
-    color: #0F172A !important;
-}
-
-/* 4. Inputs, Select, Textarea, Tables inside Tools & Modals */
-input, select, textarea,
-.tool-input {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #64748B !important;
-}
-
-select option,
-select optgroup {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-}
-
-table, th, td {
-    color: #0F172A !important;
-    border-color: #E2E8F0 !important;
-}
-
-/* 5. Buttons aur Lightbox ka white text safe rakhna (Sabse neeche rehna chahiye) */
-.cta-primary, .cta-primary *,
-.book-btn, .book-btn *,
-.nav-naamin-btn, .nav-naamin-btn *,
-.tool-tab.active, .tool-tab.active *,
-.tool-tab:hover, .tool-tab:hover *,
-.puja-book-btn:hover, .puja-book-btn:hover *,
-.locate-me-btn:hover, .locate-me-btn:hover *,
-.social-links a:hover, .social-links a:hover * {
-    background-color: #A4161A !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-}
-
-.lightbox-modal,
-.lightbox-modal p,
-.lightbox-close {
-    background-color: rgba(15, 23, 42, 0.92) !important;
-    color: #FFFFFF !important;
-}
-
-/* 6. Mobile Menu mein More Dropdown fix */
-@media (max-width: 768px) {
     .dropdown-content,
     .lang-dropdown {
         position: static !important;
         box-shadow: none !important;
-        border: 1px solid #E2E8F0 !important;
+        border: 1px solid var(--border) !important;
         margin-top: 8px !important;
         width: 100% !important;
+        padding-left: 1rem;
+        display: block;
     }
-}
-/* =========================================================
-   UNIVERSAL FIX FOR SHASTRA TRAINING & VAIDIC ANUBHAV KENDRA
-========================================================= */
 
-/* 1. Page aur saare main wrappers ko pure white karna */
-html, body, main, section, article {
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-}
+    .hero {
+        min-height: auto;
+        padding: 105px 0 48px;
+    }
 
-/* 2. Har tarah ke cards/boxes ko solid white + clean border dena */
-section div[class*="card"],
-section div[class*="box"],
-section div[class*="item"],
-section div[class*="panel"],
-section div[class*="course"],
-section div[class*="training"],
-section div[class*="kendra"],
-section div[class*="anubhav"],
-section div[class*="shastra"],
-section div[class*="module"],
-section div[class*="feature"] {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-    background-image: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: 1px solid #E2E8F0 !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
-    color: #0F172A !important;
-}
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
 
-/* 3. Saare headings, text, lists, aur gradient-clipped text ko visible black banana */
-section h1, section h2, section h3, section h4, section h5, section h6 {
-    color: #0F172A !important;
-    background: none !important;
-    -webkit-background-clip: initial !important;
-    -webkit-text-fill-color: #0F172A !important;
-    text-shadow: none !important;
-}
+    .hero-content p {
+        margin: 0 auto 1.75rem;
+    }
 
-section p, section li, section span, section small, section label, section td, section th {
-    color: #334155 !important;
-    -webkit-text-fill-color: #334155 !important;
-    opacity: 1 !important;
-}
+    .cta-buttons {
+        justify-content: center;
+    }
 
-section strong, section b {
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
-}
+    .booking-card {
+        padding: 1.75rem 1.25rem !important;
+    }
 
-/* 4. Icons aur badges ko maroon/saffron accent dena */
-section i, section .fa, section .fas, section .far {
-    color: #A4161A !important;
-    -webkit-text-fill-color: #A4161A !important;
-}
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
 
-/* 5. Saare buttons ko crisp maroon + white text rakhna */
-section button,
-section a.btn,
-section a[class*="btn"],
-section .book-btn,
-section .cta-primary {
-    background: #A4161A !important;
-    background-color: #A4161A !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid #A4161A !important;
-}
+    .footer-links h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
 
-section button *,
-section a[class*="btn"] * {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-}
-
-/* Secondary / outline buttons */
-section .cta-secondary,
-section .tool-tab:not(.active) {
-    background: #FFFFFF !important;
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
+    .social-links,
+    .footer-contact p {
+        justify-content: center;
+    }
 }
