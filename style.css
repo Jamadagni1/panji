@@ -1199,3 +1199,183 @@ section .cta-secondary:hover {
         justify-content: center;
     }
 }
+/* =========================================================
+   FINAL MASTER FIX: FULL WEBSITE WHITE THEME + VISIBLE TEXT
+   (Pariwar & Baccho ke Sanskaar + Vaidik Anubhav Kendra)
+========================================================= */
+
+/* 1. Poori website ke har text element ko dark aur visible banana */
+body,
+main,
+section,
+article,
+div,
+p,
+span,
+li,
+a,
+label,
+small,
+strong,
+b,
+em,
+blockquote,
+td,
+th,
+h1, h2, h3, h4, h5, h6 {
+    text-shadow: none !important;
+}
+
+body,
+main,
+main div,
+section div,
+article div,
+[class*="card"],
+[class*="box"],
+[class*="panel"],
+[class*="kendra"],
+[class*="sanskaar"],
+[class*="pariwar"],
+[class*="baccho"],
+[class*="anubhav"],
+[class*="shastra"],
+[class*="training"],
+[class*="modal"] {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+/* Headings aur titles ko solid black + no transparent gradient */
+h1, h2, h3, h4, h5, h6,
+[class*="title"],
+[class*="heading"] {
+    color: #0F172A !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: #0F172A !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Paragraphs, descriptions aur lists ko readable dark grey */
+p, li, small, span, label, blockquote {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Links ko readable maroon/dark */
+a {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+a:hover {
+    color: #A4161A !important;
+    -webkit-text-fill-color: #A4161A !important;
+}
+
+/* 2. Har tarah ke cards/containers ko solid white + clean border dena */
+[class*="card"],
+[class*="box"],
+[class*="item"],
+[class*="panel"],
+[class*="kendra"],
+[class*="sanskaar"],
+[class*="pariwar"],
+[class*="anubhav"],
+[class*="shastra"],
+[class*="training"],
+[class*="course"],
+[class*="module"],
+[class*="feature"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 3. Icons aur highlights ko maroon accent */
+i, .fa, .fas, .far, .fab,
+.logo, .logo *,
+.stat-number,
+.samagri-price,
+.budget-total,
+.tool-heading {
+    color: #A4161A !important;
+    -webkit-text-fill-color: #A4161A !important;
+}
+
+/* 4. Primary Buttons (Maroon background + White text) */
+button,
+.btn,
+[class*="btn"],
+.cta-primary,
+.book-btn,
+.nav-naamin-btn,
+.tool-tab.active,
+.tool-tab:hover {
+    background: #A4161A !important;
+    background-color: #A4161A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #A4161A !important;
+}
+
+button *,
+.btn *,
+[class*="btn"] *,
+.cta-primary *,
+.book-btn *,
+.nav-naamin-btn *,
+.tool-tab.active *,
+.tool-tab:hover * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* 5. Secondary / Outline / Tab Buttons (White background + Black text) */
+.cta-secondary,
+.tool-tab:not(.active),
+.puja-book-btn:not(:hover),
+.dropbtn,
+.lang-current {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+.cta-secondary *,
+.tool-tab:not(.active) *,
+.puja-book-btn:not(:hover) *,
+.dropbtn *,
+.lang-current * {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+/* 6. Navbar & Dropdowns ko clean rakhna */
+.navbar,
+.dropdown-content,
+.lang-dropdown {
+    background: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+}
+
+/* 7. Lightbox popup ko dark overlay + white text rakhna */
+.lightbox-modal {
+    background: rgba(15, 23, 42, 0.92) !important;
+}
+
+.lightbox-modal p,
+.lightbox-close {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
