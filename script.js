@@ -555,3 +555,21 @@ function bookSpecificPooja(poojaTitle) {
         }
     }
 }
+// Home page ka asli navbar baaki saare pages par apne-aap laane ke liye
+document.addEventListener("DOMContentLoaded", function () {
+    const path = window.location.pathname;
+    const isHome = path.endsWith("index.html") || path.endsWith("/") || path === "";
+    if (isHome) return; // Home page ko bilkul nahi chhedega
+
+    fetch("index.html")
+        .then(res => res.text())
+        .then(html => {
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const homeNav = doc.querySelector("nav.navbar");
+            if (homeNav) {
+                document.querySelectorAll("nav.navbar").forEach(el => el.remove());
+                document.body.insertAdjacentHTML("afterbegin", homeNav.outerHTML);
+            }
+        })
+        .catch(err => console.log("Navbar load error:", err));
+});
