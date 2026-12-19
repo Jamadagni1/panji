@@ -555,47 +555,81 @@ function bookSpecificPooja(poojaTitle) {
         }
     }
 }
-// Home page ka asli navbar baaki saare pages par laane aur links fix karne ke liye
+// Sub-pages par Home ka navbar laane aur saare buttons ko chalu karne ka pakka fix
 document.addEventListener("DOMContentLoaded", function () {
     const path = window.location.pathname;
     const isHome = path.endsWith("index.html") || path.endsWith("/") || path === "";
-    if (isHome) return; // Home page ko nahi chhedega
+    if (isHome) return; // Home page ko bilkul nahi chhedega
 
     fetch("index.html")
         .then(res => res.text())
         .then(html => {
             const doc = new DOMParser().parseFromString(html, "text/html");
             const homeNav = doc.querySelector("nav.navbar");
+            if (!homeNav) return;
 
-            if (homeNav) {
-                // 1. Saare '#' wale links (Home, Puja, Booking etc.) ko 'index.html#...' banana
-                homeNav.querySelectorAll("a[href]").forEach(link => {
-                    const href = link.getAttribute("href").trim();
-                    if (href === "#") {
-                        link.setAttribute("href", "index.html");
-                    } else if (href.startsWith("#")) {
-                        link.setAttribute("href", "index.html" + href);
-                    }
+            // Purana navbar hata kar naya lagana
+            document.querySelectorAll("nav.navbar").forEach(el => el.remove());
+            document.body.insertAdjacentHTML("afterbegin", homeNav.outerHTML);
+
+            const activeNav = document.querySelector("nav.navbar");
+
+            // 1. Logo par click karne se Home jaana
+            const logo = activeNav.querySelector(".logo");
+            if (logo) {
+                logo.removeAttribute("onclick");
+                logo.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    window.location.href = "index.html";
                 });
+            }
 
-                // 2. Agar logo par click karne se Home jaana ho
-                const logo = homeNav.querySelector(".logo");
-                if (logo && logo.tagName !== "A") {
-                    logo.setAttribute("onclick", "window.location.href='index.html'");
+            // 2. More aur Language ko chhod kar baaki saare menu buttons/links fix karna
+            activeNav.querySelectorAll(".nav-link").forEach(link => {
+                // Agar 'More' ya 'Language' dropdown ka button hai toh use chhod dein
+                if (link.closest(".dropdown") || link.closest(".lang-item") || link.classList.contains("dropbtn")) {
+                    return;
                 }
 
-                // 3. Purana navbar hata kar naya fixed navbar lagana
-                document.querySelectorAll("nav.navbar").forEach(el => el.remove());
-                document.body.insertAdjacentHTML("afterbegin", homeNav.outerHTML);
+                const href = (link.getAttribute("href") || "").trim();
+                const onclickVal = (link.getAttribute("onclick") || "").trim();
 
-                // 4. Mobile menu button ko dobara active karna
-                const mobileBtn = document.querySelector(".mobile-menu");
-                const navMenu = document.querySelector(".nav-menu");
-                if (mobileBtn && navMenu) {
-                    mobileBtn.addEventListener("click", () => {
-                        navMenu.classList.toggle("active");
-                    });
+                // Agar koi aur .html page hai (jaise naamin.html) toh use waise hi chalne dein
+                if (href && href.includes(".html") && !href.startsWith("#")) {
+                    return;
                 }
+
+                // Target section nikalna (href ya onclick ke andar se)
+                let targetHash = "";
+                if (href.startsWith("#") && href.length > 1) {
+                    targetHash = href;
+                } else if (onclickVal) {
+                    // Example: scrollToSection('puja') me se 'puja' nikalna
+                    const match = onclickVal.match(/['"]([a-zA-Z0-9_-]+)['"]/);
+                    if (match && match[1]) {
+                        targetHash = "#" + match[1].replace(/^#/, "");
+                    }
+                }
+
+                // Purana onclick hatayein aur seedha index.html par redirect lagayein
+                link.removeAttribute("onclick");
+                link.setAttribute("href", "index.html" + targetHash);
+
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.location.href = "index.html" + targetHash;
+                }, true);
+            });
+
+            // 3. Mobile menu button toggle
+            const mobileBtn = activeNav.querySelector(".mobile-menu");
+            const navMenu = activeNav.querySelector(".nav-menu");
+            if (mobileBtn && navMenu) {
+                mobileBtn.removeAttribute("onclick");
+                mobileBtn.addEventListener("click", () => {
+                    navMenu.classList.toggle("active");
+                });
             }
         })
         .catch(err => console.log("Navbar load error:", err));
