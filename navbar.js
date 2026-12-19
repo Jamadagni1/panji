@@ -1,5 +1,9 @@
-// navbar.js
+// navbar.js (Auto-Replace Navbar)
 document.addEventListener("DOMContentLoaded", function () {
+    // 1. Agar page par pehle se koi purana navbar/header hai toh use hata dein
+    document.querySelectorAll("nav, .navbar, header").forEach(el => el.remove());
+
+    // 2. Naya common Navbar HTML (Apne asli links aur naam yahan check kar lein)
     const navbarHTML = `
     <nav class="navbar">
         <div class="nav-container">
@@ -18,7 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 <li><a href="pandits.html" class="nav-link">Pandits</a></li>
                 <li><a href="samagri.html" class="nav-link">Samagri</a></li>
 
-                <!-- More Dropdown -->
                 <li class="dropdown">
                     <span class="nav-link dropbtn">More <i class="fas fa-chevron-down"></i></span>
                     <div class="dropdown-content">
@@ -29,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
                 </li>
 
-                <!-- Naamin Button (agar use kar rahe hain) -->
                 <li class="nav-naamin-wrap">
                     <a href="https://www.naamin.com" target="_blank" class="nav-naamin-btn">
                         Naamin.com
@@ -40,13 +42,10 @@ document.addEventListener("DOMContentLoaded", function () {
     </nav>
     `;
 
-    // Navbar ko page ke top par inject karna
-    const placeholder = document.getElementById("navbar-placeholder");
-    if (placeholder) {
-        placeholder.innerHTML = navbarHTML;
-    }
+    // 3. Body ke sabse upar automatically navbar laga dein
+    document.body.insertAdjacentHTML("afterbegin", navbarHTML);
 
-    // Mobile menu toggle button kaam kare
+    // 4. Mobile menu toggle
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const navMenu = document.getElementById("nav-menu");
     if (mobileBtn && navMenu) {
@@ -55,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Current page ke link ko automatically 'active' highlight karna
+    // 5. Current page ko active highlight karein
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".nav-link, .dropdown-content a").forEach(link => {
         if (link.getAttribute("href") === currentPage) {
