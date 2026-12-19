@@ -634,3 +634,48 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(err => console.log("Navbar load error:", err));
 });
+// =========================================================
+// UNIVERSAL LANGUAGE SYNC (Hindi / English - All Pages)
+// =========================================================
+
+// 1. Saved language apply karne ka function (Default: 'hi')
+function applySiteLanguage(lang) {
+    const selectedLang = lang || localStorage.getItem("siteLang") || "hi";
+    localStorage.setItem("siteLang", selectedLang);
+
+    // Har element jisme data-hi aur data-en laga ho, use update karein
+    document.querySelectorAll("[data-hi][data-en]").forEach(el => {
+        el.textContent = selectedLang === "en"
+            ? el.getAttribute("data-en")
+            : el.getAttribute("data-hi");
+    });
+
+    // Input placeholders ke liye (agar data-hi-placeholder laga ho)
+    document.querySelectorAll("[data-hi-placeholder][data-en-placeholder]").forEach(el => {
+        el.placeholder = selectedLang === "en"
+            ? el.getAttribute("data-en-placeholder")
+            : el.getAttribute("data-hi-placeholder");
+    });
+
+    // Navbar mein current language ka label update karein
+    const langLabel = document.querySelector("#lang-current span, .lang-current span");
+    if (langLabel) {
+        langLabel.textContent = selectedLang === "en" ? "English" : "हिंदी";
+    }
+}
+
+// 2. Language dropdown par click hone par language badalna aur save karna
+document.addEventListener("click", function (e) {
+    const langOption = e.target.closest("[data-lang]");
+    if (langOption) {
+        const newLang = langOption.getAttribute("data-lang");
+        applySiteLanguage(newLang);
+    }
+});
+
+// 3. Page load hote hi aur navbar aane ke turant baad language apply karein
+document.addEventListener("DOMContentLoaded", function () {
+    applySiteLanguage();
+    // Agar navbar fetch hokar thoda late aaye, toh us par bhi sync ho jaye
+    setTimeout(() => applySiteLanguage(), 400);
+});
