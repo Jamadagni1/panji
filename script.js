@@ -555,20 +555,47 @@ function bookSpecificPooja(poojaTitle) {
         }
     }
 }
-// Home page ka asli navbar baaki saare pages par apne-aap laane ke liye
+// Home page ka asli navbar baaki saare pages par laane aur links fix karne ke liye
 document.addEventListener("DOMContentLoaded", function () {
     const path = window.location.pathname;
     const isHome = path.endsWith("index.html") || path.endsWith("/") || path === "";
-    if (isHome) return; // Home page ko bilkul nahi chhedega
+    if (isHome) return; // Home page ko nahi chhedega
 
     fetch("index.html")
         .then(res => res.text())
         .then(html => {
             const doc = new DOMParser().parseFromString(html, "text/html");
             const homeNav = doc.querySelector("nav.navbar");
+
             if (homeNav) {
+                // 1. Saare '#' wale links (Home, Puja, Booking etc.) ko 'index.html#...' banana
+                homeNav.querySelectorAll("a[href]").forEach(link => {
+                    const href = link.getAttribute("href").trim();
+                    if (href === "#") {
+                        link.setAttribute("href", "index.html");
+                    } else if (href.startsWith("#")) {
+                        link.setAttribute("href", "index.html" + href);
+                    }
+                });
+
+                // 2. Agar logo par click karne se Home jaana ho
+                const logo = homeNav.querySelector(".logo");
+                if (logo && logo.tagName !== "A") {
+                    logo.setAttribute("onclick", "window.location.href='index.html'");
+                }
+
+                // 3. Purana navbar hata kar naya fixed navbar lagana
                 document.querySelectorAll("nav.navbar").forEach(el => el.remove());
                 document.body.insertAdjacentHTML("afterbegin", homeNav.outerHTML);
+
+                // 4. Mobile menu button ko dobara active karna
+                const mobileBtn = document.querySelector(".mobile-menu");
+                const navMenu = document.querySelector(".nav-menu");
+                if (mobileBtn && navMenu) {
+                    mobileBtn.addEventListener("click", () => {
+                        navMenu.classList.toggle("active");
+                    });
+                }
             }
         })
         .catch(err => console.log("Navbar load error:", err));
