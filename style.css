@@ -1236,3 +1236,60 @@ button *,
         justify-content: center;
     }
 }
+/* =========================================================
+   FIX: HOVER PAR CARD KA TEXT HIDE HONE SE ROKNA
+========================================================= */
+.stat-card,
+.service-card,
+.pandit-card,
+.sanskaar-card,
+.puja-card,
+.samagri-card,
+.gallery-item,
+.gallery-card,
+.glass-card,
+.glasscard,
+[class*="card"],
+[class*="box"] {
+    transform-style: flat !important;
+    backface-visibility: visible !important;
+    position: relative !important;
+    z-index: 1;
+}
+
+.stat-card:hover,
+.service-card:hover,
+.pandit-card:hover,
+.sanskaar-card:hover,
+.puja-card:hover,
+.samagri-card:hover,
+.gallery-item:hover,
+.gallery-card:hover,
+.glass-card:hover,
+.glasscard:hover,
+[class*="card"]:hover,
+[class*="box"]:hover {
+    transform: translateY(-6px) !important; /* Tilt hatakar clean 3D lift */
+    z-index: 5 !important;
+}
+
+/* Hover par card ke andar ka text hamesha visible dark rahe */
+[class*="card"]:hover h1,
+[class*="card"]:hover h2,
+[class*="card"]:hover h3,
+[class*="card"]:hover h4,
+[class*="card"]:hover strong {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[class*="card"]:hover p,
+[class*="card"]:hover span,
+[class*="card"]:hover li {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
