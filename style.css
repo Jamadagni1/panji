@@ -1293,3 +1293,80 @@ button *,
     opacity: 1 !important;
     visibility: visible !important;
 }
+/* =========================================================
+   FIX: BUTTON TOUCH / HOVER PAR TEXT HIDE HONE SE ROKNA
+========================================================= */
+
+/* 1. Saare Primary Buttons (Hover, Touch/Active, Focus par hamesha White Text) */
+button:hover,
+button:focus,
+button:active,
+.btn:hover,
+.btn:focus,
+.btn:active,
+[class*="btn"]:hover,
+[class*="btn"]:focus,
+[class*="btn"]:active,
+.cta-primary:hover,
+.cta-primary:focus,
+.cta-primary:active,
+.book-btn:hover,
+.book-btn:focus,
+.book-btn:active,
+.samagri-btn:hover,
+.puja-book-btn:hover,
+.nav-naamin-btn:hover,
+.tool-tab.active,
+.tool-tab:hover,
+[class*="card"]:hover button,
+[class*="card"]:hover a[class*="btn"] {
+    background-color: #A4161A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Button ke andar ke span, icon, text sabhi ko white lock rakhna */
+button:hover *,
+button:focus *,
+button:active *,
+.btn:hover *,
+.btn:focus *,
+.btn:active *,
+[class*="btn"]:hover *,
+[class*="btn"]:focus *,
+[class*="btn"]:active *,
+.cta-primary:hover *,
+.book-btn:hover *,
+.samagri-btn:hover *,
+.puja-book-btn:hover *,
+.nav-naamin-btn:hover *,
+.tool-tab.active *,
+.tool-tab:hover *,
+[class*="card"]:hover button *,
+[class*="card"]:hover a[class*="btn"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* 2. Secondary / White Buttons (Hover/Touch par White BG + Maroon/Black Text) */
+.cta-secondary:hover,
+.cta-secondary:focus,
+.cta-secondary:active,
+.dropbtn:hover,
+.lang-current:hover {
+    background-color: #FFF7ED !important;
+    color: #A4161A !important;
+    -webkit-text-fill-color: #A4161A !important;
+    border-color: #A4161A !important;
+}
+
+.cta-secondary:hover *,
+.dropbtn:hover *,
+.lang-current:hover * {
+    color: #A4161A !important;
+    -webkit-text-fill-color: #A4161A !important;
+}
